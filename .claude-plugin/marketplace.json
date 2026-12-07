@@ -9,7 +9,7 @@
       "name": "mastertools-core",
       "source": "./plugins/mastertools-core",
       "description": "The Master Tools core: always-on working rules and model routing, rendered from the user's profile at every session start; the sequence build method; capability checks before saying no; routed helper agents; compaction safety hooks.",
-      "version": "0.1.5"
+      "version": "0.1.6"
     },
     {
       "name": "mastertools-after-effects",

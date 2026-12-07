@@ -37,8 +37,7 @@ Prefer free tools on this machine when the quality gap is small. They cost nothi
 
 - If a needed tool is missing, install it and say so. Don't fall back to a paid path for bulk work without saying so.
 - Don't use a local tool where the quality gap is real (judgment, writing, design, code review).
-- whisper-cli: add `-mc 0 -sns`; without them long files can loop on one phrase. Skip music-only clips: there is nothing to transcribe.
-- Screenshot one app window by its window id (`screencapture -x -o -l <id>`), never a screen region: a region can catch another app's private window. Look at it in the scratchpad before copying it anywhere.
+{{block:local_tips}}
 
 {{/mac}}
 ## Safe compaction
@@ -50,4 +49,4 @@ Compaction can happen at any turn boundary, so every point in the work has to be
 - **When a "compaction is close" notice appears:** finish the current atomic step, save, update the checkpoint and set it to `yes`. Don't start a new multi-step operation until compaction has run.
 - **After compaction:** {{plugin}} puts the checkpoint back into context. Resume from its next action, and re-check the live state (read the scene, comp or file) before changing anything.
 - **Between cycles:** once a gate check passes, update {{between_files}} and suggest {{name}} run `/compact`. It's the cheapest point to summarize.
-- **Other threads:** a `/compact` sent to another session arrives as plain text and doesn't run. Tell {{name}} which threads are at a safe point so {{he}} can type it there.
+{{block:other_threads}}
