@@ -52,6 +52,10 @@ tech_level: Sam writes code daily; skip the basics.
 banned_words: deep dive, circle back
 ```
 
+## What's new
+
+Every release is logged in [CHANGELOG.md](CHANGELOG.md), newest first, and as data in `releases.json`.
+
 ## Licence
 
 MIT. Free to use, change and share, as long as the copyright line travels with every copy.
