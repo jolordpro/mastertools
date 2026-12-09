@@ -1,6 +1,6 @@
 {
   "name": "mastertools-photoshop-uxp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Photoshop and Adobe plugins module for Master Tools.",
   "license": "MIT",
   "dependencies": [

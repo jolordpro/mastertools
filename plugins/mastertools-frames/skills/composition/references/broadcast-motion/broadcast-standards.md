@@ -3,7 +3,7 @@ id: broadcast-standards
 title: Broadcast composition standards (safe areas, lower thirds, bugs, glanceability)
 type: domain
 aliases: [safe areas, action safe, title safe, graphics safe, EBU R95, SMPTE ST 2046, lower third, L3, chyron, super, name strap, score bug, network bug, DOG, ticker, full screen graphic, glanceability, on-air graphics, sports graphics package]
-tags: [broadcast, standards, motion, nesn, standard]
+tags: [broadcast, standards, motion, standard]
 related: [clutter-peripheral, accessibility-legibility, motion-principles, reframing, framing-cropping, hierarchy-focal-point, typography, sports-action]
 evidence: standards for safe areas; practice and clutter evidence for glanceability.
 updated: 2026-10-20

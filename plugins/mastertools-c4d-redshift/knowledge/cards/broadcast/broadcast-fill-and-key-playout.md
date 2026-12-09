@@ -2,7 +2,7 @@
 id: broadcast-fill-and-key-playout
 title: Live playout may need separate fill and key (matte) files because the playback system cannot take ProRes 4444 alpha
 domain: broadcast
-tags: [fill and key, matte, playout, prores 4444, live graphics, nesn]
+tags: [fill and key, matte, playout, prores 4444, live graphics]
 applies_to: practice
 status: V2
 confidence: medium

@@ -1,6 +1,6 @@
 {
   "name": "mastertools-c4d-redshift",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Cinema 4D, Redshift and shot polish module for Master Tools.",
   "license": "MIT",
   "dependencies": [

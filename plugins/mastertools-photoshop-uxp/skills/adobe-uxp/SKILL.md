@@ -39,9 +39,9 @@ has the per-app detail, including what each host can and can't run (ExtendScript
 
 ## Workflow
 
-1. **Scaffold**: `python3 scripts/uxp_new.py <project-dir> --name "My Panel" --id com.nesn.mypanel --apps PS,ID,PR`.
+1. **Scaffold**: `python3 scripts/uxp_new.py <project-dir> --name "My Panel" --id com.example.mypanel --apps PS,ID,PR`.
    It creates `uxp.config.json` plus `src/` (panel HTML/CSS/JS that already avoids the UI traps and logs to
-   `/private/tmp/<id>.log`). One plugin id per app (`com.nesn.mypanel.ps`) so one app refusing can't block the others.
+   `/private/tmp/<id>.log`). One plugin id per app (`com.example.mypanel.ps`) so one app refusing can't block the others.
 2. **Write the plugin** in `src/`. Read `references/runtime-gotchas.md` before touching files, ExtendScript or
    Photoshop modal state, and `references/ui-kit.md` before writing markup or CSS.
 3. **Check**: `python3 scripts/uxp_check.py <project-dir>`. Static lint for UXP-hostile markup and CSS, permission/code

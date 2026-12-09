@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scaffold a UXP plugin project from the skill's template.
 
-  uxp_new.py <project-dir> --name "My Panel" --id com.nesn.mypanel [--apps PS,ID,PR] [--perm fs,code,launch]
+  uxp_new.py <project-dir> --name "My Panel" --id com.example.mypanel [--apps PS,ID,PR] [--perm fs,code,launch]
 
 Creates <project-dir>/uxp.config.json and <project-dir>/src/ (index.html, panel.css, main.js, icons/). The template
 already avoids UXP's UI traps and logs to /private/tmp/<id>.<app>.log. Refuses to overwrite an existing project.
@@ -34,9 +34,9 @@ def main(argv):
     project = os.path.abspath(argv[0])
     name, pid = opt(argv, "--name"), opt(argv, "--id")
     if not name or not pid:
-        sys.exit("--name and --id are required (e.g. --name \"My Panel\" --id com.nesn.mypanel)")
+        sys.exit("--name and --id are required (e.g. --name \"My Panel\" --id com.example.mypanel)")
     if not re.match(r"^[a-z0-9]+(\.[a-z0-9-]+)+$", pid):
-        sys.exit("--id should be reverse-DNS, lowercase, e.g. com.nesn.mypanel")
+        sys.exit("--id should be reverse-DNS, lowercase, e.g. com.example.mypanel")
     apps = [a.strip().upper() for a in opt(argv, "--apps", "PS,ID,PR").split(",") if a.strip()]
     bad = [a for a in apps if a not in APPS]
     if bad:

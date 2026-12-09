@@ -4,7 +4,7 @@
 ```json
 {
   "manifestVersion": 5,
-  "id": "com.nesn.mypanel.ps",
+  "id": "com.example.mypanel.ps",
   "name": "My Panel",
   "version": "1.0.3",
   "main": "index.html",

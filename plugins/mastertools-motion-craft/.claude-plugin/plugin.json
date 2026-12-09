@@ -1,6 +1,6 @@
 {
   "name": "mastertools-motion-craft",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Motion craft module for Master Tools.",
   "license": "MIT",
   "dependencies": [

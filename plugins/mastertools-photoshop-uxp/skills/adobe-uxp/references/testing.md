@@ -27,8 +27,8 @@ osascript -e 'tell application "System Events" to tell process "Adobe Photoshop 
 Clicking the menu item of an already-open panel **closes** it. Check the log/window list first.
 
 ## 3. Seeing the panel
-- Window list with ids and bounds:
-  `nesnpy -c 'import Quartz; [print(w["kCGWindowNumber"], w["kCGWindowBounds"]) for w in Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, 0) if "Photoshop" in str(w.get("kCGWindowOwnerName"))]'`
+- Window list with ids and bounds (needs Python with `pyobjc-framework-Quartz` installed):
+  `python3 -c 'import Quartz; [print(w["kCGWindowNumber"], w["kCGWindowBounds"]) for w in Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, 0) if "Photoshop" in str(w.get("kCGWindowOwnerName"))]'`
 - `screencapture -x -o -l <id> out.png` captures one window even behind the Claude window.
 - A floating panel may restore **off-screen** (x beyond the display after a monitor change):
   `osascript -e 'tell application "System Events" to tell process "Adobe Photoshop 2026" to set position of window 1 to {1000, 200}'`

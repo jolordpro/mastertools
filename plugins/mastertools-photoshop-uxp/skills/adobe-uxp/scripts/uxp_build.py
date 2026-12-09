@@ -12,7 +12,7 @@ Why one package per app: each gets its own id (<id>.<app>), so an app that refus
 Why the bump is the default: UPIA prints "Installation Successful" for an unchanged version and keeps the OLD files.
 
 uxp.config.json:
-  { "name": "My Panel", "id": "com.nesn.mypanel", "version": "1.0.0", "apps": ["PS", "ID", "PR"],
+  { "name": "My Panel", "id": "com.example.mypanel", "version": "1.0.0", "apps": ["PS", "ID", "PR"],
     "entrypoint": {"id": "main", "label": "My Panel", "width": 300, "height": 520},
     "permissions": {"localFileSystem": "fullAccess"},
     "minVersions": {"PS": "24.0.0"},            (optional overrides)

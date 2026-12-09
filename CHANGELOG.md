@@ -2,6 +2,15 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-09 · Broadcast check for motion critique
+
+- Motion critique gains a broadcast check. Run on rendered frames, it marks safe areas, text hold time, flash, red flash, pattern and thin-line shimmer pass, fail or not run, and reports scroll speed as advice. It screens; it is not a certified flash test.
+- New reference: broadcast thresholds, with a source for each standards-based number and the judgement calls marked.
+- Read time counts every word on screen against 160 words per minute, with a 1-second floor.
+- Photoshop UXP examples and a few knowledge tags use neutral names.
+
+Versions: c4d-redshift 0.1.7 → 0.1.8, frames 0.1.3 → 0.1.4, motion-craft 0.1.7 → 0.1.8, photoshop-uxp 0.1.2 → 0.1.3
+
 ## 2026-12-07 · Refined working preferences and craft lessons
 
 - Working rules gain refined preferences: ask by the cost of a wrong guess, show drafts before polls, keep work out of temp folders, send deletes to a holding place first, restart only on an explicit word, leave in-use work alone.
