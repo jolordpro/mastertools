@@ -4,7 +4,7 @@
   {
    "date": "2026-12-09",
    "title": "Broadcast check for motion critique",
-   "featured": "New broadcast check: safe areas, read time, flash and shimmer, run on rendered frames.",
+   "featured": "Broadcast check: safe areas, read time, flash and shimmer, run on rendered frames.",
    "highlights": [
     "Motion critique gains a broadcast check. Run on rendered frames, it marks safe areas, text hold time, flash, red flash, pattern and thin-line shimmer pass, fail or not run, and reports scroll speed as advice. It screens; it is not a certified flash test.",
     "New reference: broadcast thresholds, with a source for each standards-based number and the judgement calls marked.",
