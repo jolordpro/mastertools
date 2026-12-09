@@ -8,8 +8,18 @@
     {
       "name": "mastertools-core",
       "source": "./plugins/mastertools-core",
-      "description": "The Master Tools core: always-on working rules and model routing, rendered from the user's profile at every session start; the sequence build method; capability checks before saying no; routed helper agents; compaction safety hooks.",
-      "version": "0.1.6"
+      "description": "Working rules for creative work, loaded at every session start from a short profile: model routing with helper agents, a build method for work that spans sessions, a check before saying Claude can't do something, and hooks that guard against lost context.",
+      "version": "0.1.7",
+      "category": "productivity",
+      "tags": [
+        "working-rules",
+        "profile",
+        "model-routing",
+        "subagents",
+        "compaction",
+        "checkpoint",
+        "creative-workflow"
+      ]
     },
     {
       "name": "mastertools-after-effects",
@@ -56,8 +66,18 @@
     {
       "name": "mastertools-motion-craft",
       "source": "./plugins/mastertools-motion-craft",
-      "description": "Motion craft module for Master Tools.",
-      "version": "0.1.8"
+      "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
+      "version": "0.1.9",
+      "category": "design",
+      "tags": [
+        "motion-design",
+        "motion-graphics",
+        "animation",
+        "after-effects",
+        "broadcast",
+        "easing",
+        "design-tokens"
+      ]
     },
     {
       "name": "mastertools-photoshop-uxp",

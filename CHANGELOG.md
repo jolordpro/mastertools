@@ -2,6 +2,14 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-09 · READMEs and fuller descriptions for core and motion craft
+
+- Core and motion craft each get a README: what is inside, what it needs and how to install it.
+- Clearer descriptions, keywords and categories for both, in the plugin list and the marketplace.
+- The example profile the core points to is now in the repo: profiles/EXAMPLE.md.
+
+Versions: core 0.1.6 → 0.1.7, motion-craft 0.1.8 → 0.1.9
+
 ## 2026-12-09 · Broadcast check for motion critique
 
 - Motion critique gains a broadcast check. Run on rendered frames, it marks safe areas, text hold time, flash, red flash, pattern and thin-line shimmer pass, fail or not run, and reports scroll speed as advice. It screens; it is not a certified flash test.

@@ -1,9 +1,21 @@
 {
   "name": "mastertools-motion-craft",
-  "version": "0.1.8",
-  "description": "Motion craft module for Master Tools.",
+  "version": "0.1.9",
+  "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "motion-design",
+    "motion-graphics",
+    "animation",
+    "after-effects",
+    "broadcast",
+    "easing",
+    "design-tokens"
   ]
 }

@@ -3,6 +3,26 @@
  "releases": [
   {
    "date": "2026-12-09",
+   "title": "READMEs and fuller descriptions for core and motion craft",
+   "featured": "Core and motion craft get READMEs and clearer descriptions, plus an example profile.",
+   "highlights": [
+    "Core and motion craft each get a README: what is inside, what it needs and how to install it.",
+    "Clearer descriptions, keywords and categories for both, in the plugin list and the marketplace.",
+    "The example profile the core points to is now in the repo: profiles/EXAMPLE.md."
+   ],
+   "plugins": {
+    "mastertools-core": [
+     "0.1.6",
+     "0.1.7"
+    ],
+    "mastertools-motion-craft": [
+     "0.1.8",
+     "0.1.9"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-09",
    "title": "Broadcast check for motion critique",
    "featured": "Broadcast check: safe areas, read time, flash and shimmer, run on rendered frames.",
    "highlights": [
