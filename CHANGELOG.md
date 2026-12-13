@@ -2,6 +2,12 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-13 · Broadcast check reads EXR on newer ffmpeg
+
+- Motion critique: on ffmpeg builds whose EXR decoder no longer has apply_trc, the broadcast check now encodes linear EXR frames with the sRGB curve through a lookup table, instead of stopping, and says so in its report. On ffmpeg 8.1.2 a test ramp gave identical 8-bit values either way.
+
+Versions: motion-craft 0.1.12 → 0.1.13
+
 ## 2026-12-13 · Linux fixes and OpenCV 5 support
 
 - Core: on Linux the compaction guard now reads file times correctly, so a recent "Safe to compact: no" holds off automatic compaction there too.

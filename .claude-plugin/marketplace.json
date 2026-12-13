@@ -167,7 +167,7 @@
       "name": "mastertools-motion-craft",
       "source": "./plugins/mastertools-motion-craft",
       "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "displayName": "Motion Craft",
       "category": "design",
       "tags": [

@@ -3,6 +3,19 @@
   "releases": [
     {
       "date": "2026-12-13",
+      "title": "Broadcast check reads EXR on newer ffmpeg",
+      "highlights": [
+        "Motion critique: on ffmpeg builds whose EXR decoder no longer has apply_trc, the broadcast check now encodes linear EXR frames with the sRGB curve through a lookup table, instead of stopping, and says so in its report. On ffmpeg 8.1.2 a test ramp gave identical 8-bit values either way."
+      ],
+      "plugins": {
+        "mastertools-motion-craft": [
+          "0.1.12",
+          "0.1.13"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
       "title": "Linux fixes and OpenCV 5 support",
       "featured": "Linux fixes for the compaction guard and the thread lock, plus OpenCV 5 support.",
       "highlights": [
