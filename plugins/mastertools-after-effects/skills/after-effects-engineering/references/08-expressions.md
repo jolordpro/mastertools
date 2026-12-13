@@ -9,7 +9,8 @@
 
 ## §1 — TWO ENGINES, STATE WHICH ONE
 
-- **Default engine = JavaScript (modern, ES6-ish)** since AE 16 / 2019. `const`/`let`, arrow functions, template
+- **Default engine = JavaScript (based on ECMAScript 2018; the Legacy ExtendScript engine is ECMAScript 3 — Adobe
+  help, https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/legacy-and-extend-script-engine.html, accessed 2026-12-09)** since AE 16 / 2019. `const`/`let`, arrow functions, template
   literals, `Math` helpers, etc. are all fine here — the **opposite** of script (ES3) code.
 - **Legacy ExtendScript engine** is opt-in per project (File ▸ Project Settings ▸ Expressions, or
   `app.project.expressionEngine` → `"javascript-1.0"` vs `"extendscript"`).
@@ -20,8 +21,10 @@
 - **Implicit return:** in the JS engine, the expression's value is the last evaluated statement; an `if/else`
   that doesn't assign to a single trailing value can behave unexpectedly — prefer assigning to a `var result`
   and putting it on the last line.
-- **`$.…` / `system` / ExtendScript globals** exist only in the Legacy engine — don't use them in JS-engine
-  expressions.
+- **`$.…` / `system` / ExtendScript globals** are Legacy-engine features — don't use them in JS-engine
+  expressions, **except three `$` members that Adobe lists as working in the JavaScript engine: `$.build`,
+  `$.engineName` and `$.global`** (`$.engineName` is *not* supported in Legacy; same Adobe help page, accessed
+  2026-12-09). The rest of `$` and `system` stay Legacy-only.
 - **Number/string formatting** and some `Math`/`Date` edge behavior differ; test both if the project might flip
   engines.
 - **Performance:** the JS engine is generally faster and is where Adobe invests; recommend it unless the project

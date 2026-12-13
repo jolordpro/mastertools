@@ -284,7 +284,7 @@ def tc_log(review_min=None):
 
 ## Placement notes
 
-- **Task naming:** stable, kebab-case, one name per script (`nhl-logo-patch`,
+- **Task naming:** stable, kebab-case, one name per script (`logo-patch`,
   `csv-cleanup`). Renaming a task orphans its history; `summary` warns when two
   names look like the same task, but it can't merge them for you.
 - **Ledger location for multiple scripts:** the default path is *relative to

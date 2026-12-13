@@ -1,9 +1,21 @@
 {
   "name": "mastertools-career",
-  "version": "0.1.4",
-  "description": "Career for motion designers module for Master Tools.",
+  "version": "0.1.5",
+  "description": "Career strategy and portfolio audits for motion designers.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Career",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "career",
+    "motion-design",
+    "portfolio",
+    "resume",
+    "job-search",
+    "interviews"
   ]
 }

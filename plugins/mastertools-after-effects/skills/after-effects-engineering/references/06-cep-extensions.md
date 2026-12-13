@@ -3,7 +3,9 @@
 > When Phase 0 (`00` §3) chooses CEP — the UI genuinely exceeds ScriptUI (rich/themed tables, charts, drag
 > canvas, multi-view app, real network/auth, two-app communication) — this is the production playbook, distilled
 > from shipping a commercial AE↔Illustrator CEP extension. CEP is **frozen, not dead** (CEP 12 is the last major
-> version; security fixes, no EOL — verify status per the freshness protocol). The host layer is **still ES3**, so
+> version; security fixes only). Adobe has dated its end in AE: disabled by default from December 2028 (users can
+> turn it back on), removed starting December 2029 (Adobe, Nov 17, 2026, https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446, accessed 2026-12-09;
+> full note in §11). Verify status per the freshness protocol. The host layer is **still ES3**, so
 > everything in `04` + `00` §4 applies to it. Scaffold with **Bolt-CEP** unless told otherwise; don't hand-roll
 > the manifest/signing/HMR boilerplate.
 
@@ -218,6 +220,13 @@ CEP/ExtendScript is After Effects' home for the foreseeable future. For neighbou
   the bridge protocol, JSON schema, geometry math, and most UX *thinking*; not reusable: the entire host.
 - **CC Libraries** has no clean scripted "add to library" (the REST API is cloud/OAuth and closed to new
   third-party integrations; no reliable ExtendScript/CEP hook). Export **SVG/PNG** to a known folder instead.
+
+**After Effects' own CEP timeline and UXP beta** (Adobe, Nov 17, 2026, https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446, accessed 2026-12-09):
+- In After Effects, CEP will be **disabled by default in December 2028** (users can turn it back on) and **removed
+  starting December 2029**. Adobe Marketplace stops accepting new CEP submissions for AE in December 2028.
+- UXP for AE is a **public beta** in AE (Beta) 27.1 only; not in shipping AE 27.0. A CEP panel built today has
+  about two years of default-on runway; plan a UXP port once UXP ships in a release build.
+- The page does not say whether standalone ExtendScript/ScriptUI scripts are affected; don't claim either way.
 
 Treat all of the above as *contextual* — verify the current state (UXP availability especially) per the freshness
 protocol before relying on it.

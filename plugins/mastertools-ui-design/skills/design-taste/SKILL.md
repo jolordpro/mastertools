@@ -1,6 +1,7 @@
 ---
 name: design-taste
-description: "The user's UI taste layer: build rules by job drawn from the user's measured picks, a taste judge that ranks options the way the user picks, the canon of top-tier shipped UI (Airbnb, Uber, DoorDash, Apple and peers) and a pattern library, with a 1-5 convention dial. Load it alongside frontend-design whenever Claude designs, builds, critiques, picks between or reshapes UI for the user: websites, apps, dashboards, docs, product pages, layouts, flows, mockups, components, landing pages. Also use for 'give me this at dial 2', 'which option fits my taste', 'run a taste round', 'calibrate my taste', 'improve my taste skill', and when the user picks between design options or corrects a design (log it). Not for applying a named brand system or motion critique alone (motion-critique)."
+description: >-
+  The user's UI taste layer: build rules by job drawn from the user's measured picks, a taste judge that ranks options the way the user picks, the canon of top-tier shipped UI (Airbnb, Uber, DoorDash, Apple and peers) and a pattern library, with a 1-5 convention dial. Load it alongside frontend-design whenever Claude designs, builds, critiques, picks between or reshapes UI for the user: websites, apps, dashboards, docs, product pages, layouts, flows, mockups, components, landing pages. Also use for 'give me this at dial 2', 'which option fits my taste', 'run a taste round', 'calibrate my taste', 'improve my taste skill', and when the user picks between design options or corrects a design (log it). Not for applying a named brand system or motion critique alone (motion-critique).
 ---
 
 # Design taste (v0.7.2, in training)

@@ -1,9 +1,21 @@
 {
   "name": "mastertools-threads",
-  "version": "0.1.5",
-  "description": "Threads and handoff module for Master Tools.",
+  "version": "0.1.6",
+  "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Threads and Handoff",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "handoff",
+    "resume",
+    "sessions",
+    "continuity",
+    "accounts",
+    "context"
   ]
 }

@@ -8,7 +8,7 @@ master.
 
 **The model never generates a number.** Render times come from timestamps.
 Quality scores come from the user's eyes. This skill computes and records. Same rule
-as `timecard` (`ledgers:timecard`), same reason: a benchmark that a model estimated is not a
+as `timecard` (`mastertools-ledgers:timecard`), same reason: a benchmark that a model estimated is not a
 benchmark, it is a prediction with a table around it.
 
 ## Definition of done

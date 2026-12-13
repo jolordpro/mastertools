@@ -1,6 +1,6 @@
 # Model routing, local tools and safe compaction
 
-Loaded at session start by {{plugin}}. Use the family aliases (`opus`, `sonnet`), never pinned model IDs. If the machine has `~/.claude/model-routing/PLAN.md`, it holds the data and decision rules behind this page.
+Loaded at session start by {{plugin}}. Use the family aliases (`opus`, `sonnet`), never pinned model IDs.
 
 ## Main thread
 - {{main_model}} Never switch the main thread's model: each model has its own cache, so a switch re-reads the whole conversation at full price. Effort changes keep the cache.

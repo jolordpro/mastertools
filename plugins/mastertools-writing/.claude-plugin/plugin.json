@@ -1,9 +1,22 @@
 {
   "name": "mastertools-writing",
-  "version": "0.1.5",
-  "description": "Writing module for Master Tools.",
+  "version": "0.1.6",
+  "description": "Copywriting in the agency tradition, and a polish pass that makes prose tighter and more believable.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Writing",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "copywriting",
+    "writing",
+    "editing",
+    "headlines",
+    "taglines",
+    "brand-voice",
+    "microcopy"
   ]
 }

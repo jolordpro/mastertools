@@ -1,9 +1,22 @@
 {
   "name": "mastertools-photoshop-uxp",
-  "version": "0.1.3",
-  "description": "Photoshop and Adobe plugins module for Master Tools.",
+  "version": "0.1.4",
+  "description": "Photoshop scripting, and UXP plugins for Photoshop, InDesign and Premiere Pro.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Photoshop and UXP",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "photoshop",
+    "uxp",
+    "indesign",
+    "premiere-pro",
+    "batchplay",
+    "extendscript",
+    "adobe-plugins"
   ]
 }

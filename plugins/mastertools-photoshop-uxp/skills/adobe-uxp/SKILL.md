@@ -30,10 +30,14 @@ You already know modern JS and the shape of a UXP plugin. What follows is only t
 | Photoshop | `PS` | ✅ | Plugins ▸ *Plugin* ▸ *Panel* |
 | InDesign | `ID` | ✅ | Plug-Ins ▸ *Plugin* ▸ *Panel* |
 | Premiere Pro | `premierepro` | ✅ | Window ▸ UXP Plugins ▸ *Plugin* |
-| After Effects | `aftereffects` | ❌ UPIA `status = -411` | — (use CEP / ScriptUI) |
+| After Effects | `aftereffects` | ❌ release builds (UPIA `status = -411`, measured on AE 26.5.0); ✅ AE (Beta) 27.1+ public beta | — (release: CEP / ScriptUI) |
 | Illustrator | `AI` | ❌ UPIA `status = -411` | — (use CEP / ScriptUI) |
 
-AE and Illustrator ship a UXP runtime but refuse outside plugins. Don't promise a UXP panel for them. Build it if
+Illustrator ships a UXP runtime but refuses outside plugins. After Effects accepts UXP plugins only in AE (Beta)
+27.1+ (public beta announced by Adobe Nov 17, 2026; UXP 9.4, UXP Developer Tool 2.4; https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446 and
+https://developer.adobe.com/after-effects/uxp/, both accessed 2026-12-09); release AE still refuses (shipping AE 27.0 has no UXP support per
+the same announcement). Don't promise a production UXP panel for AE until it ships in a release build, or any UXP
+panel for Illustrator. Build it if
 asked, keep it in `dist/`, and re-test with `uxp_build.py --install` after major updates. `references/host-matrix.md`
 has the per-app detail, including what each host can and can't run (ExtendScript bridges).
 

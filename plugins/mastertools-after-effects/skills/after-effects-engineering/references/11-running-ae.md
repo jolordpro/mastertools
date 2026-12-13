@@ -61,3 +61,44 @@ Settings, all optional except the ES3 lint:
   owns render slots on your machines.
 - AE has no headless script runner like `c4dpy`: every script call goes to a running AE with its UI up.
 - A socket listener inside AE (a startup script that takes jobs over a port) is unproven here. Not recommended.
+
+## Batch renders: prove every output, retry once, name the frame
+
+Source: field failure reports from a production batch-render panel, Nov 2026 (AE 2026). The same comp stopped
+within a frame or two of one spot across ten reports, and several runs ended with outputs that were missing or
+left over from an earlier run.
+
+- **A render is done only when its file is.** After each render-queue item, check the output: it exists, its
+  modified time is later than this run's start (an old file with the right name is not a pass), its size is
+  above zero and stays the same across two reads a second or two apart, and, where you can read it, its frame
+  count or duration matches the comp's work area. Report "missing", "left from an earlier run" and "incomplete"
+  as three separate results; don't fold them into one "failed".
+- **Before the run, write a small progress file per item** (item, output path, start time, last frame reached).
+  If AE quits mid-render, the next launch can read it and say which item stopped and where.
+- **If AE quits mid-render, retry that item once**, after AE is back up and idle. Not more: a crash that repeats
+  at the same frame is in the content, not bad luck.
+- **Report the frame it stopped on**, as "stopped at frame 61 of 480 (After Effects quit mid-render)", plus
+  "tried twice" when the retry also failed. When two tries stop within a few frames of each other, say so and
+  point at what starts near that frame (a layer's in-point, an effect, a footage item, a precomp). That is the
+  lead for the fix.
+- Keep going with the other items after a failure, then list every failed item together at the end, each with
+  its own reason.
+
+## Panels that load their interface from a shared place: check the engine first
+
+Source: field reports from a production CEP panel whose UI loads from a shared folder, Nov 2026 (AE 2026). An
+interface update that needed a newer host engine than the installed panel had was refused many times; other
+updates were refused because the page didn't start within 10 s, or the new copy couldn't be moved into place.
+
+- **Stamp both halves with a version.** The host engine (the `.jsx` side) carries an engine id; every interface
+  build in the shared place declares the minimum engine it needs.
+- **Check before you load.** The loader compares the two. If the interface needs a newer engine, it does not load
+  it. It keeps (or falls back to) the **last interface that worked with this engine**, stored locally, and shows
+  one plain line, for example: "Interface 1.6 needs a newer engine (this panel has an older one). Using 1.5.
+  Update the panel to get 1.6." No dialog, no stack trace.
+- **Treat a slow or broken load the same way:** if the new page doesn't report ready within a fixed time (10 s
+  worked), or the copy into place fails, fall back to the last good build with a plain line saying why.
+- **If the engine is missing or older but the panel ships the right one**, reload the panel's own host script
+  once, check the engine id again, and only then load the interface.
+- Record each refusal or fallback in the panel's log, with both version ids, so a support check can read why a
+  user is on an older interface without asking them.

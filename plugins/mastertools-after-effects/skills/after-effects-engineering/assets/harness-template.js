@@ -173,10 +173,10 @@ File.prototype.read = function () {
 };
 File.prototype.close = function () { this._open = false; return true; };
 File.prototype.remove = function () { delete FS[this.fsName]; return true; };
-File.prototype.copy = function (dest) {                 /* copy does NOT overwrite */
+File.prototype.copy = function (dest) {
+    /* copy OVERWRITES an existing target (live test, After Effects (Beta) 27.1.0.63, 2026-12-10) */
     var t = (dest instanceof File) ? dest.fsName : String(dest);
-    if (FS[t]) { return false; }
-    FS[t] = true;
+    FS[t] = (FS[this.fsName] !== undefined) ? FS[this.fsName] : true;
     return true;
 };
 var WRITES = [];    /* everything written through File.write, for log assertions */

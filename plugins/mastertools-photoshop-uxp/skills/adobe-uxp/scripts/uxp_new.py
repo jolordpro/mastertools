@@ -73,7 +73,8 @@ def main(argv):
     with open(os.path.join(project, ".gitignore"), "a", encoding="utf-8") as fh:
         fh.write("dist/\n")
     if any(a in ("AE", "AI") for a in apps):
-        print("Note: After Effects and Illustrator refused homemade UXP plugins as of Oct 2026 (UPIA -411).")
+        print("Note: Illustrator and release After Effects refused homemade UXP plugins as of Oct 2026 (UPIA -411). "
+              "After Effects accepts UXP only in AE (Beta) 27.1+ (public beta, Adobe Nov 17, 2026).")
     print("Created %s (apps: %s). Next: edit src/, then uxp_check.py, then uxp_build.py --install." % (project, ", ".join(apps)))
     return 0
 

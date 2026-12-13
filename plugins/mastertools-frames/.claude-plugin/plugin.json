@@ -1,9 +1,22 @@
 {
   "name": "mastertools-frames",
-  "version": "0.1.4",
-  "description": "Frames and layout module for Master Tools.",
+  "version": "0.1.5",
+  "description": "Composition notes for frames, styleframes and layouts: focal point, hierarchy, balance, value, crops and safe areas.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Frames",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "composition",
+    "layout",
+    "styleframes",
+    "crops",
+    "safe-areas",
+    "hierarchy",
+    "broadcast-graphics"
   ]
 }

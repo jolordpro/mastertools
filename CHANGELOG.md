@@ -2,6 +2,19 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-13 · After Effects facts brought current, clearer plugin listings, cleaner first run
+
+- After Effects: UXP is now in public beta in After Effects Beta, so the skill no longer rules it out; version facts, CEP dates and file-copy behaviour are corrected and scoped to the version tested.
+- After Effects: the track-matte check no longer risks deleting a live matte, and new guidance covers batch renders that stop mid-way and panels that load the wrong engine version.
+- Every plugin now has a README, a plain description, keywords and a display name.
+- The core start note about the main model now follows the profile's main_model setting and stays quiet without one.
+- Skill-to-skill references now use full plugin names, so all 44 resolve; three wrong names are fixed.
+- Cinema 4D: ten new knowledge cards on traps in scripted scenes, from live tests in Cinema 4D 2027.
+- Motion: easing and token facts updated to current Material and Rive pages; three skill headers now load in Adobe's own tools.
+- New repo check: tools/lint_skill_adobe.py checks skill headers and description length.
+
+Versions: after-effects 0.1.6 → 0.1.7, c4d-redshift 0.1.8 → 0.1.9, career 0.1.4 → 0.1.5, core 0.1.7 → 0.1.8, developer 0.1.2 → 0.1.3, frames 0.1.4 → 0.1.5, leadership 0.1.2 → 0.1.3, ledgers 0.1.2 → 0.1.3, motion-craft 0.1.9 → 0.1.10, photoshop-uxp 0.1.3 → 0.1.4, plan-review 0.1.6 → 0.1.7, threads 0.1.5 → 0.1.6, ui-design 0.1.5 → 0.1.6, writing 0.1.5 → 0.1.6
+
 ## 2026-12-09 · READMEs and fuller descriptions for core and motion craft
 
 - Core and motion craft each get a README: what is inside, what it needs and how to install it.

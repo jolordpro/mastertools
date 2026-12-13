@@ -1,9 +1,21 @@
 {
   "name": "mastertools-ui-design",
-  "version": "0.1.5",
-  "description": "UI design module for Master Tools.",
+  "version": "0.1.6",
+  "description": "A taste layer for UI work: it learns its user's picks into build rules by job, ranks options with a judge, and carries a canon of shipped UI.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "UI Design",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "ui-design",
+    "design-taste",
+    "frontend",
+    "layout",
+    "components",
+    "design-critique"
   ]
 }

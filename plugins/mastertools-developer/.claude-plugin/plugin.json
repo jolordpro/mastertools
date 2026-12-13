@@ -1,9 +1,21 @@
 {
   "name": "mastertools-developer",
-  "version": "0.1.2",
-  "description": "Claude API developer module for Master Tools.",
+  "version": "0.1.3",
+  "description": "Find where Claude API prompt caching saves money, add it there, and prove it.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Claude API Developer",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "claude-api",
+    "prompt-caching",
+    "cache-control",
+    "cost",
+    "latency",
+    "anthropic-sdk"
   ]
 }

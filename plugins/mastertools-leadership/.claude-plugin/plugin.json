@@ -1,9 +1,21 @@
 {
   "name": "mastertools-leadership",
-  "version": "0.1.2",
-  "description": "Leadership module for Master Tools.",
+  "version": "0.1.3",
+  "description": "Coaching and diagnostics for leaders of leaders: capacity audits, cascade health checks, containment decisions and judgment drift checks.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Leadership",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "leadership",
+    "coaching",
+    "management",
+    "org-health",
+    "diagnostics",
+    "decision-making"
   ]
 }

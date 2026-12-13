@@ -122,8 +122,8 @@ Three things that bite at scale:
   are in the known set. A blanket disable silently kills guides, adjustment layers,
   mattes and structural layers the comp needs.
 - **Renders go local-then-move; project files do not.** Render to `Folder.temp`, verify
-  non-zero, then copy — `File.copy()` does not overwrite, so clear the destination
-  first. But save `.aep` files directly to their destination, because moving a project
+  non-zero, then copy (`File.copy()` overwrites, live test, After Effects (Beta) 27.1.0.63,
+  2026-12-10; removing the old file first still catches a locked target). But save `.aep` files directly to their destination, because moving a project
   file can break footage paths.
 - **Never fabricate an output module.** Movie codec and format are read-only to
   scripting. Validate the named template exists and stop with recreate steps if not.

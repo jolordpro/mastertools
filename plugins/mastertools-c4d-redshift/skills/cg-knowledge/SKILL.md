@@ -95,7 +95,7 @@ in date, no open conflict), **TO-VERIFY** with the reason, or **MISSING**.
 ## 5. What outranks a card
 
 1. **The redshift skill's ledger**, for every Redshift fact it covers. Load the redshift
-   skill (the Skill tool, `c4d-redshift:redshift`) for any Redshift value, and never quote a Redshift
+   skill (the Skill tool, `mastertools-c4d-redshift:redshift`) for any Redshift value, and never quote a Redshift
    setting from a card alone. A value only a card carries is "card-backed, not in the
    ledger": say so next to it.
    A card that disagrees with the ledger is a proposed ledger update, not an answer.

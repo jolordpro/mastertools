@@ -261,7 +261,7 @@ When given values, analyze them as a motion specification:
 - **Interaction parity**: hover has `:focus-visible` and `:active` equivalents; hover-only effects sit under `@media (hover:hover)`; the element that moves on hover is not its own hit target (lift an inner layer, or the target flickers).
 - **Reduced-motion hardening**: zeroing duration is not enough. Also zero `transition-delay`/`animation-delay`, set `animation-iteration-count:1` (near-zero loops flicker), cover JS-driven motion (cursors, scroll effects, lerps) via `matchMedia`, and prefer meaning-preserving substitutes (crossfade) over cuts. Content must be visible without JS (no base `opacity:0` waiting for a script).
 - **Frame-rate dependence**: JS lerps written per frame (`x += (t-x)*0.15`) run twice as fast at 120 Hz; they need delta-time.
-- **Stock curves** (verify before asserting): (.19,1,.22,1) easeOutExpo · (.22,1,.36,1) easeOutQuint · (.4,0,.2,1) Material standard · (.25,.1,.25,1) CSS `ease`. A system whose signature is a stock preset has not yet earned "this curve is ours"; distinctiveness lives in verbs and choreography.
+- **Stock curves** (verify before asserting): (.19,1,.22,1) easeOutExpo · (.22,1,.36,1) easeOutQuint · (.4,0,.2,1) an older Material standard curve (not the M3 token; M3 standard is (.2,0,0,1), emphasized decelerate (.05,.7,.1,1); https://m3.material.io/styles/motion/easing-and-duration/tokens-specs, accessed 2026-12-09) · (.25,.1,.25,1) CSS `ease`. A system whose signature is a stock preset has not yet earned "this curve is ours"; distinctiveness lives in verbs and choreography.
 
 ## Tone and judgment
 

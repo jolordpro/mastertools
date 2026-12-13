@@ -293,7 +293,7 @@ like they belong (AE-sympathetic colors, platform-aware rendering).
 
 ## §11 — APPLYING THIS STANDARD
 
-0. Confirm vehicle is ScriptUI (`00` §3); if it needs HTML/CSS it's CEP (`06`); never UXP for AE. If it's a
+0. Confirm vehicle is ScriptUI (`00` §3); if it needs HTML/CSS it's CEP (`06`); no UXP for production AE tools (public beta in AE (Beta) 27.1 only; `00` §1). If it's a
    rebuild, route through `07` first.
 1. Run the workflow analysis (`02`) → the one-page brief → confirm before designing.
 2. Identify the tool type (Transform / Scan / Hybrid, §4.3).

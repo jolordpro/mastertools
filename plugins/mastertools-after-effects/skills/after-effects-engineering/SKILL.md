@@ -1,6 +1,6 @@
 ---
 name: after-effects-engineering
-description: Master-level After Effects engineering — build, fix, rebuild, or modernize AE tooling of every kind. Use whenever the task involves After Effects scripting or automation (.jsx / ExtendScript), a ScriptUI panel, a CEP extension (.zxp / HTML+host bridge), AE expressions, the render queue / batch / project-audit work, a slow project (previews or renders that crawl), matchName / property / keyframe / effect manipulation, presets & file I/O, or any "build me / fix my / make my old AE tool current" request. Drives a vehicle-first methodology (ScriptUI default, CEP co-equal, never UXP for AE), strict ES3 host discipline with guarded polyfills, a workflow-first + design-canon UX bar, and a QC gate — and verifies fast-moving facts (versions, APIs, UXP/CEP status) against live sources before relying on them.
+description: Master-level After Effects engineering — build, fix, rebuild, or modernize AE tooling of every kind. Use whenever the task involves After Effects scripting or automation (.jsx / ExtendScript), a ScriptUI panel, a CEP extension (.zxp / HTML+host bridge), AE expressions, the render queue / batch / project-audit work, a slow project (previews or renders that crawl), matchName / property / keyframe / effect manipulation, presets & file I/O, or any "build me / fix my / make my old AE tool current" request. Drives a vehicle-first methodology (ScriptUI default, CEP co-equal, UXP for AE only as a public-beta prototype), strict ES3 host discipline with guarded polyfills, a workflow-first + design-canon UX bar, and a QC gate — and verifies fast-moving facts (versions, APIs, UXP/CEP status) against live sources before relying on them.
 ---
 
 If `~/.claude/overlays/after-effects-engineering/README.md` exists, read it first: the user's own picks, examples and paths. They win over this skill's defaults.
@@ -53,9 +53,12 @@ The most expensive mistake is building the wrong *kind* of thing. Decide top-dow
    (see [`references/06-cep-extensions.md`](references/06-cep-extensions.md)).
 4. A one-shot action with no persistent panel? → **run-once Script** (no UI).
 
-**Never propose UXP as the build target for After Effects** — UXP panels do not exist for AE (verify status per
-the freshness protocol; the day that changes, this rule changes). **Never call ScriptUI "outdated"** — it is
-the correct default in 2026. If the UI ask is genuinely ambiguous between ScriptUI and CEP, ask one question.
+**Don't propose UXP as the production build target for After Effects yet.** UXP for AE is a **public beta**:
+AE (Beta) 27.1 only, not shipping AE 27.0 (Adobe, Nov 17, 2026: https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446, accessed
+2026-12-09). Offer UXP only for a prototype the user wants on the Beta, and re-verify status first (freshness
+protocol); the day UXP ships in a release build, this rule changes. CEP is dated too: off by default in AE from
+December 2028, removed from December 2029 (same source). **Never call ScriptUI "outdated"** — it is the correct
+default in 2026. If the UI ask is genuinely ambiguous between ScriptUI and CEP, ask one question.
 
 Full decision detail: [`references/00-platform-facts.md`](references/00-platform-facts.md).
 
@@ -64,7 +67,7 @@ Full decision detail: [`references/00-platform-facts.md`](references/00-platform
 ## Always-on hard rules (the load-bearing few)
 
 - **Two engines, never crossed.** Scripts (`.jsx`) are **strict ES3** ExtendScript. Expressions default to the
-  **modern JS engine** (ES6-ish). A CEP extension is **both**: an ES3 host (`host.jsx`) + a modern-JS Chromium
+  **modern JS engine** (ECMAScript 2018; Adobe help, https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/legacy-and-extend-script-engine.html, accessed 2026-12-09). A CEP extension is **both**: an ES3 host (`host.jsx`) + a modern-JS Chromium
   client. Never apply ES3 rules to expressions/client, or modern syntax to a host.
 - **ES3 + the phantom-polyfill trap.** Adobe panels (Libraries/Learning) inject `JSON`/`indexOf`/`forEach` into
   global scope, so code passes on a dev machine and fails **cold**. Assume those are absent; ship **guarded
@@ -108,7 +111,8 @@ Classify the request, pull only the listed files (then apply the build sequence 
 | Rebuild / refactor / repurpose / "build one like X" | [`07-rebuild-and-reuse.md`](references/07-rebuild-and-reuse.md) → then the build sequence, seeded with the salvaged kernel |
 | "Modernize my old script for 2026" | [`07-rebuild-and-reuse.md`](references/07-rebuild-and-reuse.md) (§modernize) → [`00-platform-facts.md`](references/00-platform-facts.md) (changelog + polyfills + cold-start) |
 | Rich-UI / "frontend-backend / themed app / charts / web auth" | [`06-cep-extensions.md`](references/06-cep-extensions.md) → [`02-workflow-first.md`](references/02-workflow-first.md) → [`01-design-canon.md`](references/01-design-canon.md)/[`03`](references/03-ux-mechanisms.md) → [`04-extendscript-rigor.md`](references/04-extendscript-rigor.md) (host still ES3) |
-| "Modernize / port to UXP" | **Correct the premise** — verify UXP-for-AE status (freshness protocol); offer ScriptUI or CEP |
+| "Modernize / port to UXP" | **Correct the premise** — UXP for AE is public beta only (AE Beta 27.1+); verify status (freshness protocol); offer ScriptUI or CEP for production, UXP only as a Beta prototype |
+| AE's AI Assistant, Assistant skills, AE's built-in MCP server | [`ae-ai-assistant-and-mcp.md`](references/ae-ai-assistant-and-mcp.md) (pre-release, dated; recheck by 2027-03-01) |
 | Bug: "works for me, breaks for them" | [`00-platform-facts.md`](references/00-platform-facts.md) (phantom polyfill) → [`04-extendscript-rigor.md`](references/04-extendscript-rigor.md) (localization, undo/stale refs) |
 | "It's slow / freezes / hangs" | [`04-extendscript-rigor.md`](references/04-extendscript-rigor.md) (threading/progress, DOM-read perf) |
 | Slow project: preview won't play, render takes forever (not a script) | [`12-speed-triage.md`](references/12-speed-triage.md) (profiler first, then MFR, pixels, calculations, plate formats) |

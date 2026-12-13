@@ -1,6 +1,7 @@
 ---
 name: redshift
-description: The source of truth for Cinema 4D + Redshift 2026 and 2027 work on Apple Silicon, built for broadcast sports motion design. Fire this whenever the user asks anything about Redshift or Cinema 4D rendering — settings, render times, noise, fireflies, glass, refraction, trace depth, sampling, threshold, GI, motion blur, DOF, displacement, AOVs, denoising, Redshift Live, color management, or Mac memory and hardware ray tracing — and fire it proactively whenever a project involves rendering decisions, look development, a render that is too slow or too noisy, an animation that flickers, or a preset that needs building. Also fire it before answering any Redshift question from recall, because this skill's ledger overrides both training data and web search on every fact it covers. Stay dormant only for Cinema 4D work with no rendering component (modeling, rigging, UV layout, simulation setup).
+description: >-
+  The source of truth for Cinema 4D + Redshift 2026 and 2027 work on Apple Silicon, for any Redshift user: motion design, product, broadcast, look development and stills. Fire this whenever the user asks anything about Redshift or Cinema 4D rendering — settings, render times, noise, fireflies, glass, refraction, trace depth, sampling, threshold, GI, motion blur, DOF, displacement, AOVs, denoising, Redshift Live, color management, or Mac memory and hardware ray tracing — and fire it proactively whenever a project involves rendering decisions, look development, a render that is too slow or too noisy, an animation that flickers, or a preset that needs building. Also fire it before answering any Redshift question from recall, because this skill's ledger overrides both training data and web search on every fact it covers. Stay dormant only for Cinema 4D work with no rendering component (modeling, rigging, UV layout, simulation setup).
 ---
 
 # REDSHIFT — Render Doctrine
@@ -22,14 +23,14 @@ confident, fluent, wrong settings. The ledger exists to make that impossible.
 - **The always-on rules** (mastertools-core's `rules/ALWAYS-ON.md`, when installed) govern the session. This
   skill is domain knowledge inside them, not a replacement for them. Their
   confidence marks and disagree-early duty still apply.
-- **scout** (`plan-review:scout`, when installed) owns acquiring new evidence. When this skill hits a gap, it fires
+- **scout** (`mastertools-plan-review:scout`, when installed) owns acquiring new evidence. When this skill hits a gap, it fires
   scout to fill it, then writes the result into the ledger. Scout produces;
   this skill stores. Without scout, fetch the Maxon page directly and
   record it the same way.
-- **shakedown** (`plan-review:shakedown`, when installed) audits a built scene or delivered frame. This skill supplies
+- **shakedown** (`mastertools-plan-review:shakedown`, when installed) audits a built scene or delivered frame. This skill supplies
   the render-side defect taxonomy shakedown checks against.
-- **challenger** (`plan-review:challenger`, when installed) pressure-tests a look or a pipeline choice before it is built.
-- **timecard** (`ledgers:timecard`, when installed) attaches when render work produces a script or automation.
+- **challenger** (`mastertools-plan-review:challenger`, when installed) pressure-tests a look or a pipeline choice before it is built.
+- **timecard** (`mastertools-ledgers:timecard`, when installed) attaches when render work produces a script or automation.
 - **Knowledge documents** that touch render settings must agree with this
   ledger or be marked Recalled.
 

@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Evidence-acquisition doctrine for establishing what is true, right now, with sources. Fire whenever the user asks to research, investigate, look into, dig into, fact-check, deep-dive, tear down, or study a product, market, tool, company, person, claim, or decision input — even without the word "research" — and fire proactively whenever an answer would otherwise rest on recalled facts about anything time-sensitive, product-specific, or post-training, or when a multi-session program needs evidence gathered to its laws. "Compare" and "verify" fire only when the comparison turns on facts to establish, never on taste. Stay dormant for single-fact lookups a normal search answers in one step; for taste or aesthetic judgment (motion-critique and impeccable own those); for how-or-why mechanism understanding (learn owns those); for Anthropic product facts (claude-capability-awareness owns those); and for writing tasks.
+description: Evidence-acquisition doctrine for establishing what is true, right now, with sources. Fire whenever the user asks to research, investigate, look into, dig into, fact-check, deep-dive, tear down, or study a product, market, tool, company, person, claim, or decision input — even without the word "research" — and fire proactively whenever an answer would otherwise rest on recalled facts about anything time-sensitive, product-specific, or post-training, or when a multi-session program needs evidence gathered to its laws. "Compare" and "verify" fire only when the comparison turns on facts to establish, never on taste. Stay dormant for single-fact lookups a normal search answers in one step; for taste or aesthetic judgment (motion-critique and design-taste own those); for how-or-why mechanism understanding (a learning skill owns those, if installed); for Anthropic product facts (claude-capability-awareness owns those); and for writing tasks.
 ---
 
 # SCOUT — Evidence Acquisition
@@ -29,9 +29,10 @@ or the other.
   block and cites the sheet.
 - **timecard** attaches if scout work produces a script; the sheets themselves
   are not scripts.
-- **learn** owns understanding — how or why something works. Scout owns
-  establishing — what is true, right now, with sources. A question about a
-  stable mechanism routes to learn even when it's phrased "research this."
+- **A learning skill, if installed,** owns understanding — how or why something
+  works. Scout owns establishing — what is true, right now, with sources. A
+  question about a stable mechanism routes there even when it's phrased
+  "research this"; with none installed, answer it plainly, outside scout's tiers.
 - **claude-capability-awareness** owns Anthropic product facts. Law 1 sends those
   there first, never to a generic web search; scout supplements what it
   doesn't cover.

@@ -31,7 +31,7 @@
 
 ## Phase 4 · Prove (challenge it, then picture it)
 
-1. Run `plan-review:challenger` (when installed; otherwise a main-thread
+1. Run `mastertools-plan-review:challenger` (when installed; otherwise a main-thread
    challenge) on `BRIEF.md` and `PLAN.md`. It also marks which chunks go
    to helpers.
 2. One red-team pass: push three to five real scenarios through the whole plan
@@ -51,7 +51,7 @@
 
    Save every prototype as a local file in the project first. A hosted link is
    a second copy; links don't carry across accounts.
-4. UX and design picks as polls with previews (`ui-design:design-taste` for UI, when installed).
+4. UX and design picks as polls with previews (`mastertools-ui-design:design-taste` for UI, when installed).
 5. Edge cases, ranked: which the build handles, which it defers.
 6. **Trace check**, before the gate:
 

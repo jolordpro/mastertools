@@ -8,7 +8,7 @@
 - **Reuse and past lessons.** Search the project and its siblings once for
   each part the build needs; a part that fits is used or extended and named in
   the Brief. Load the matching domain kit once, when installed: After Effects
-  → `after-effects:after-effects-engineering`. A kit that isn't installed:
+  → `mastertools-after-effects:after-effects-engineering`. A kit that isn't installed:
   one line, go on. Then read past lessons
   in this area (`retro.md`, "Read before building").
 - Two rounds is the target, three the cap. At most four questions per round,

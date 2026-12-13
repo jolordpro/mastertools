@@ -3,7 +3,9 @@
 > The dated, authoritative snapshot of the After Effects extensibility landscape. When another reference or
 > your prior knowledge conflicts with this file, **this file wins** — but anything version-dependent is
 > *provisional*: verify it against the live source below before relying on it.
-> **Last verified: June 2026, against AE 26.2.1.** (Re-date this when you re-verify.)
+> **Last verified: June 2026, against AE 26.2.1. Version table (§2), UXP/CEP status (§1, §3) and API map (§5)
+> re-checked 2026-12-09 against the Adobe and docsforadobe pages cited inline** (current stable then: AE 27.0.1;
+> AE (Beta) 27.1). (Re-date this when you re-verify.)
 
 ---
 
@@ -29,24 +31,27 @@ changelog" and give the link. Version-gate anything newer with `parseFloat(app.v
 - AE Scripting Guide: https://ae-scripting.docsforadobe.dev/
 - **Scripting changelog (authoritative for which API exists in which version):** https://ae-scripting.docsforadobe.dev/introduction/changelog/
 - ExtendScript guide + VS Code debugger: https://extendscript.docsforadobe.dev/
-- What's new in AE: https://helpx.adobe.com/after-effects/using/whats-new.html
+- What's new in AE: https://helpx.adobe.com/after-effects/desktop/what-s-new/whats-new.html (all sections expandable; older URL https://helpx.adobe.com/after-effects/using/whats-new.html)
 - AE release notes: https://helpx.adobe.com/after-effects/release-note/release-notes-after-effects.html
 - matchName reference: docsforadobe "Match Names" pages (layers, effects, layer styles)
 - CEP resources (Adobe): https://github.com/Adobe-CEP/CEP-Resources
 - Bolt-CEP: https://github.com/hyperbrew/bolt-cep
-- UXP-for-AE status: Adobe Tech Blog + Creative Cloud Developer Forums + UXP Developer Tool changelog
+- UXP-for-AE status: Adobe's public-beta announcement https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446 · UXP for AE docs https://developer.adobe.com/after-effects/uxp/ · Adobe Tech Blog + UXP Developer Tool changelog
 - Expressions: https://www.motionscript.com/ (Dan Ebberts)
 
 ---
 
 ## §1 — ONE-PARAGRAPH SUMMARY
 
-As of mid-2026, **ExtendScript (ES3) + ScriptUI is still the correct default** for AE automation and panels.
-**UXP panels have *not* shipped for After Effects** — they exist only in Photoshop, InDesign, and (historically)
-XD. **CEP** (HTML/CSS/JS client + ExtendScript host) remains the path for rich UI and has multi-year runway
-(CEP 12 is the last major version — frozen, not dead; security fixes, no new features, no announced EOL). So:
-don't "modernize" an AE request into UXP — it isn't an option. Build ScriptUI for native-feel tooling; choose
-CEP when the UI genuinely exceeds ScriptUI. Treat ExtendScript as **strict ES3** regardless of what seems to
+As of December 2026, **ExtendScript (ES3) + ScriptUI is still the correct default** for AE automation and panels.
+**UXP for After Effects is a public beta** (announced by Adobe Nov 17, 2026; https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446, accessed
+2026-12-09): AE (Beta) 27.1 only (build 27.1.0.045 supports UXP 9.4), developed with UXP Developer Tool 2.4, which
+has an `ae-quick-starter` template. It is **not** in shipping AE 27.0. Its AE API covers application, project
+items, layers, properties, file sources, fonts, import options and settings (https://developer.adobe.com/after-effects/uxp/, accessed
+2026-12-09). **CEP** (HTML/CSS/JS client + ExtendScript host) remains the path for rich UI; CEP 12 is the last
+major version, and Adobe has now dated its end in AE (see §3). So: production tools stay ScriptUI (or CEP where the
+UI needs it) until UXP ships in a release build; propose UXP only for prototypes the user wants on the Beta, and
+re-verify status first. Build ScriptUI for native-feel tooling; choose CEP when the UI genuinely exceeds ScriptUI. Treat ExtendScript as **strict ES3** regardless of what seems to
 work on a given machine (see §4, the phantom-polyfill trap).
 
 ---
@@ -55,8 +60,11 @@ work on a given machine (see §4, the phantom-polyfill trap).
 
 | Track | Family | Notes |
 |---|---|---|
-| After Effects 2026 | **v26.x** | 26.0 (Jan 2026), 26.2.1 (Apr 2026, current stable at last verify). Native parametric 3D meshes, Substance 3D materials, **native SVG import**, new lighting model, built-in audio FX, Windows-on-ARM native, AI Object Matte/Mask. |
+| After Effects 2027 | **v27.x** | 27.0 (Nov 2026): AI Assistant panel; layers as material sources in Advanced 3D; Substance materials on 3D text and shape layers; Illustrator text to editable text; Contour Paint; PNG sequence Compression slider; Quick Apply recents. 27.0.1 (Dec 2026): fix release, current stable at last verify (2026-12-09). UXP public beta is in AE (Beta) 27.1 only. |
+| After Effects 2026 | **v26.x** | 26.0 (Jan 2026): parametric meshes, Substance .sbsar, shadow-casting lights, variable-font axes, **native SVG import**, Unmult, built-in audio FX, Windows-on-ARM native, dropdown/keyframe-lookup expression additions. 26.2 (Apr 2026): AI Object Matte, displacement on meshes, Quick Apply, proportional scrubbing. 26.3 (Jun 2026): Advanced 3D depth of field, paste Illustrator/SVG as shapes, faster Mask Tracker, copy frame to clipboard, Curl Noise. 26.5 (Sep 2026): guides with percent/pinning/colors, Object Matte disk cache, effect color labels, ACES 2.0 via OCIO 2.5.1. |
 | After Effects 2025 | **v25.x** | CEP 12 shipped with 25.0. `app.restart()` added in 25.4. |
+
+Source for the 26.x and 27.x rows: Adobe, What's new in After Effects, https://helpx.adobe.com/after-effects/desktop/what-s-new/whats-new.html (page updated Dec 7, 2026; accessed 2026-12-09).
 
 **Version-gating rule.** `app.version` returns e.g. `"26.2.1x..."`; `parseFloat` gives `26.2`. Guard any
 method added in a specific version: check `parseFloat(app.version)` and degrade/warn rather than throw on older
@@ -75,9 +83,13 @@ Picking the wrong vehicle is the most expensive mistake in the project.
 2. **CEP Extension (.zxp)** — HTML/CSS/JS client in embedded Chromium (CEF) + an ExtendScript host, bridged by
    `CSInterface.evalScript()`. Strengths: arbitrary web UI, Node.js, multi-host. Limits: two engines across a
    string bridge; manifest + signing + packaging; **the host that touches the DOM is still ES3.** Choose when the
-   UI genuinely exceeds ScriptUI. Full detail: `06-cep-extensions.md`.
-3. **UXP Plugin (.ccx)** — modern JS UI, the intended successor. **NOT AVAILABLE FOR AFTER EFFECTS PANELS** (as
-   of last verify — confirm live). Don't propose it as an AE build target; mention only as future direction.
+   UI genuinely exceeds ScriptUI. Full detail: `06-cep-extensions.md`. **End dates (Adobe, Nov 17, 2026, https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446,
+   accessed 2026-12-09):** in After Effects, CEP will be disabled by default in December 2028 (users can turn it
+   back on) and removed starting December 2029; Adobe Marketplace stops accepting new CEP submissions for AE in
+   December 2028. That page does not say whether standalone ExtendScript/ScriptUI scripts are affected.
+3. **UXP Plugin (.ccx)** — modern JS UI, the intended successor. **Public beta in AE (Beta) 27.1 only**; not in
+   shipping AE 27.0 (§1; confirm live). Not a production build target yet; propose it only for a prototype the
+   user wants on the Beta.
 4. **C/C++ Plugin (AEGP / effect SDK)** — native code; the only path to rendered pixels, effects, file formats,
    render engines. Out of scope for scripting/tooling — flag it and point to the AE SDK.
 
@@ -90,7 +102,7 @@ UI needs real HTML/CSS — rich tables, charts, drag canvas,
   themed multi-view, web auth, heavy async network?             → CEP extension       [co-equal]
 One-shot action, no persistent panel?                            → SCRIPT (run-once, no UI)
 ```
-**Never UXP for AE. Never call ScriptUI "outdated."**
+**No UXP for production AE tools until it ships in a release build** (Beta prototypes only, on request). **Never call ScriptUI "outdated."**
 
 **Frontend/backend/middleware — map honestly:** a *ScriptUI script* has no such split (it's one ES3 program; the
 "architecture" is the internal section model — `05` §5). A *CEP extension* does: **client** (HTML/CSS/JS in CEF)
@@ -144,13 +156,16 @@ choice). Deeper ES3 discipline + the matchName/undo/perf rigor live in `04-exten
 Anything **not** listed here for the user's version → treat as possibly-nonexistent; verify against the
 changelog, do not invent.
 
-- **26.x:** `Property.valueText` (read a property's *displayed* text — great for readouts), `Property.propertyParameters`, `PropertyGroup.addVariableFontAxis()`; native parametric meshes (`LayerCollection.addParametricMesh()`, beta — guard hard).
+- **27.1 (Beta):** parametric-mesh material-assignment calls (Beta only, subject to change — guard hard).
+- **26.5 (Sept 2026):** GuideOptions API — `GuideOptions` object, `GuideOrientationType` / `GuidePositionType` enums, `Item.getGuideAsObject()` / `Layer.getGuideAsObject()`, GuideOptions overloads of `addGuide()` / `setGuide()` on Item and Layer. **Breaking:** the integer values behind `orientationType` / `positionType` differ between AE versions, so compare against the enum constants, never raw integers (https://ae-scripting.docsforadobe.dev/introduction/changelog/, accessed 2026-12-09).
+- **26.3 (June 2026):** `LayerCollection.addParametricMesh()` and `ParametricMeshLayer` (release, not beta; https://ae-scripting.docsforadobe.dev/layer/parametricmeshlayer/, accessed 2026-12-09).
+- **26.x:** `Property.valueText` (read a property's *displayed* text — great for readouts), `Property.propertyParameters`, `PropertyGroup.addVariableFontAxis()`.
 - **25.4:** `app.restart()`.
 - **25.1:** text/font scripting (`CharacterRange.pasteFrom()`, `FontObject.hasGlyphsFor()`, default-font-for-script hooks).
 - **24.x:** box-text `TextDocument` controls (24.6); `Project.replaceFont()`/`usedFonts` (24.5); `ThreeDModelLayer` (24.4); full `CharacterRange`/`ParagraphRange` text API + `app.purge(PurgeTarget.ALL_CACHES)` (24.3); `getEnumAsString()` + the `app.fonts`/`Font` model (24.0).
 - **23.0:** selectable track mattes — `AVLayer.setTrackMatte()`/`removeTrackMatte()`/`trackMatteLayer` (legacy `trackMatteType`-only scripts fall back to "layer above").
 - **22.x:** **`Layer.id` + `Project.layerByID()`** (stable refs that survive reordering — prefer over index where persisted); `app.setMultiFrameRenderingConfig()`; render-queue notifications.
-- **18.0:** Media Replacement + Essential Properties. **17.0.1:** scripted Dropdown Menu Control items. **16.0:** `Project.expressionEngine` (read/set!), `app.disableRendering`, guide scripting. **15.0:** `.mogrt` export.
+- **18.0:** Media Replacement + Essential Properties. **17.0.1:** scripted Dropdown Menu Control items. **16.1:** guide scripting (`Item.guides`, `addGuide()`, `removeGuide()`, `setGuide()`, `ViewOptions.guidesLocked/Snap/Visibility`; https://ae-scripting.docsforadobe.dev/introduction/changelog/, accessed 2026-12-09). **16.0:** `Project.expressionEngine` (read/set!), `app.disableRendering`. **15.0:** `.mogrt` export.
 
 ---
 
@@ -201,7 +216,8 @@ trap): `06-cep-extensions.md`.
 
 - **Scripts (.jsx):** ExtendScript **ES3**. Run on demand, manipulate the DOM, stop.
 - **Expressions:** live on properties, re-evaluate every frame. AE's default engine has been the **JavaScript
-  engine** (modern, ES6-ish) since AE 16/2019; the **Legacy ExtendScript** engine is opt-in per project
+  engine** (based on ECMAScript 2018; the Legacy engine is ECMAScript 3 — https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/legacy-and-extend-script-engine.html, accessed
+  2026-12-09) since AE 16/2019; the **Legacy ExtendScript** engine is opt-in per project
   (`Project.expressionEngine`). So expression code may use `const`/arrow/etc. — the opposite of script code.
 - **Always state which engine an expression targets**, and flag constructs that differ between the JS and Legacy
   engines. Default expressions to the **JS engine** and say so. Full detail: `08-expressions.md`.

@@ -1,9 +1,21 @@
 {
   "name": "mastertools-ledgers",
-  "version": "0.1.2",
-  "description": "Time log module for Master Tools.",
+  "version": "0.1.3",
+  "description": "A time-savings ledger: actual time comes from the clock, and the model never makes up a number.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Time Ledger",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "time-tracking",
+    "time-savings",
+    "ledger",
+    "benchmarks",
+    "automation",
+    "roi"
   ]
 }

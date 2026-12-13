@@ -17,5 +17,6 @@ full), V2 (two independent secondary sources), U (unverified).
 | src:polish-roster | `.../research/polish-roster.md` | research file · V2 | Links from search results |
 | src:redshift-ledger | `redshift` skill, `references/ledger.md` | skill · V | Outranks every card |
 | src:ebu-r103 | EBU R 103 v3 | standard · V | Broadcast levels, 1% rule |
+| src:c4dpy-live-tests | Scripted-scene live tests: scenes built and rendered by Python (c4dpy) on Cinema 4D 2027 with Redshift, December 2026; test logs not shipped | own test · V | Findings, not documentation: one machine and the version named on each card. Re-test on your version |
 
 Add a row before citing a new source id on a card.

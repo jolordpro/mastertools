@@ -11,7 +11,7 @@ If `~/.claude/overlays/elevate/README.md` exists, read it first: the user's own 
 
 ## Laws
 
-1. **Diagnose; never set render values.** Any Redshift number goes to `c4d-redshift:redshift`, whose ledger outranks everything here.
+1. **Diagnose; never set render values.** Any Redshift number goes to `mastertools-c4d-redshift:redshift`, whose ledger outranks everything here.
 2. **Ground every note.** Each note cites a frame mark or crop, and the verification pass runs before output (`references/vision-protocol.md`).
 3. **Label every claim** with the move's evidence label (V/P/D/A/T). [A] is draft art direction until the user approves it. A finding measured in this project's frames or readout is M, written beside the move's label (`M · q1r3a`), never as V; the user's own words are A (user), never D (`references/README.md`, "Which label"). A note the user passes on from a boss or client is `A (boss)` or `A (client)`: it applies to that job and never becomes a gold note.
 4. **Lead with what the user doesn't already know.** No lectures on fundamentals. Five ideas at most.
@@ -182,13 +182,13 @@ Offer it at plan stage for remakes, after the first pass when the shot still sit
 
 | Need | Skill |
 |---|---|
-| Any render value, sampling, AOV setup or color management | `c4d-redshift:redshift` |
-| AE automation, comp templates or timing math | `after-effects:after-effects-engineering`, when installed |
-| Defects, broadcast-legal levels or delivery QC | `plan-review:shakedown`, when installed |
-| A full composition pass: placement, crops and reframes, safe areas, hierarchy, comparing layouts, push moves with grid-cell notes | `frames:composition`, when installed |
-| Concept- or plan-level pushback | `plan-review:challenger`, when installed |
+| Any render value, sampling, AOV setup or color management | `mastertools-c4d-redshift:redshift` |
+| AE automation, comp templates or timing math | `mastertools-after-effects:after-effects-engineering`, when installed |
+| Defects, broadcast-legal levels or delivery QC | `mastertools-plan-review:shakedown`, when installed |
+| A full composition pass: placement, crops and reframes, safe areas, hierarchy, comparing layouts, push moves with grid-cell notes | `mastertools-frames:composition`, when installed |
+| Concept- or plan-level pushback | `mastertools-plan-review:challenger`, when installed |
 | Timing, easing, holds, speed jumps, cuts, playback, audio and beat sync | `mastertools-motion-craft:motion-critique`, when installed (or the project's music-join check); /elevate doesn't judge sound |
-| Time saved by a script or automation | `ledgers:timecard`, when installed |
+| Time saved by a script or automation | `mastertools-ledgers:timecard`, when installed |
 | Finding or loading a library asset (materials, models, HDRIs, light rigs) | The user's own library tools or C4D setup notes, when they have them; otherwise the library's own browser |
 
 ## Reference map

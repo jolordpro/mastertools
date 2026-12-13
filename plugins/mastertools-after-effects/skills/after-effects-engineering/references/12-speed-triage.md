@@ -19,7 +19,9 @@
 
 ## §2 — USE THE MACHINE YOU HAVE
 
-- **Multi-Frame Rendering (AE 22.0+).** Settings ▸ Memory & Performance ▸ Enable Multi-Frame Rendering: check it
+- **Multi-Frame Rendering (AE 22.0+).** Settings ▸ Memory & CPU (older Adobe pages: Memory & Performance; Adobe Preferences page,
+  https://helpx.adobe.com/after-effects/desktop/get-started/preferences-and-settings/preferences.html, updated
+  Dec 7, 2026, accessed 2026-12-09; the live AE 27 pane name is not yet checked) ▸ Enable Multi-Frame Rendering: check it
   is on. Effects without MFR support show a **yellow warning icon** in Effect Controls; frames that use them gain
   little. Replace those effects or pre-render the layers that carry them (§5).
 - **Speculative Preview (AE 22.0+).** AE caches frames while idle (default after 8 s). Settings ▸ Previews ▸

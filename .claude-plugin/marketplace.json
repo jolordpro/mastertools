@@ -9,7 +9,7 @@
       "name": "mastertools-core",
       "source": "./plugins/mastertools-core",
       "description": "Working rules for creative work, loaded at every session start from a short profile: model routing with helper agents, a build method for work that spans sessions, a check before saying Claude can't do something, and hooks that guard against lost context.",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "category": "productivity",
       "tags": [
         "working-rules",
@@ -24,50 +24,123 @@
     {
       "name": "mastertools-after-effects",
       "source": "./plugins/mastertools-after-effects",
-      "description": "After Effects module for Master Tools.",
-      "version": "0.1.6"
+      "description": "After Effects scripting: ExtendScript, ScriptUI panels, CEP extensions, expressions, render-queue tools and speed triage for slow projects.",
+      "version": "0.1.7",
+      "displayName": "After Effects",
+      "category": "design",
+      "tags": [
+        "after-effects",
+        "extendscript",
+        "scriptui",
+        "cep",
+        "expressions",
+        "render-queue",
+        "automation"
+      ]
     },
     {
       "name": "mastertools-c4d-redshift",
       "source": "./plugins/mastertools-c4d-redshift",
-      "description": "Cinema 4D, Redshift and shot polish module for Master Tools.",
-      "version": "0.1.8"
+      "description": "Cinema 4D and Redshift: render settings and noise triage, a polish pass for near-finished shots, plate measurement for compositing, and a sourced knowledge base of dated cards.",
+      "version": "0.1.9",
+      "displayName": "Cinema 4D and Redshift",
+      "category": "design",
+      "tags": [
+        "cinema-4d",
+        "redshift",
+        "rendering",
+        "lighting",
+        "compositing",
+        "knowledge-base",
+        "broadcast"
+      ]
     },
     {
       "name": "mastertools-career",
       "source": "./plugins/mastertools-career",
-      "description": "Career for motion designers module for Master Tools.",
-      "version": "0.1.4"
+      "description": "Career strategy and portfolio audits for motion designers.",
+      "version": "0.1.5",
+      "displayName": "Career",
+      "category": "productivity",
+      "tags": [
+        "career",
+        "motion-design",
+        "portfolio",
+        "resume",
+        "job-search",
+        "interviews"
+      ]
     },
     {
       "name": "mastertools-developer",
       "source": "./plugins/mastertools-developer",
-      "description": "Claude API developer module for Master Tools.",
-      "version": "0.1.2"
+      "description": "Find where Claude API prompt caching saves money, add it there, and prove it.",
+      "version": "0.1.3",
+      "displayName": "Claude API Developer",
+      "category": "development",
+      "tags": [
+        "claude-api",
+        "prompt-caching",
+        "cache-control",
+        "cost",
+        "latency",
+        "anthropic-sdk"
+      ]
     },
     {
       "name": "mastertools-frames",
       "source": "./plugins/mastertools-frames",
-      "description": "Frames and layout module for Master Tools.",
-      "version": "0.1.4"
+      "description": "Composition notes for frames, styleframes and layouts: focal point, hierarchy, balance, value, crops and safe areas.",
+      "version": "0.1.5",
+      "displayName": "Frames",
+      "category": "design",
+      "tags": [
+        "composition",
+        "layout",
+        "styleframes",
+        "crops",
+        "safe-areas",
+        "hierarchy",
+        "broadcast-graphics"
+      ]
     },
     {
       "name": "mastertools-leadership",
       "source": "./plugins/mastertools-leadership",
-      "description": "Leadership module for Master Tools.",
-      "version": "0.1.2"
+      "description": "Coaching and diagnostics for leaders of leaders: capacity audits, cascade health checks, containment decisions and judgment drift checks.",
+      "version": "0.1.3",
+      "displayName": "Leadership",
+      "category": "productivity",
+      "tags": [
+        "leadership",
+        "coaching",
+        "management",
+        "org-health",
+        "diagnostics",
+        "decision-making"
+      ]
     },
     {
       "name": "mastertools-ledgers",
       "source": "./plugins/mastertools-ledgers",
-      "description": "Time log module for Master Tools.",
-      "version": "0.1.2"
+      "description": "A time-savings ledger: actual time comes from the clock, and the model never makes up a number.",
+      "version": "0.1.3",
+      "displayName": "Time Ledger",
+      "category": "productivity",
+      "tags": [
+        "time-tracking",
+        "time-savings",
+        "ledger",
+        "benchmarks",
+        "automation",
+        "roi"
+      ]
     },
     {
       "name": "mastertools-motion-craft",
       "source": "./plugins/mastertools-motion-craft",
       "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "category": "design",
       "tags": [
         "motion-design",
@@ -82,32 +155,85 @@
     {
       "name": "mastertools-photoshop-uxp",
       "source": "./plugins/mastertools-photoshop-uxp",
-      "description": "Photoshop and Adobe plugins module for Master Tools.",
-      "version": "0.1.3"
+      "description": "Photoshop scripting, and UXP plugins for Photoshop, InDesign and Premiere Pro.",
+      "version": "0.1.4",
+      "displayName": "Photoshop and UXP",
+      "category": "development",
+      "tags": [
+        "photoshop",
+        "uxp",
+        "indesign",
+        "premiere-pro",
+        "batchplay",
+        "extendscript",
+        "adobe-plugins"
+      ]
     },
     {
       "name": "mastertools-plan-review",
       "source": "./plugins/mastertools-plan-review",
-      "description": "Plan and review module for Master Tools.",
-      "version": "0.1.6"
+      "description": "Challenge a plan before building, audit a build before shipping, and research with sources.",
+      "version": "0.1.7",
+      "displayName": "Plan and Review",
+      "category": "productivity",
+      "tags": [
+        "planning",
+        "review",
+        "audit",
+        "research",
+        "qa",
+        "critique",
+        "pre-ship"
+      ]
     },
     {
       "name": "mastertools-threads",
       "source": "./plugins/mastertools-threads",
-      "description": "Threads and handoff module for Master Tools.",
-      "version": "0.1.5"
+      "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it.",
+      "version": "0.1.6",
+      "displayName": "Threads and Handoff",
+      "category": "productivity",
+      "tags": [
+        "handoff",
+        "resume",
+        "sessions",
+        "continuity",
+        "accounts",
+        "context"
+      ]
     },
     {
       "name": "mastertools-ui-design",
       "source": "./plugins/mastertools-ui-design",
-      "description": "UI design module for Master Tools.",
-      "version": "0.1.5"
+      "description": "A taste layer for UI work: it learns its user's picks into build rules by job, ranks options with a judge, and carries a canon of shipped UI.",
+      "version": "0.1.6",
+      "displayName": "UI Design",
+      "category": "design",
+      "tags": [
+        "ui-design",
+        "design-taste",
+        "frontend",
+        "layout",
+        "components",
+        "design-critique"
+      ]
     },
     {
       "name": "mastertools-writing",
       "source": "./plugins/mastertools-writing",
-      "description": "Writing module for Master Tools.",
-      "version": "0.1.5"
+      "description": "Copywriting in the agency tradition, and a polish pass that makes prose tighter and more believable.",
+      "version": "0.1.6",
+      "displayName": "Writing",
+      "category": "productivity",
+      "tags": [
+        "copywriting",
+        "writing",
+        "editing",
+        "headlines",
+        "taglines",
+        "brand-voice",
+        "microcopy"
+      ]
     }
   ]
 }

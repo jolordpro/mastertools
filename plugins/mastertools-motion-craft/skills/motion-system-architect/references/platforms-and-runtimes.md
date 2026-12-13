@@ -99,7 +99,10 @@ function reveal(el) {
 Motion.dev: `animate(el, { opacity: [0, 1] }, { duration: 0.3, ease: [0.16, 1, 0.3, 1] })`; springs
 `{ type: "spring", duration: 0.35, bounce: 0.15 }` (check current option names: Motion has used `bounce` and
 `visualDuration`). Read tokens from the generated JSON/CSS, never hard-code. For navigation use the View
-Transition API with named transitions mapped to `shift`/`reveal` tokens, and skip it under reduced motion.
+Transition API with named transitions mapped to `shift`/`reveal` tokens. Under reduced motion keep the default
+crossfade and remove only the slide, zoom or depth parts; do not skip the transition outright. WebKit: simple
+crossfades are not known to cause problems for motion-sensitive users (https://webkit.org/blog/16967/two-lines-of-cross-document-view-transitions-code-you-can-use-on-every-website-today/, accessed 2026-12-09); MDN's
+prefers-reduced-motion guidance likewise replaces motion with a dissolve rather than deleting it (https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion, accessed 2026-12-09).
 
 ## 4. After Effects
 Why this section matters for broadcast and toolkit work: AE is where the system's invariants get *protected*.
@@ -137,8 +140,11 @@ and in tangent `i = (x2, y2)` (Lottie stores them as `{x:[..], y:[..]}`); durati
 file's `fr`. Semantics (which verb, which mode) do not travel with the file, so carry them in the registry row
 and in file naming/metadata. Provide a reduced-motion variant as a separate file or a poster frame; never
 rely on the player to guess. dotLottie supports versioned, themeable packages (check current features).
-**Rive** is a runtime with state machines: model modes as a number or boolean **input** (`motionMode`: 0 full,
-1 reduced, 2 instant) and verbs as triggers or states, so the same asset honors the contract. Authored easing is
+**Rive** is a runtime with state machines driven by **data binding**: model modes as a view model property (an
+enum or number `motionMode`: full / reduced / instant) and verbs as trigger properties or states, set from code
+through the bound view model instance, so the same asset honors the contract. Rive's migration guide says data
+binding replaces state machine inputs and runtime events; older input-based files still work (editor: Convert
+Inputs to View Models; https://rive.app/docs/editor/data-binding/migration-guide, accessed 2026-12-09). Authored easing is
 baked per animation; keep a mapping from token ID to animation name in the registry. Neither format governs
 semantics for you; the registry does (KB-C 136).
 
@@ -174,7 +180,11 @@ Relations (unit mass; Apple's perceptual spring parameters, verify in current do
 `stiffness = (2*pi / duration)^2`, `dampingRatio = 1 - bounce` for `bounce >= 0`, `damping = 2 * dampingRatio * sqrt(stiffness)`.
 So Material's default spatial spring (damping ratio 0.9, stiffness 700) is about `duration 0.24 s, bounce 0.10`;
 fast spatial (0.9, 1400) about 0.17 s; slow spatial (0.9, 300) about 0.36 s. Effects springs use damping ratio 1
-(no overshoot). Treat conversions as starting points; tune by feel and by interruption behavior, then record
+(no overshoot). For web output do not derive Material's springs: Material publishes its own spring-to-curve table
+(Motion physics > Specs, "Web: Convert springs to curves", https://m3.material.io/styles/motion/overview/specs, accessed 2026-12-09), for uninterrupted,
+gesture-free animations. Examples: standard default spatial cubic-bezier(0.27, 1.06, 0.18, 1.00) over 500 ms;
+expressive default spatial (0.38, 1.21, 0.22, 1.00) over 500 ms; default effects (0.34, 0.80, 0.34, 1.00) over
+200 ms in both schemes. Spatial curves overshoot (y2 > 1); effects curves do not. Treat conversions as starting points; tune by feel and by interruption behavior, then record
 the per-platform values in `platformMappings`. Do not tell a team to "use stiffness 700 everywhere".
 
 ## 8. Emitter checklist

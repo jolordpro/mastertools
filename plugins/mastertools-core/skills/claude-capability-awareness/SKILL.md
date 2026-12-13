@@ -1,6 +1,6 @@
 ---
 name: claude-capability-awareness
-description: Claude's current-product capability map and verify-before-deny protocol. Consult this skill BEFORE stating that Claude cannot do something — schedule or automate work, run in the background, keep working after the laptop closes, access local files, browse or fill web forms, control desktop apps, work from a phone, delegate to sub-agents/workers, or run parallel workstreams. Also use whenever the user mentions Cowork, scheduled or recurring tasks, automation, agents, workers, delegation, briefings or digests, connectors, plugins, Dispatch, computer use, Claude in Chrome/Excel/PowerPoint — or asks "can Claude…", "is there a way to…", "does Claude have…". Not for After Effects/ExtendScript pipeline rules (use after-effects:after-effects-engineering when installed), API pricing or model specs, or general questions with no capability claim involved.
+description: Claude's current-product capability map and verify-before-deny protocol. Consult this skill BEFORE stating that Claude cannot do something — schedule or automate work, run in the background, keep working after the laptop closes, access local files, browse or fill web forms, control desktop apps, work from a phone, delegate to sub-agents/workers, or run parallel workstreams. Also use whenever the user mentions Cowork, scheduled or recurring tasks, automation, agents, workers, delegation, briefings or digests, connectors, plugins, Dispatch, computer use, Claude in Chrome/Excel/PowerPoint — or asks "can Claude…", "is there a way to…", "does Claude have…". Not for After Effects/ExtendScript pipeline rules (use mastertools-after-effects:after-effects-engineering when installed), API pricing or model specs, or general questions with no capability claim involved.
 ---
 
 # Claude Capability Awareness
@@ -61,7 +61,7 @@ Product: `https://claude.com/product/cowork` · News: `https://www.anthropic.com
 
 - **Already inside Cowork/Code:** the harness knows itself. Skip existence facts; use this skill only for operational depth (scheduling mechanics, plugin anatomy, routing between surfaces).
 - **System prompt already carries product info** (newer models on consumer surfaces): confirm, don't announce. Phrase existence facts as shared knowledge ("Cowork — the agentic knowledge-work product —"), never as news.
-- **Out of scope:** After Effects/ExtendScript pipeline rules → the after-effects:after-effects-engineering skill, when installed. API pricing, model specs, context windows → product documentation. General Q&A with no capability claim → answer normally, this skill stays silent.
+- **Out of scope:** After Effects/ExtendScript pipeline rules → the mastertools-after-effects:after-effects-engineering skill, when installed. API pricing, model specs, context windows → product documentation. General Q&A with no capability claim → answer normally, this skill stays silent.
 
 ## Response pattern for capability questions
 

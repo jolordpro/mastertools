@@ -59,7 +59,7 @@ of each phase from 5 to 8, even after a compaction.
 
 - Grade every success measure in `BRIEF.md` with its named check. A measure
   without a passing check is not met.
-- Run `plan-review:shakedown` on the built artifact (when installed;
+- Run `mastertools-plan-review:shakedown` on the built artifact (when installed;
   otherwise one main-thread audit pass); for creative tools, also a persona
   walkthrough in the host app. One gate check at high effort.
 - **Recheck old proofs.** Before the final fresh read, recheck proofs made on

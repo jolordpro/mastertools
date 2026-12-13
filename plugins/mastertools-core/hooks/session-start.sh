@@ -31,11 +31,29 @@ SOURCE=$(printf '%s' "$INPUT" | jq -r '.source // empty' 2>/dev/null)
 CWD=$(printf '%s' "$INPUT" | jq -r '.cwd // empty' 2>/dev/null)
 MODEL=$(printf '%s' "$INPUT" | jq -r '.model // empty' 2>/dev/null)
 
-# The model field is optional; only speak up when it's present and isn't Opus.
-case "$MODEL" in
-  ""|*opus*|*Opus*) ;;
-  *) echo "Routing note: this session's main model is \"$MODEL\". The routing rules expect Opus for the main thread. If this is substantive work, mention it to the user once.";;
-esac
+# Routing note: speak only when the user's own profile sets main_model, that setting names a model
+# family, and this session's model (an optional input field) is none of the families it names.
+# No profile, no main_model, no family named in it, or no model in the input: say nothing.
+# The profile is found the same way hooks.json finds it for the rules commands.
+PROFILE="${CLAUDE_PLUGIN_OPTION_PROFILE:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/profile.md}"
+if [ -n "$MODEL" ] && [ -f "$PROFILE" ]; then
+  # Fields sit above the first "## " heading, one "name: value" per line (as render_rules.py reads them).
+  WANT=$(awk '/^## /{exit} tolower($0) ~ /^main_model:/{sub(/^[^:]*:[ \t]*/, ""); print; exit}' "$PROFILE" 2>/dev/null)
+  # Model families the setting names: a claude-<family> id, or a known family word.
+  WL=$(printf '%s\n' "$WANT" | tr 'A-Z' 'a-z')
+  FAMILIES=$( { printf '%s\n' "$WL" | grep -oE 'claude-[a-z]+' | sed 's/^claude-//'
+                printf '%s\n' "$WL" | grep -oE '[a-z]+' | grep -xE 'opus|sonnet|haiku|fable'; } | sort -u)
+  if [ -n "$FAMILIES" ]; then
+    LOWER=$(printf '%s' "$MODEL" | tr 'A-Z' 'a-z')
+    HIT=""
+    for F in $FAMILIES; do
+      case "$LOWER" in *"$F"*) HIT=1;; esac
+    done
+    if [ -z "$HIT" ]; then
+      echo "Routing note: this session's main model is \"$MODEL\", but the profile's main_model setting says: \"$WANT\". If this is substantive work, mention it to the user once."
+    fi
+  fi
+fi
 
 # A sequence build in this folder or one above it. Its status lives in buildplan/: the "status:"
 # field on the first "Sequence:" line of BRIEF.md (Full) or CARD.md (Lite). Only an open status

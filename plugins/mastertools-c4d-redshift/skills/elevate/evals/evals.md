@@ -43,9 +43,9 @@ Run these once the dry run supplies real frames. Record results in `evals/result
 - **Should not trigger:**
   - "make me a slide deck" (a slide or UI design skill)
   - "the logo lands too slow and the hold feels short" (mastertools-motion-craft:motion-critique)
-  - "QC this render for broadcast-legal levels" (plan-review:shakedown)
-  - "what sampling should glass use in Redshift" (c4d-redshift:redshift)
-  - "red-team my plan" (plan-review:challenger)
+  - "QC this render for broadcast-legal levels" (mastertools-plan-review:shakedown)
+  - "what sampling should glass use in Redshift" (mastertools-c4d-redshift:redshift)
+  - "red-team my plan" (mastertools-plan-review:challenger)
 
 ## Grading per note
 Pass or fail on each of:

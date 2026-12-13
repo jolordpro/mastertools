@@ -1,6 +1,6 @@
 {
   "name": "mastertools-motion-craft",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
   "license": "MIT",
   "dependencies": [

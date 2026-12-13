@@ -281,7 +281,10 @@ scratch path, glob for the variants, then copy to the exact destination name:
 new RegExp("^" + escRe(base) + "(_?[0-9]{1,8})?\\." + escRe(ext) + "$", "i");
 ```
 
-Clearing the destination first matters because `File.copy()` does not overwrite.
+`File.copy()` overwrites an existing target and returns true (live test, After Effects (Beta) 27.1.0.63,
+2026-12-10: File object and path-string targets both overwritten; the extendscript.docsforadobe.dev File object
+page says the same). Not tested in AE 2026 (26.x) or release 27.0. Clearing the destination first is still a good
+habit: it surfaces a locked or read-only target as an error before the copy.
 
 ## Comp markers, and batching many renders
 
@@ -1365,26 +1368,55 @@ hope. Pair it with a guard on anything the script must not persist — e.g.
 
 Confidence: **high** — observed on AE 26.5x89, and it is how AE has always marked a consumed matte.
 
-When layer N uses layer N-1 as its track matte (`trackMatteType` is e.g. `5015` for LUMA), the
-MATTE layer's own `enabled` flag is set to **false**. It still renders — as the matte — but it
+When a layer uses another layer as its track matte (before AE 23.0 always the layer directly above it;
+`trackMatteType` is e.g. `5015` for LUMA), the MATTE layer's own `enabled` flag is set to **false**. It still renders — as the matte — but it
 reads exactly like a layer someone switched off.
 
 Two ways this bites:
 
 - **An audit or orphan sweep will "helpfully" flag or delete it.** Anything that treats
-  `enabled === false` as "unused" must first check whether some layer directly below it names it
-  as a matte. Deleting it silently removes the matte and the matted layer renders unclipped.
+  `enabled === false` as "unused" must first check `isTrackMatte` and, on 23.0+, whether any layer in
+  the comp names it as its `trackMatteLayer`. Since AE 23.0 a matte is no longer tied to layer order:
+  it can sit anywhere in the stack (above or below), and one matte can serve several layers. Deleting
+  it silently removes the matte and the matted layers render unclipped. (Docsforadobe AVLayer page,
+  https://ae-scripting.docsforadobe.dev/layer/avlayer/, accessed 2026-12-09: `isTrackMatte` / `hasTrackMatte` "updated in 23.0", Track Matte
+  "no longer dependent on layer order"; `trackMatteLayer` and `setTrackMatte()` "added in 23.0".)
 - **A visibility toggle will not do what you expect.** Setting `enabled = true` on it makes it
   draw as a normal layer *in addition* to matting, which looks like a mysterious extra copy.
 
 ```javascript
-// is this layer being consumed as a track matte by the layer above it?
+// Is this layer used as a track matte by ANY layer in its comp?
+// Errs toward "yes": a false "yes" only skips a delete; a false "no" destroys a live matte.
+// AE 23.0+: a matte can sit anywhere in the stack and serve several layers.
+// Before 23.0: the matte is always the layer directly ABOVE the layer it mattes,
+// so the layer to check is the one directly BELOW the candidate (index + 1).
 function isTrackMatte(lay) {
-    if (lay.index < 2) { return false; }
-    var above = lay.containingComp.layer(lay.index - 1);
-    return above.trackMatteType !== TrackMatteType.NO_TRACK_MATTE;
+    var comp = lay.containingComp, i, other;
+    try { if (lay.isTrackMatte === true) { return true; } } catch (e0) {}
+    if (parseFloat(app.version) >= 23) {
+        for (i = 1; i <= comp.numLayers; i++) {
+            other = comp.layer(i);
+            if (other.index === lay.index) { continue; }
+            try {   // cameras, lights and other non-AV layers have no matte properties
+                if (other.hasTrackMatte === true && other.trackMatteLayer !== null &&
+                    other.trackMatteLayer.index === lay.index) { return true; }
+            } catch (e1) {}
+        }
+        return false;
+    }
+    if (lay.index >= comp.numLayers) { return false; }
+    other = comp.layer(lay.index + 1);
+    try { return other.trackMatteType !== TrackMatteType.NO_TRACK_MATTE; } catch (e2) { return false; }
 }
 ```
+
+The previous version of this helper looked only at the layer directly *above* the candidate. That is
+wrong in every AE version: before 23.0 the matted layer sits *below* its matte, and since 23.0 the
+matted layer can be anywhere. Not yet live-tested: whether a matte placed below the layer it mattes
+reports `isTrackMatte === true` in 23.0+ (the docs say it should); the comp scan above covers it either way.
+
+To build or change a matte in 23.0+, use `layer.setTrackMatte(matteLayer, TrackMatteType.X)` and
+`layer.removeTrackMatte()`. Docsforadobe marks setting `trackMatteType` directly as Legacy (same page).
 
 **Related trap: a track matte does NOT scale with the layer it mattes.** If you scale a text layer
 by expression, its matte stays put and silently crops the new extent. Coupling the matte's scale to
@@ -1867,8 +1899,8 @@ unsaved work, the dirty state after a failure is always the build's own, so disc
 byte-for-byte the SAME LENGTH as the previous render, with a different checksum (ProRes pads frames to
 fixed sizes). A "same size means same file, skip the copy" collect rule therefore silently keeps stale
 media. `File.copy()` stamps the copy with the time it was copied, so compare dates as well: a source
-modified after the destination copy is a newer version, so refresh it (remove, then copy, because `copy()`
-does not overwrite). Only fall back to size (or a hash) when the dates don't settle it.
+modified after the destination copy is a newer version, so refresh it (copy over it; `copy()` overwrites, live test,
+After Effects (Beta) 27.1.0.63, 2026-12-10). Only fall back to size (or a hash) when the dates don't settle it.
 
 
 ## The Fill effect's "Opacity" at 0 hides the whole layer (AE 26.5, measured 2026-09-24)
@@ -2284,6 +2316,11 @@ Reference implementation: `Example Scripts/_tools/example_scroll.jsxinc` (`examp
   (`run.py` / host.jsx `run`) the same palette stayed open. Test palettes through the panel engine.
 - `$.global` is per engine. A probe for a script that declares `#targetengine "mytool"` must declare the same engine,
   or it sees nothing.
+- Not for `DoScriptFile` runs: three .jsx files sent one by one by AppleScript `DoScriptFile` (no wrapper), with
+  `#targetengine "a"` / `"b"` / `"a"` on line 1, all reported `$.engineName` "main" and shared one `$.global` (live test,
+  After Effects (Beta) 27.1.0.63, 2026-12-10). The per-engine result above came through a panel engine. File > Scripts
+  and Startup launches are untested, and so are AE 2026 (26.x) and release 27.0. To isolate a script launched by
+  `DoScriptFile`, namespace its globals instead of relying on `#targetengine`.
 
 ### Testing with real input (CONFIRMED, macctl / CGEvent)
 - Real mouse **drags** reach a palette's scrollbar and the window's resize edge. Real **clicks and typing** reach a modal
@@ -2335,7 +2372,9 @@ Each fact was predicted, then measured on a 16-bit ramp that carries every 15-bi
 - **Linearizing every layer before compositing changes edges.** Blending overlaps and anti-aliased edges in linear light
   read +1.4 to +3.3 levels against a pipeline that composites in gamma and linearizes only to average blur samples.
 - **`instanceof SolidSource` (UNVERIFIED, open).** True on a fresh solid, false on 406 solids in a reopened project.
-  Test `mainSource` with more than one method before trusting a type check.
+  Test `mainSource` with more than one method before trusting a type check. Docsforadobe's Class Hierarchy
+  (https://ae-scripting.docsforadobe.dev/introduction/classhierarchy/, accessed 2026-12-09) lists SolidSource as a
+  class with no caveat; that doesn't explain the reopened-project false result, so the entry stays UNVERIFIED.
 
 
 ## Scripts Claude drives: no AE dialogs (2026-10-29)

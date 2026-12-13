@@ -1,9 +1,22 @@
 {
   "name": "mastertools-plan-review",
-  "version": "0.1.6",
-  "description": "Plan and review module for Master Tools.",
+  "version": "0.1.7",
+  "description": "Challenge a plan before building, audit a build before shipping, and research with sources.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"
+  ],
+  "displayName": "Plan and Review",
+  "author": {
+    "name": "Master Tools"
+  },
+  "keywords": [
+    "planning",
+    "review",
+    "audit",
+    "research",
+    "qa",
+    "critique",
+    "pre-ship"
   ]
 }

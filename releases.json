@@ -1,217 +1,290 @@
 {
- "name": "Master Tools",
- "releases": [
-  {
-   "date": "2026-12-09",
-   "title": "READMEs and fuller descriptions for core and motion craft",
-   "featured": "Core and motion craft get READMEs and clearer descriptions, plus an example profile.",
-   "highlights": [
-    "Core and motion craft each get a README: what is inside, what it needs and how to install it.",
-    "Clearer descriptions, keywords and categories for both, in the plugin list and the marketplace.",
-    "The example profile the core points to is now in the repo: profiles/EXAMPLE.md."
-   ],
-   "plugins": {
-    "mastertools-core": [
-     "0.1.6",
-     "0.1.7"
-    ],
-    "mastertools-motion-craft": [
-     "0.1.8",
-     "0.1.9"
-    ]
-   }
-  },
-  {
-   "date": "2026-12-09",
-   "title": "Broadcast check for motion critique",
-   "featured": "Broadcast check: safe areas, read time, flash and shimmer, run on rendered frames.",
-   "highlights": [
-    "Motion critique gains a broadcast check. Run on rendered frames, it marks safe areas, text hold time, flash, red flash, pattern and thin-line shimmer pass, fail or not run, and reports scroll speed as advice. It screens; it is not a certified flash test.",
-    "New reference: broadcast thresholds, with a source for each standards-based number and the judgement calls marked.",
-    "Read time counts every word on screen against 160 words per minute, with a 1-second floor.",
-    "Photoshop UXP examples and a few knowledge tags use neutral names."
-   ],
-   "plugins": {
-    "mastertools-c4d-redshift": [
-     "0.1.7",
-     "0.1.8"
-    ],
-    "mastertools-frames": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-motion-craft": [
-     "0.1.7",
-     "0.1.8"
-    ],
-    "mastertools-photoshop-uxp": [
-     "0.1.2",
-     "0.1.3"
-    ]
-   }
-  },
-  {
-   "date": "2026-12-07",
-   "title": "Refined working preferences and craft lessons",
-   "highlights": [
-    "Working rules gain refined preferences: ask by the cost of a wrong guess, show drafts before polls, keep work out of temp folders, send deletes to a holding place first, restart only on an explicit word, leave in-use work alone.",
-    "New reference: Redshift render operations.",
-    "New reference: look calls for the elevate pass.",
-    "New reference: sound design for motion critique.",
-    "After Effects notes gain confirmed gotchas, with project names removed.",
-    "Profiles can override each newer rule with a named block; without one, the default wording applies."
-   ],
-   "plugins": {
-    "mastertools-after-effects": [
-     "0.1.5",
-     "0.1.6"
-    ],
-    "mastertools-c4d-redshift": [
-     "0.1.6",
-     "0.1.7"
-    ],
-    "mastertools-core": [
-     "0.1.4",
-     "0.1.6"
-    ],
-    "mastertools-motion-craft": [
-     "0.1.6",
-     "0.1.7"
-    ],
-    "mastertools-plan-review": [
-     "0.1.5",
-     "0.1.6"
-    ],
-    "mastertools-ui-design": [
-     "0.1.4",
-     "0.1.5"
-    ],
-    "mastertools-writing": [
-     "0.1.4",
-     "0.1.5"
-    ]
-   }
-  },
-  {
-   "date": "2026-12-04",
-   "title": "Cinema 4D camera moves",
-   "highlights": [
-    "New Cinema 4D camera moves guide.",
-    "Resumed threads read the newest notes first.",
-    "The account-switch notice starts the threads marked to keep."
-   ],
-   "plugins": {
-    "mastertools-c4d-redshift": [
-     "0.1.5",
-     "0.1.6"
-    ],
-    "mastertools-motion-craft": [
-     "0.1.5",
-     "0.1.6"
-    ],
-    "mastertools-threads": [
-     "0.1.4",
-     "0.1.5"
-    ]
-   }
-  },
-  {
-   "date": "2026-12-04",
-   "title": "Skill refresh and shorter working rules",
-   "highlights": [
-    "Refreshed skills: handoff, After Effects, elevate, motion critique and compositing.",
-    "Shorter always-on working rules."
-   ],
-   "plugins": {
-    "mastertools-after-effects": [
-     "0.1.4",
-     "0.1.5"
-    ],
-    "mastertools-c4d-redshift": [
-     "0.1.4",
-     "0.1.5"
-    ],
-    "mastertools-core": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-motion-craft": [
-     "0.1.4",
-     "0.1.5"
-    ],
-    "mastertools-plan-review": [
-     "0.1.4",
-     "0.1.5"
-    ],
-    "mastertools-threads": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-ui-design": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-writing": [
-     "0.1.3",
-     "0.1.4"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-09",
-   "title": "After Effects speed triage, elevate rounds, Redshift finals card",
-   "highlights": [
-    "After Effects speed triage for slow projects.",
-    "Elevate runs in rounds.",
-    "Redshift settings card before final renders.",
-    "Challenger and motion system skills refreshed.",
-    "Motion critique gains a fix-round mode.",
-    "Career: posted salary bands for named employers removed."
-   ],
-   "plugins": {
-    "mastertools-after-effects": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-c4d-redshift": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-career": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-core": [
-     "0.1.2",
-     "0.1.3"
-    ],
-    "mastertools-motion-craft": [
-     "0.1.2",
-     "0.1.4"
-    ],
-    "mastertools-plan-review": [
-     "0.1.3",
-     "0.1.4"
-    ],
-    "mastertools-threads": [
-     "0.1.2",
-     "0.1.3"
-    ],
-    "mastertools-writing": [
-     "0.1.2",
-     "0.1.3"
-    ]
-   }
-  },
-  {
-   "date": "2026-11-03",
-   "title": "First public release",
-   "highlights": [
-    "14 plugins under the Master Tools name: a core of working rules and model routing, plus modules for After Effects, Cinema 4D and Redshift, motion, frames, Photoshop UXP, UI design, writing, planning and review, threads, ledgers, career, leadership and developer work.",
-    "MIT licence in every plugin.",
-    "README with install steps."
-   ],
-   "plugins": {}
-  }
- ]
+  "name": "Master Tools",
+  "releases": [
+    {
+      "date": "2026-12-13",
+      "title": "After Effects facts brought current, clearer plugin listings, cleaner first run",
+      "featured": "After Effects facts brought up to date, and every plugin gets a README.",
+      "highlights": [
+        "After Effects: UXP is now in public beta in After Effects Beta, so the skill no longer rules it out; version facts, CEP dates and file-copy behaviour are corrected and scoped to the version tested.",
+        "After Effects: the track-matte check no longer risks deleting a live matte, and new guidance covers batch renders that stop mid-way and panels that load the wrong engine version.",
+        "Every plugin now has a README, a plain description, keywords and a display name.",
+        "The core start note about the main model now follows the profile's main_model setting and stays quiet without one.",
+        "Skill-to-skill references now use full plugin names, so all 44 resolve; three wrong names are fixed.",
+        "Cinema 4D: ten new knowledge cards on traps in scripted scenes, from live tests in Cinema 4D 2027.",
+        "Motion: easing and token facts updated to current Material and Rive pages; three skill headers now load in Adobe's own tools.",
+        "New repo check: tools/lint_skill_adobe.py checks skill headers and description length."
+      ],
+      "plugins": {
+        "mastertools-after-effects": [
+          "0.1.6",
+          "0.1.7"
+        ],
+        "mastertools-c4d-redshift": [
+          "0.1.8",
+          "0.1.9"
+        ],
+        "mastertools-career": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-core": [
+          "0.1.7",
+          "0.1.8"
+        ],
+        "mastertools-developer": [
+          "0.1.2",
+          "0.1.3"
+        ],
+        "mastertools-frames": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-leadership": [
+          "0.1.2",
+          "0.1.3"
+        ],
+        "mastertools-ledgers": [
+          "0.1.2",
+          "0.1.3"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.9",
+          "0.1.10"
+        ],
+        "mastertools-photoshop-uxp": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-plan-review": [
+          "0.1.6",
+          "0.1.7"
+        ],
+        "mastertools-threads": [
+          "0.1.5",
+          "0.1.6"
+        ],
+        "mastertools-ui-design": [
+          "0.1.5",
+          "0.1.6"
+        ],
+        "mastertools-writing": [
+          "0.1.5",
+          "0.1.6"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "title": "READMEs and fuller descriptions for core and motion craft",
+      "featured": "Core and motion craft get READMEs and clearer descriptions, plus an example profile.",
+      "highlights": [
+        "Core and motion craft each get a README: what is inside, what it needs and how to install it.",
+        "Clearer descriptions, keywords and categories for both, in the plugin list and the marketplace.",
+        "The example profile the core points to is now in the repo: profiles/EXAMPLE.md."
+      ],
+      "plugins": {
+        "mastertools-core": [
+          "0.1.6",
+          "0.1.7"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.8",
+          "0.1.9"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Broadcast check for motion critique",
+      "featured": "Broadcast check: safe areas, read time, flash and shimmer, run on rendered frames.",
+      "highlights": [
+        "Motion critique gains a broadcast check. Run on rendered frames, it marks safe areas, text hold time, flash, red flash, pattern and thin-line shimmer pass, fail or not run, and reports scroll speed as advice. It screens; it is not a certified flash test.",
+        "New reference: broadcast thresholds, with a source for each standards-based number and the judgement calls marked.",
+        "Read time counts every word on screen against 160 words per minute, with a 1-second floor.",
+        "Photoshop UXP examples and a few knowledge tags use neutral names."
+      ],
+      "plugins": {
+        "mastertools-c4d-redshift": [
+          "0.1.7",
+          "0.1.8"
+        ],
+        "mastertools-frames": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.7",
+          "0.1.8"
+        ],
+        "mastertools-photoshop-uxp": [
+          "0.1.2",
+          "0.1.3"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Refined working preferences and craft lessons",
+      "highlights": [
+        "Working rules gain refined preferences: ask by the cost of a wrong guess, show drafts before polls, keep work out of temp folders, send deletes to a holding place first, restart only on an explicit word, leave in-use work alone.",
+        "New reference: Redshift render operations.",
+        "New reference: look calls for the elevate pass.",
+        "New reference: sound design for motion critique.",
+        "After Effects notes gain confirmed gotchas, with project names removed.",
+        "Profiles can override each newer rule with a named block; without one, the default wording applies."
+      ],
+      "plugins": {
+        "mastertools-after-effects": [
+          "0.1.5",
+          "0.1.6"
+        ],
+        "mastertools-c4d-redshift": [
+          "0.1.6",
+          "0.1.7"
+        ],
+        "mastertools-core": [
+          "0.1.4",
+          "0.1.6"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.6",
+          "0.1.7"
+        ],
+        "mastertools-plan-review": [
+          "0.1.5",
+          "0.1.6"
+        ],
+        "mastertools-ui-design": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-writing": [
+          "0.1.4",
+          "0.1.5"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Cinema 4D camera moves",
+      "highlights": [
+        "New Cinema 4D camera moves guide.",
+        "Resumed threads read the newest notes first.",
+        "The account-switch notice starts the threads marked to keep."
+      ],
+      "plugins": {
+        "mastertools-c4d-redshift": [
+          "0.1.5",
+          "0.1.6"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.5",
+          "0.1.6"
+        ],
+        "mastertools-threads": [
+          "0.1.4",
+          "0.1.5"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Skill refresh and shorter working rules",
+      "highlights": [
+        "Refreshed skills: handoff, After Effects, elevate, motion critique and compositing.",
+        "Shorter always-on working rules."
+      ],
+      "plugins": {
+        "mastertools-after-effects": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-c4d-redshift": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-core": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-plan-review": [
+          "0.1.4",
+          "0.1.5"
+        ],
+        "mastertools-threads": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-ui-design": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-writing": [
+          "0.1.3",
+          "0.1.4"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "title": "After Effects speed triage, elevate rounds, Redshift finals card",
+      "highlights": [
+        "After Effects speed triage for slow projects.",
+        "Elevate runs in rounds.",
+        "Redshift settings card before final renders.",
+        "Challenger and motion system skills refreshed.",
+        "Motion critique gains a fix-round mode.",
+        "Career: posted salary bands for named employers removed."
+      ],
+      "plugins": {
+        "mastertools-after-effects": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-c4d-redshift": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-career": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-core": [
+          "0.1.2",
+          "0.1.3"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.2",
+          "0.1.4"
+        ],
+        "mastertools-plan-review": [
+          "0.1.3",
+          "0.1.4"
+        ],
+        "mastertools-threads": [
+          "0.1.2",
+          "0.1.3"
+        ],
+        "mastertools-writing": [
+          "0.1.2",
+          "0.1.3"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "title": "First public release",
+      "highlights": [
+        "14 plugins under the Master Tools name: a core of working rules and model routing, plus modules for After Effects, Cinema 4D and Redshift, motion, frames, Photoshop UXP, UI design, writing, planning and review, threads, ledgers, career, leadership and developer work.",
+        "MIT licence in every plugin.",
+        "README with install steps."
+      ],
+      "plugins": {}
+    }
+  ]
 }

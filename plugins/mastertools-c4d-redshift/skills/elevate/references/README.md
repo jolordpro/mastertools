@@ -64,9 +64,9 @@ Knowledge base for /elevate: elevation ideas for a mostly built C4D or AE scene,
 - **S→W:** strong to world-class. Use these for scenes that are already solid.
 
 **→** (hand-off)
-- **RS:** `c4d-redshift:redshift`. Any render value goes here.
-- **AE:** `after-effects:after-effects-engineering`, when installed.
-- **SD:** `plan-review:shakedown`, when installed. Defects and legal levels.
+- **RS:** `mastertools-c4d-redshift:redshift`. Any render value goes here.
+- **AE:** `mastertools-after-effects:after-effects-engineering`, when installed.
+- **SD:** `mastertools-plan-review:shakedown`, when installed. Defects and legal levels.
 - **—:** no hand-off.
 
 ## Judgeability flags (the "Read" sections)

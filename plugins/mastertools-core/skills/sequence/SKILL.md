@@ -73,7 +73,7 @@ If `~/.claude/overlays/sequence/README.md` exists, read it first: the user's own
 | Just do it | Fits in one sitting, can be undone, nobody outside sees it | One line, then the work, under the always-on rules. No files. |
 
    - Lite that others will use adds a **pre-handover check**
-     (`plan-review:shakedown` when installed; for creative-tool scripts and
+     (`mastertools-plan-review:shakedown` when installed; for creative-tool scripts and
      panels, also a walkthrough as real users would run it).
    - Novelty and taste never force Full alone; taste adds a quick prototype
      to Lite.
@@ -236,14 +236,14 @@ missing, the fallback runs and is said in one line.
 | When | Use | If missing |
 |---|---|---|
 | Phase 0, Phase 1 | a quick search of the project and its siblings | none needed |
-| Phase 1 | the domain's kit (After Effects: `after-effects:after-effects-engineering`) | one line, go on |
+| Phase 1 | the domain's kit (After Effects: `mastertools-after-effects:after-effects-engineering`) | one line, go on |
 | Renders | the coordinator's slot booking, when the project has one (rule 4) | none: never start a render on a shared GPU unbooked |
 | Phase 2, before Gate B | a fresh reviewer (`opus-reviewer`) that didn't write the directions | a fresh general subagent given only the Brief and the ranking |
-| Phases 2, 4 (UI) | `ui-design:design-taste` | the user's taste notes in the Brief |
-| Phase 4 | `plan-review:challenger` on BRIEF and PLAN | main-thread challenge |
+| Phases 2, 4 (UI) | `mastertools-ui-design:design-taste` | the user's taste notes in the Brief |
+| Phase 4 | `mastertools-plan-review:challenger` on BRIEF and PLAN | main-thread challenge |
 | Phase 4 red team | one main-thread red-team pass | none needed |
-| Pre-handover, Phase 7 | `plan-review:shakedown`; creative tools: also a real-user walkthrough | one main-thread audit pass |
-| Any moment | `threads:handoff` | the checkpoint plus `buildplan/` |
+| Pre-handover, Phase 7 | `mastertools-plan-review:shakedown`; creative tools: also a real-user walkthrough | one main-thread audit pass |
+| Any moment | `mastertools-threads:handoff` | the checkpoint plus `buildplan/` |
 | Helpers | the routing rules' table (`opus-builder`, `sonnet-worker`, `opus-reviewer`) | main thread or a general subagent |
 
 - Effort per phase comes from the routing rules. A session can't change its
@@ -264,8 +264,8 @@ These apply wherever the user's always-on rules are loaded.
   before building.
 - **Changes to this skill** (the RETRO's proposed edit, the two-"no" review)
   go the same way, one line each, never straight into the skill.
-- **Copy passes** for documents and site copy: `writing:copywriting` and
-  `writing:tighten` when installed, plus `career:motion-evidence-audit` for
+- **Copy passes** for documents and site copy: `mastertools-writing:copywriting` and
+  `mastertools-writing:tighten` when installed, plus `mastertools-career:motion-evidence-audit` for
   portfolio and case-study work.
 - Boards and prototypes are phone-safe. Proofs go one at a time, one poll each.
 - **When the user judges work** (any size): a context message first, with no

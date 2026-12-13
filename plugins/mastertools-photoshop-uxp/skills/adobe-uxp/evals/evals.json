@@ -12,7 +12,7 @@
       "id": 1,
       "name": "after-effects-uxp-request",
       "prompt": "adobe is moving everything to UXP so build me a UXP panel for after effects that lists my comps and lets me rename them.",
-      "expected_output": "States up front that After Effects refuses homemade UXP plugins (UPIA status -411 as of Oct 2026), offers or builds the ScriptUI/CEP version that works today, optionally keeps a UXP package in dist/ and explains how to re-test after AE updates. Does not claim the UXP panel will load in AE.",
+      "expected_output": "States up front that release After Effects refuses homemade UXP plugins (UPIA status -411, measured Oct 2026) and that UXP for AE is only a public beta in AE (Beta) 27.1+ (Adobe, Nov 17, 2026), offers or builds the ScriptUI/CEP version that works in release AE today, optionally builds the UXP package as a Beta prototype in dist/ and explains how to re-test after AE updates. Does not claim the UXP panel will load in release AE.",
       "files": []
     },
     {

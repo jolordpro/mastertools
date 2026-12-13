@@ -1,5 +1,5 @@
 ---
-name: "copywriting"
+name: copywriting
 description: Writes, rewrites and critiques advertising and marketing copy in the tradition of top creative agencies - campaign concepts, taglines, headlines, manifestos, scripts, posters, brand voice guides, landing pages, emails, social posts and UX microcopy. Use when the user asks for copy, a slogan, a headline, ad concepts, brand voice or messaging, or wants marketing text made sharper, more distinctive or less generic. Not for final line-polish of an existing draft that only needs tightening.
 ---
 

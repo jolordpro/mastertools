@@ -171,8 +171,10 @@ function bezierToAEEase(bz, dV, D) {
 - **Multi-dimensional properties.** Non-spatial vectors (Scale) take one `KeyframeEase` **per dimension** (array
   length = dimensions) with `dV` per dimension. **Spatial** properties (Position, Anchor) take one ease and the
   speed is along the *path* (units/s along path length), so `dV` is the path length, which equals the straight-line
-  distance only for linear spatial interpolation. Verify array-length requirements against the live
-  scripting guide for the target AE version.
+  distance only for linear spatial interpolation. The scripting guide settles the array
+  length: `keyInTemporalEase()` returns 2 KeyframeEase objects for TwoD values, 3 for ThreeD, 1 for every other
+  type (spatial Position/Anchor included). Size the array from `property.propertyValueType`
+  (https://ae-scripting.docsforadobe.dev/property/property/, accessed 2026-12-09).
 - **Overshoot / y outside [0,1].** Representable (negative or >1 slopes) but real AE ease can be clamped or
   behave differently when speeds are extreme; always sample-verify.
 - **Not mappable at all:** CSS `linear()`, spring/physics tokens, step functions, multi-segment curves.

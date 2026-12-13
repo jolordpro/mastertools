@@ -29,11 +29,15 @@ Confidence: **measured** = installed and ran on this Mac; **observed** = seen in
 - CEP still works; CEP panels are greyed in Window ▸ Extensions until a project is open.
 - Premiere has **no AppleScript dictionary** (`sdef` is empty). External control = CEP debug port (see testing.md).
 
-### After Effects: `aftereffects` ❌
-- UPIA `--install` → `Failed to install, status = -411!` for host ids `aftereffects`, `AEFT`, `AE`, minVersions 20–26.
+### After Effects: `aftereffects` ❌ release builds · ✅ AE (Beta) 27.1+ public beta
+- **Beta (docs):** Adobe opened a UXP public beta for After Effects on Nov 17, 2026: AE (Beta) 27.1 only (build
+  27.1.0.045 supports UXP 9.4), developed with UXP Developer Tool 2.4, which has an `ae-quick-starter` template. Not in
+  shipping AE 27.0. Sources: https://forums.creativeclouddeveloper.com/t/after-effects-is-adding-uxp-plugin-support-public-beta-now-open/12446 and https://developer.adobe.com/after-effects/uxp/, both accessed 2026-12-09. Not installed or
+  measured here yet; re-run the probe below in AE (Beta) before relying on it.
+- **Release (measured, AE 26.5.0, 2026-10-08):** UPIA `--install` → `Failed to install, status = -411!` for host ids `aftereffects`, `AEFT`, `AE`, minVersions 20–26.
 - The app bundle has `Contents/UXP/plugins` (Adobe's own: Frame.io, Stock, creative-copilot with `"app": "aftereffects"`)
   and `dvauxphost.framework`, so the runtime exists; outside plugins are blocked (observed).
-- Use ScriptUI panels / CEP for AE.
+- Use ScriptUI panels / CEP for production AE tools; UXP only for prototypes on AE (Beta).
 
 ### Illustrator: `AI` ❌
 - UPIA → `status = -411` for `AI` (min 26/30) and `ILST`.

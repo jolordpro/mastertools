@@ -11,7 +11,7 @@ library covers a topic, the library governs over general knowledge.
 
 ## Find the library first
 
-The library is not inside this plugin. Before anything else, every session:
+A copy of the library ships with this plugin, in its `library/` folder; a newer copy can live elsewhere. Before anything else, every session:
 
 ```
 python3 -I <this skill>/scripts/library.py where
