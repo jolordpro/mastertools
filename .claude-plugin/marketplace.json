@@ -9,7 +9,7 @@
       "name": "mastertools-core",
       "source": "./plugins/mastertools-core",
       "description": "Working rules for creative work, loaded at every session start from a short profile: model routing with helper agents, a build method for work that spans sessions, a check before saying Claude can't do something, and hooks that guard against lost context.",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "displayName": "Core",
       "category": "productivity",
       "tags": [
@@ -57,7 +57,7 @@
       "name": "mastertools-c4d-redshift",
       "source": "./plugins/mastertools-c4d-redshift",
       "description": "Cinema 4D and Redshift: render settings and noise triage, a polish pass for near-finished shots, teardowns that measure how a finished scene was built, plate measurement for compositing, and a sourced knowledge base of dated cards.",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "displayName": "Cinema 4D and Redshift",
       "category": "design",
       "tags": [
@@ -167,7 +167,7 @@
       "name": "mastertools-motion-craft",
       "source": "./plugins/mastertools-motion-craft",
       "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "displayName": "Motion Craft",
       "category": "design",
       "tags": [
@@ -227,7 +227,7 @@
       "name": "mastertools-threads",
       "source": "./plugins/mastertools-threads",
       "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it. Thread list needs the Claude desktop app on macOS.",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "displayName": "Threads and Handoff",
       "category": "productivity",
       "tags": [

@@ -1,6 +1,6 @@
 {
   "name": "mastertools-core",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Working rules for creative work, loaded at every session start from a short profile: model routing with helper agents, a build method for work that spans sessions, a check before saying Claude can't do something, and hooks that guard against lost context.",
   "license": "MIT",
   "userConfig": {

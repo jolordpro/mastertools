@@ -1,6 +1,6 @@
 {
   "name": "mastertools-c4d-redshift",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Cinema 4D and Redshift: render settings and noise triage, a polish pass for near-finished shots, teardowns that measure how a finished scene was built, plate measurement for compositing, and a sourced knowledge base of dated cards.",
   "license": "MIT",
   "dependencies": [

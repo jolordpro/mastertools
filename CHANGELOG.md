@@ -2,6 +2,16 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-13 · Linux fixes and OpenCV 5 support
+
+- Core: on Linux the compaction guard now reads file times correctly, so a recent "Safe to compact: no" holds off automatic compaction there too.
+- Threads: on Linux, which reuses file numbers at once, the account-switch lock no longer mistakes a fresh lock for a stale one and deletes it.
+- Cinema 4D: post-composite plate analysis now runs on OpenCV builds without the HOG people detector (OpenCV 5.1 among them) and skips only that step.
+- Motion critique: the broadcast check now stops with a plain message when ffmpeg's EXR decoder has no apply_trc option (newer builds), instead of a bare read error, and names ffprobe's own error when it can't read an input.
+- The GitHub check now passes on macOS and Linux.
+
+Versions: c4d-redshift 0.1.10 → 0.1.11, core 0.1.9 → 0.1.10, motion-craft 0.1.11 → 0.1.12, threads 0.1.7 → 0.1.8
+
 ## 2026-12-13 · Guided setup, a doctor for missing tools, and tests across the toolkit
 
 - Core: `/mastertools-core:setup` writes a profile from five short questions; `setup add` adds a house rule later, `setup paste` prints a short version for the Claude chat apps, and the default rules still load with no profile.

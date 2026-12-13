@@ -3,6 +3,36 @@
   "releases": [
     {
       "date": "2026-12-13",
+      "title": "Linux fixes and OpenCV 5 support",
+      "featured": "Linux fixes for the compaction guard and the thread lock, plus OpenCV 5 support.",
+      "highlights": [
+        "Core: on Linux the compaction guard now reads file times correctly, so a recent \"Safe to compact: no\" holds off automatic compaction there too.",
+        "Threads: on Linux, which reuses file numbers at once, the account-switch lock no longer mistakes a fresh lock for a stale one and deletes it.",
+        "Cinema 4D: post-composite plate analysis now runs on OpenCV builds without the HOG people detector (OpenCV 5.1 among them) and skips only that step.",
+        "Motion critique: the broadcast check now stops with a plain message when ffmpeg's EXR decoder has no apply_trc option (newer builds), instead of a bare read error, and names ffprobe's own error when it can't read an input.",
+        "The GitHub check now passes on macOS and Linux."
+      ],
+      "plugins": {
+        "mastertools-core": [
+          "0.1.9",
+          "0.1.10"
+        ],
+        "mastertools-c4d-redshift": [
+          "0.1.10",
+          "0.1.11"
+        ],
+        "mastertools-threads": [
+          "0.1.7",
+          "0.1.8"
+        ],
+        "mastertools-motion-craft": [
+          "0.1.11",
+          "0.1.12"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
       "title": "Guided setup, a doctor for missing tools, and tests across the toolkit",
       "featured": "A new setup command writes a profile from five short questions.",
       "highlights": [
