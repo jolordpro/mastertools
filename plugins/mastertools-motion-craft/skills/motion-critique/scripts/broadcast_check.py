@@ -202,9 +202,30 @@ class DecodeError(Exception):
 ALPHA_FMTS = ("rgba", "argb", "bgra", "abgr", "yuva", "gbrap", "ya8", "ya16", "rgba64", "bgra64")
 
 
+_EXR_TRC = []
+
+
+def exr_trc_supported():
+    """True when this ffmpeg's EXR decoder still has the apply_trc option (newer builds dropped it)."""
+    if not _EXR_TRC:
+        try:
+            p = subprocess.run(["ffmpeg", "-hide_banner", "-h", "decoder=exr"], capture_output=True, text=True, timeout=30)
+            _EXR_TRC.append("apply_trc" in (p.stdout + p.stderr))
+        except (OSError, subprocess.TimeoutExpired):
+            _EXR_TRC.append(False)
+    return _EXR_TRC[0]
+
+
 def trc_args(path):
     """Scene-linear EXR has no display curve; encode it with the sRGB curve on decode."""
-    return ["-apply_trc", "iec61966_2_1"] if path.lower().endswith(".exr") else []
+    if not path.lower().endswith(".exr"):
+        return []
+    if not exr_trc_supported():
+        raise SystemExit("bad input: this ffmpeg's EXR decoder has no apply_trc option, so linear EXR can't be "
+                         "encoded for display and would read too dark. Convert the frames to display-encoded "
+                         "PNG or TIFF first, or use an ffmpeg build whose EXR decoder lists apply_trc "
+                         "(`ffmpeg -h decoder=exr`).")
+    return ["-apply_trc", "iec61966_2_1"]
 
 
 def probe(path):

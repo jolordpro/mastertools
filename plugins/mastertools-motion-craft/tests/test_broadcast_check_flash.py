@@ -104,6 +104,17 @@ class FlashAndPattern(unittest.TestCase):
         rc, out = self.run_check(self.clip("reverse", e, e, e, 1))
         self.assertTrue(self.line(out, "Pattern").startswith("Pattern: fail"), out)
 
+    def test_exr_without_apply_trc_stops_clearly(self):
+        saved = list(bc._EXR_TRC)
+        try:
+            bc._EXR_TRC[:] = [False]
+            with self.assertRaises(SystemExit) as e:
+                bc.trc_args("f001.exr")
+            self.assertIn("apply_trc", str(e.exception))
+            self.assertEqual(bc.trc_args("f001.png"), [])
+        finally:
+            bc._EXR_TRC[:] = saved
+
     def test_linear_exr_is_encoded(self):
         # A scene-linear strobe between 0 and 0.18 (sRGB code ~118, ~37 cd/m2) must fail.
         # Read as display-encoded, 0.18 would be ~2 cd/m2 and pass.
@@ -115,6 +126,8 @@ class FlashAndPattern(unittest.TestCase):
                             "-pix_fmt", "gbrpf32le", os.path.join(d, "f%03d.exr")], capture_output=True)
         if r.returncode:
             self.skipTest("this ffmpeg can't write float EXR: " + r.stderr.decode()[-200:])
+        if not bc.exr_trc_supported():
+            self.skipTest("this ffmpeg's EXR decoder has no apply_trc option")
         rc, out = self.run_check(d, "--fps", "30")
         self.assertTrue(self.line(out, "Flash").startswith("Flash: fail"), out)
         self.assertEqual(bc.trc_args("a.png"), [])
