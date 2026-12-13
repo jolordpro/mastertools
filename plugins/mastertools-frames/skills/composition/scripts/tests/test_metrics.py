@@ -136,7 +136,13 @@ def run_all():
         im = _I.new("RGB", (960, 540), (235, 238, 240))
         d = _D.Draw(im)
         d.rectangle([630, 395, 865, 472], fill=(119, 145, 131))
-        f = _F.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 33)
+        f = None
+        for fp in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+            if os.path.exists(fp):
+                f = _F.truetype(fp, 33)
+                break
+        if f is None:  # Pillow 10.1+ ships a scalable default font
+            f = _F.load_default(size=33)
         d.text((646, 405), "THIS WEEK", font=f, fill=(108, 109, 127))
         tb = d.textbbox((646, 405), "THIS WEEK", font=f)
         bgr_p = np.asarray(im)[..., ::-1].copy()

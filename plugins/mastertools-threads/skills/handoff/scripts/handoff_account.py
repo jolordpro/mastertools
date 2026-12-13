@@ -167,7 +167,9 @@ def take_over(seen):
         got = os.stat(aside)
     except OSError:
         return False
-    if (got.st_dev, got.st_ino) != (seen.st_dev, seen.st_ino):
+    # Same file = same device, inode AND modification time: Linux reuses a freed inode number at once,
+    # so a fresh lock made after the stale one was removed can carry the stale lock's inode.
+    if (got.st_dev, got.st_ino, got.st_mtime_ns) != (seen.st_dev, seen.st_ino, seen.st_mtime_ns):
         try:
             os.link(aside, LOCK)
         except OSError:

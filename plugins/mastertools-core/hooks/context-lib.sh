@@ -21,8 +21,10 @@ compact_window() {
 # File age in seconds (macOS stat, then GNU stat).
 file_age() {
   local m
-  m=$(stat -f %m "$1" 2>/dev/null || stat -c %Y "$1" 2>/dev/null) || return 0
-  [ -n "$m" ] && echo $(( $(date +%s) - m ))
+  # GNU stat first: on Linux `stat -f` means file-system status and prints text, not a time.
+  m=$(stat -c %Y "$1" 2>/dev/null) || m=$(stat -f %m "$1" 2>/dev/null) || return 0
+  case "$m" in ''|*[!0-9]*) return 0 ;; esac
+  echo $(( $(date +%s) - m ))
 }
 
 # "no" when PROGRESS.md in the given folder says "Safe to compact: no"; otherwise nothing.

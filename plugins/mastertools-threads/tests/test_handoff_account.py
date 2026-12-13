@@ -117,6 +117,7 @@ class AccountNudge(unittest.TestCase):
         os.utime(lock, (time.time() - 3600,) * 2)
         self.assertIn('Live thread', self.run_hook(NEW))
 
+    @unittest.skipUnless(shutil.which('chflags'), 'needs chflags (macOS) to make a file that cannot be moved')
     def test_lock_that_cannot_be_moved_gives_up_in_time(self):
         self.run_hook(OLD)
         lock = os.path.join(self.conf, 'last-account.lock')
@@ -158,6 +159,14 @@ class AccountNudge(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertEqual(p.stdout.split(), ['False', 'True', 'False'])
         self.assertEqual([n for n in os.listdir(self.conf) if '.stale.' in n], [])
+
+    def test_takeover_never_steals_a_lock_that_reused_the_inode(self):
+        # Linux hands a freed inode number straight to the next file, so a fresh lock can share the stale
+        # lock's inode. Simulate it on any system: same file, newer time. take_over must refuse.
+        driver = "import os, sys, time; sys.path.insert(0, %r)\nimport handoff_account as a\nopen(a.LOCK, 'w').close(); os.utime(a.LOCK, (time.time() - 3600,) * 2)\nseen = os.stat(a.LOCK)\nos.utime(a.LOCK, None)\nprint(a.take_over(seen), os.path.exists(a.LOCK))\n" % os.path.dirname(SCRIPT)
+        p = subprocess.run([sys.executable, '-I', '-c', driver], capture_output=True, text=True, env=self.env(NEW), timeout=30)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout.split(), ['False', 'True'])
 
     def test_state_with_wrong_types_is_replaced(self):
         for bad in ({'account': OLD, 'from': NEW, 'at': 'yesterday', 'shown': False}, {'account': OLD, 'from': 7, 'at': 1.0, 'shown': False}, {'account': ['x'], 'from': None, 'at': 1.0, 'shown': True}):

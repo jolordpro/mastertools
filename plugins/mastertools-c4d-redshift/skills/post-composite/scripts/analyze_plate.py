@@ -1035,10 +1035,15 @@ def analyze_subject(stack_small, cam_class, sc_small, keyframes_small_idx, shift
     n = len(stack_small)
     h, w = stack_small[0].shape
     out = {"method": None}
-    hog = cv2.HOGDescriptor()
-    hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
     people = []
-    for t in keyframes_small_idx:
+    # Some OpenCV builds (OpenCV 5 wheels among them) ship without the HOG people detector; skip it there.
+    hog = None
+    if hasattr(cv2, "HOGDescriptor") and hasattr(cv2, "HOGDescriptor_getDefaultPeopleDetector"):
+        hog = cv2.HOGDescriptor()
+        hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+    else:
+        out["hog_people_skipped"] = "this OpenCV build has no HOG people detector"
+    for t in (keyframes_small_idx if hog is not None else []):
         g = stack_small[t]
         rects, wts = hog.detectMultiScale(g, winStride=(8, 8), padding=(16, 16), scale=1.05)
         for (x, y, rw, rh), wt in zip(rects, np.ravel(wts) if len(rects) else []):

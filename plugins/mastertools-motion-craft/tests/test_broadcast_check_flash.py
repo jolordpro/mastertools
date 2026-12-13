@@ -44,7 +44,10 @@ class FlashAndPattern(unittest.TestCase):
         return p.returncode, p.stdout + p.stderr
 
     def line(self, out, label):
-        return next(l.strip() for l in out.splitlines() if l.strip().startswith(label + ":"))
+        for l in out.splitlines():
+            if l.strip().startswith(label + ":"):
+                return l.strip()
+        self.fail("no %s: line; the check printed:\n%s" % (label, out[-3000:]))
 
     def test_fast_flash_fails_slow_passes(self):
         on = "if(mod(floor(N/3),2),255,0)"            # 5 flashes a second
