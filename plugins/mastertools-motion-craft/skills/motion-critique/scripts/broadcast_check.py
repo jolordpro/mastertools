@@ -27,6 +27,7 @@ test; broadcasters that require one (Ofcom in the UK, for example) expect a cert
 Needs ffmpeg and ffprobe on PATH. Python standard library only.
 """
 import argparse
+import atexit
 import bisect
 import glob
 import json
@@ -207,6 +208,8 @@ _EXR_TRC = []
 
 def exr_trc_supported():
     """True when this ffmpeg's EXR decoder still has the apply_trc option (newer builds dropped it)."""
+    if not _EXR_TRC and os.environ.get("BCHECK_NO_APPLY_TRC"):  # tests: force the lookup-table path
+        _EXR_TRC.append(False)
     if not _EXR_TRC:
         try:
             p = subprocess.run(["ffmpeg", "-hide_banner", "-h", "decoder=exr"], capture_output=True, text=True, timeout=30)
@@ -217,15 +220,56 @@ def exr_trc_supported():
 
 
 def trc_args(path):
-    """Scene-linear EXR has no display curve; encode it with the sRGB curve on decode."""
-    if not path.lower().endswith(".exr"):
+    """Scene-linear EXR has no display curve; encode it with the sRGB curve on decode. On an ffmpeg
+    without apply_trc, main() has already converted EXR to display-encoded PNG (exr_to_display)."""
+    if not path.lower().endswith(".exr") or not exr_trc_supported():
         return []
-    if not exr_trc_supported():
-        raise SystemExit("bad input: this ffmpeg's EXR decoder has no apply_trc option, so linear EXR can't be "
-                         "encoded for display and would read too dark. Convert the frames to display-encoded "
-                         "PNG or TIFF first, or use an ffmpeg build whose EXR decoder lists apply_trc "
-                         "(`ffmpeg -h decoder=exr`).")
     return ["-apply_trc", "iec61966_2_1"]
+
+
+def is_exr_input(path):
+    """True for an .exr file, or a folder whose most common frame extension is .exr."""
+    if os.path.isdir(path):
+        exts = [os.path.splitext(f)[1].lower() for f in os.listdir(path) if not f.startswith(".") and os.path.splitext(f)[1]]
+        return bool(exts) and max(set(exts), key=exts.count) == ".exr"
+    return path.lower().endswith(".exr")
+
+
+def srgb_cube(path, n=4096):
+    """Write a 1D LUT (.cube) holding the sRGB encode curve (IEC 61966-2-1) for linear 0-1 input."""
+    with open(path, "w") as f:
+        f.write(f"LUT_1D_SIZE {n}\nLUT_1D_INPUT_RANGE 0.0 1.0\n")
+        for i in range(n):
+            x = i / (n - 1)
+            y = x * 12.92 if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
+            f.write(f"{y:.7f} {y:.7f} {y:.7f}\n")
+
+
+def exr_to_display(inp, work):
+    """Newer ffmpeg builds dropped the EXR decoder's apply_trc option. Encode linear EXR with the same
+    sRGB curve through a lookup table (lut1d), into 16-bit PNG under `work`; returns the new path.
+    On ffmpeg 8.1.2 the table and apply_trc give identical 8-bit values (live test, 2026-12-13)."""
+    cube = os.path.join(work, "srgb.cube")
+    if not os.path.exists(cube):
+        srgb_cube(cube)
+    if os.path.isdir(inp):
+        files = sorted(f for f in os.listdir(inp) if f.lower().endswith(".exr") and not f.startswith("."))
+        first, src = os.path.join(inp, files[0]), ["-pattern_type", "glob", "-i", os.path.join(glob.escape(inp), "*" + os.path.splitext(files[0])[1])]
+        out_dir = os.path.join(work, "frames")
+        os.makedirs(out_dir, exist_ok=True)
+        out = os.path.join(out_dir, "f%06d.png")
+    else:
+        first, src = inp, ["-i", inp]
+        out = os.path.join(work, "plate.png")
+    pq = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt",
+                         "-of", "csv=p=0", first], capture_output=True, text=True)
+    fmt = "rgba64be" if any(pq.stdout.strip().startswith(f) for f in ALPHA_FMTS) else "rgb48be"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-vf", f"lut1d=file='{cube}':interp=linear",
+                        "-pix_fmt", fmt, *([] if os.path.isdir(inp) else ["-frames:v", "1"]), out],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"bad input: couldn't encode EXR for display ({(r.stderr.strip().splitlines() or ['no message'])[-1][:200]})")
+    return out_dir if os.path.isdir(inp) else out
 
 
 def probe(path):
@@ -646,6 +690,15 @@ def main(argv=None):
     if not os.path.exists(a.input):
         print(f"bad input: {a.input} not found", file=sys.stderr)
         return 2
+    exr_note = None
+    if not exr_trc_supported() and (is_exr_input(a.input) or (a.plate and os.path.isfile(a.plate) and is_exr_input(a.plate))):
+        work = tempfile.mkdtemp(prefix="bcheck-exr-")
+        atexit.register(shutil.rmtree, work, True)
+        if is_exr_input(a.input):
+            a.input = exr_to_display(a.input, work)
+        if a.plate and os.path.isfile(a.plate) and is_exr_input(a.plate):
+            a.plate = exr_to_display(a.plate, work)
+        exr_note = "EXR: encoded with the sRGB curve through a lookup table (this ffmpeg's EXR decoder has no apply_trc)"
     src, first = source_args(a.input, a.fps)
     w, h, pfps, scan, pix = probe(first)
     if a.alpha and not any(pix.startswith(f) for f in ALPHA_FMTS):
@@ -660,6 +713,8 @@ def main(argv=None):
 
     res, fail = {}, False
     lines = [f"Format: {w}x{h}, {fps:.3f} fps, scan {scan} (measured)"]
+    if exr_note:
+        lines.append(exr_note)
 
     # safe areas
     blocks = None
