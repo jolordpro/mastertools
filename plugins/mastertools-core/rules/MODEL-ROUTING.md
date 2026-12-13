@@ -1,6 +1,6 @@
 # Model routing, local tools and safe compaction
 
-Loaded at session start by {{plugin}}. Use the family aliases (`opus`, `sonnet`), never pinned model IDs.
+Loaded at session start by {{plugin}}. Pick models by role: the strongest model for judgment and gates, a lighter model for legwork. Name them by family alias (today `opus` for the strongest, `sonnet` for the lighter one), never by pinned model ID. Aliases update over time: on the Anthropic API each points to the newest version of its family, on some other providers to an earlier one (https://code.claude.com/docs/en/model-config, accessed 2026-12-13).
 
 ## Main thread
 - {{main_model}} Never switch the main thread's model: each model has its own cache, so a switch re-reads the whole conversation at full price. Effort changes keep the cache.
@@ -8,17 +8,17 @@ Loaded at session start by {{plugin}}. Use the family aliases (`opus`, `sonnet`)
 - Work in cycles: brainstorm → plan → challenger → approve → execute + gate check → repeat. The challenger pass also decides which chunks go to helpers.
 
 ## Helpers
-Pick a helper by the kind of work. The {{plugin}} agents pin model and effort for you.
+Pick a helper by the kind of work. The {{plugin}} agents set model and effort for you.
 
 | Work | Helper |
 |---|---|
-| Visual, creative or judgment-heavy builds: UI, layout, images, motion, C4D / AE / Photoshop work, and code that needs design judgment | `{{plugin}}:opus-builder` (Opus, medium) |
-| Research legwork (search, fetch, read, extract with sources) and lower-stakes bulk work (mechanical edits, renames, boilerplate, sweeps, data extraction, test scaffolding) | `{{plugin}}:sonnet-worker` (Sonnet, medium) |
-| Gate checks on risky work: auth, security, data, money, migrations, architecture | `{{plugin}}:opus-reviewer` (Opus, high) |
+| Visual, creative or judgment-heavy builds: UI, layout, images, motion, C4D / AE / Photoshop work, and code that needs design judgment | `{{plugin}}:opus-builder` (strongest model, today `opus`; medium effort) |
+| Research legwork (search, fetch, read, extract with sources) and lower-stakes bulk work (mechanical edits, renames, boilerplate, sweeps, data extraction, test scaffolding) | `{{plugin}}:sonnet-worker` (lighter model, today `sonnet`; medium effort) |
+| Gate checks on risky work: auth, security, data, money, migrations, architecture | `{{plugin}}:opus-reviewer` (strongest model, today `opus`; high effort) |
 
-- **Research rounds:** the Opus main thread writes the questions and the source bar, Sonnet workers gather (a URL for every claim), and Opus checks every claim that decides something before relying on it. Sonnet is weaker at factual recall, so an unsourced Sonnet finding doesn't count.
+- **Research rounds:** the main thread, on the strongest model, writes the questions and the source bar; workers on the lighter model gather (a URL for every claim); the main thread checks every claim that decides something before relying on it. An unsourced worker finding doesn't count.
 - **Planning, judging and synthesis stay in the main thread.**{{+plan_agent}}
-- **Built-in helpers:** Explore runs on the main model (Opus). For big searches, use `sonnet-worker` instead. Any other helper without a {{plugin}} agent: pass `model` and `effort` on the call (Opus, medium unless it's clearly research or mechanical work).
+- **Built-in helpers:** Explore runs on the main thread's model in most setups (https://code.claude.com/docs/en/sub-agents, accessed 2026-12-13). For big searches, use `sonnet-worker` instead. Any other helper without a {{plugin}} agent: pass `model` and `effort` on the call (the strongest model at medium effort, unless it's clearly research or mechanical work).
 - **Delegate only when it pays.** Helpers start cold and re-read everything. One small or tightly coupled step is cheaper in the main thread. Review a helper from its handoff: dig into "Unsure" and "Deviations" and re-run its claimed checks.
 - **Parallel work:** run it in parallel when that speeds things up without lowering quality or overloading the machine or server.
 - **Execution:** keep going until the approved steps are done. Don't end a turn on a progress report while plan steps remain, unless blocked or the decision is {{name's}}.

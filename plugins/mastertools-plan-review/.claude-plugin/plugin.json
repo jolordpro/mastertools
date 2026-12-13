@@ -1,6 +1,6 @@
 {
   "name": "mastertools-plan-review",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Challenge a plan before building, audit a build before shipping, and research with sources.",
   "license": "MIT",
   "dependencies": [

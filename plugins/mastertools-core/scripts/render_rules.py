@@ -38,6 +38,9 @@ from rules_part import LIMIT as PART_LIMIT, parts, render as part  # noqa: E402 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULTS = os.path.join(HERE, "..", "rules", "DEFAULTS.md")
+# Switch fields read by hooks: these words mean "off", so the field renders as empty, as the hook reads it.
+SWITCH_FIELDS = ("review_gate",)
+OFF_WORDS = {"off", "no", "false", "none", "0"}
 PRONOUNS = {"he": ("he", "him", "his"), "she": ("she", "her", "her"), "they": ("they", "them", "their")}
 
 
@@ -71,6 +74,9 @@ def parse_profile(path):
 
 def values(fields, plugin):
     v = dict(fields)
+    for key in SWITCH_FIELDS:
+        if v.get(key, "").strip().lower() in OFF_WORDS:
+            v[key] = ""
     name = v.get("name") or "the user"
     subj, obj, poss = PRONOUNS["they"]
     p = (v.get("pronouns") or "").lower().split("/")

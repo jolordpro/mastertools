@@ -1,6 +1,7 @@
 # Report
 
-Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a copy.
+Shared by challenger and shakedown (and a stress-test skill, if installed).
+Edit in `core/`, never in a copy.
 
 ## Order
 
@@ -11,15 +12,16 @@ Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a cop
 3. **Run next**, one line, last: the next review in the chain, or "none:
    0 Highs" when the stop rule is met.
 
-Stress Test's tool lane keeps its full 12-part structure. Its part 1 is the
-verdict and its Next steps part carries the run-next line.
+A stress-test skill's tool lane, if installed, keeps its full 12-part
+structure. Its part 1 is the verdict and its Next steps part carries the
+run-next line.
 
 ## The review chain
 
 - **Plans:** challenger → claim check → shakedown on the revision → the human
   approves.
-- **Builds:** shakedown and stress-test → fixes → re-check only what was
-  fixed.
+- **Builds:** shakedown (and a stress-test skill, if installed) → fixes →
+  re-check only what was fixed.
 - **Stop rule:** a pass with 0 Highs, or the human says ship.
 
 ## Where the report goes
@@ -29,7 +31,8 @@ verdict and its Next steps part carries the run-next line.
   date, tier, verdict, works, coverage {deep, skimmed, not, skipped}, findings,
   clean, questions, fix_sequence, next_steps, run_next, ledger), publish it as
   an artifact, and lead the chat reply with the verdict. Sections with no data
-  hide themselves; personas and break points are for stress-test's tool lane.
+  hide themselves; personas and break points are for a stress-test skill's
+  tool lane, if installed.
 - Otherwise write Markdown with the same order.
 
 ## Prose check

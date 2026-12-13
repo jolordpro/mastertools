@@ -1,7 +1,7 @@
 {
   "name": "mastertools-threads",
-  "version": "0.1.6",
-  "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it.",
+  "version": "0.1.7",
+  "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it. Thread list needs the Claude desktop app on macOS.",
   "license": "MIT",
   "dependencies": [
     "mastertools-core"

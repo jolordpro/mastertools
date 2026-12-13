@@ -56,9 +56,10 @@
 6. **Trace check**, before the gate:
 
    ```
-   python3 -I <this skill>/scripts/trace_check.py buildplan
+   python3 -I "<scripts folder>/trace_check.py" buildplan
    ```
 
+   `<scripts folder>` is the scripts folder SKILL.md names (under Full).
    It maps every measure in `BRIEF.md` to a plan phase that delivers it, and
    every phase back to a measure or `enabling`. Exit 1 means an orphan on one
    side: fix it or raise it in the gate card. Paste its table into `PROVE.md`.

@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# compiled helper from mastertools-frames composition look.py
+plugins/mastertools-frames/skills/composition/scripts/vision

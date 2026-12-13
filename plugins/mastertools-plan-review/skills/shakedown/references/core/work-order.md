@@ -1,6 +1,7 @@
 # Work orders
 
-Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a copy.
+Shared by challenger and shakedown (and a stress-test skill, if installed).
+Edit in `core/`, never in a copy.
 
 Every surfaced finding is a self-contained ticket. The reader may route it
 to another agent or session verbatim, so each stands alone.
@@ -22,10 +23,10 @@ to another agent or session verbatim, so each stands alone.
 
 ## Tool lane adds
 
-Stress Test's tool lane adds **Who hits it** (personas, and the everyday
-suite if it applies), **Repro** (fixture, selection, steps), **Expected**
-(what a pro expects, with its oracle) and **Actual** (what happened, with
-screenshot references).
+A stress-test skill's tool lane, if installed, adds **Who hits it**
+(personas, and the everyday suite if it applies), **Repro** (fixture,
+selection, steps), **Expected** (what a pro expects, with its oracle) and
+**Actual** (what happened, with screenshot references).
 
 ## Enhancements
 

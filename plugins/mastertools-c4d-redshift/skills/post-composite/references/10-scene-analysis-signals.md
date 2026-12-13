@@ -11,8 +11,8 @@ How `scripts/analyze_plate.py` measures a plate, what each number means, how far
 
 ## 1. Running it
 ```
-python3 scripts/analyze_plate.py PLATE --out DIR      # ~35 s for 113 frames of 1080p ProRes
-python3 scripts/selftest.py                           # proves the detectors still work; expect 15/15
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/analyze_plate.py" PLATE --out DIR      # ~35 s for 113 frames of 1080p ProRes
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/selftest.py"                           # proves the detectors still work; expect 15/15
 ```
 Outputs: `plate_analysis.json` (every number, method, threshold), `contact_sheet.jpg`, `overlay.jpg` (VP, lines, clipped areas, practicals, streaks, panels, subject boxes, CA tiles), `maps.jpg` (subject coverage, sharpness heat, haze curve, bloom curves), and a one-screen summary on stdout.
 

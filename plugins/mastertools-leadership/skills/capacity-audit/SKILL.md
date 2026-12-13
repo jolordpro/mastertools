@@ -12,7 +12,7 @@ design. This instrument exists to test capacity **before** anyone buys training.
 ## Find the library
 
 ```
-python3 -I <this skill>/../leadership-coach/scripts/library.py where
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" where
 ```
 
 Exit 0: the first line printed is `<REPO>`. Exit 3: the library isn't on this machine. Say so once,
@@ -30,7 +30,7 @@ CAP     = <REPO>/Core_Canonical_Super_Pages/Capacity_for_Complexity_and_Enabling
 ## Step 1 — Load and reframe the question
 
 Read `<REPO>/CLAUDE.md`, then the **Binding rules** section of
-`<this skill>/../leadership-coach/SKILL.md`. Every rule there binds this instrument; the one most
+`${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/SKILL.md`. Every rule there binds this instrument; the one most
 often broken here is marking your own cadences and counts ("review monthly", "top five
 decisions", "30/60/90") as practitioner judgment, since the library sets no general review cadence.
 
@@ -112,8 +112,8 @@ Produce an **audit document as a file**, not a chat answer. Structure:
 
 **Where the file goes:** the user's current working directory, or a location they name — never a
 temp or scratchpad path. This is a document they will take to whoever owns the role. Ask if the
-destination is unclear. If the audit is client-facing, offer a branded version via the
-`lord-brand` skill.
+destination is unclear. If the audit is client-facing, offer a branded version through the
+user's own brand or design-system skill, if one is installed.
 
 **Path K:** an overwhelmed leader gets the five-minute version first, not the six-step audit —
 ask "what were you told to stop doing when you took this on?" If the answer is nothing, name the

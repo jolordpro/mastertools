@@ -1,11 +1,12 @@
 # Defaults
 
 Used when a profile leaves a field or block out. Same format as a profile (see profiles/EXAMPLE.md).
+The review gate has no default here: it stays off until a profile sets its own review_gate field.
 
 handover: Deliverables go to files, each handed over as its full path in its own code block.
 aside_where: Next steps
 check_skills: With the plan-review module installed, run challenger on plans before building and at gates, and shakedown on a finished build before calling it ready.
-main_model: One model for the whole thread: Opus where the plan includes it, else the strongest one available.
+main_model: One model for the whole thread: the strongest model the plan includes.
 effort_line: Effort is how hard Claude thinks before it answers, set per session from low to xhigh. Plan at high, run the challenger pass (the plan-review module's pressure test) at xhigh, build at medium, check at high. A session can't change its own effort, so remind the user when the phase changes.
 plan_agent: Skip the built-in Plan agent: it starts without this conversation, so its plans miss what was already agreed.
 copy_check: cut what only matters inside the work; before publishing, a fresh helper traces every claim.

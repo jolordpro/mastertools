@@ -25,10 +25,10 @@ If `~/.claude/overlays/elevate/README.md` exists, read it first: the user's own 
 
 ## Inputs
 
-- **Frames:** 3–5 key frames (approach, mid, resolve, hold), plus 1:1 crops of edges, the smallest type and the brightest highlight. When raw renders arrive and a shell is available, run `scripts/frame_prep.py`.
+- **Frames:** 3–5 key frames (approach, mid, resolve, hold), plus 1:1 crops of edges, the smallest type and the brightest highlight. When raw renders arrive and a shell is available, run `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/frame_prep.py`.
 - **Scene readout (strongly preferred):**
-  - C4D: the Maxon Cinema 4D MCP server with read and render groups only, or `scripts/c4d_readout.py`.
-  - AE: `scripts/ae_readout.jsx`.
+  - C4D: the Maxon Cinema 4D MCP server with read and render groups only, or `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/c4d_readout.py`.
+  - AE: `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/ae_readout.jsx`.
 - **No readout:** proceed from frames at Medium/Low confidence and ask for the readout once.
 - **Optional north star:** a moment from `references/moments.md` or one the user names.
 
@@ -40,9 +40,9 @@ Check what this session can actually do, then take the first row that fits. Neve
 
 | What's available | Frames | Readout | Grounding |
 |---|---|---|---|
-| Cinema 4D MCP tools are listed (Claude Desktop with Maxon's server; Claude Code works but is unofficial) | Render the viewport or shot camera through the MCP, or use attached frames | The server's read tools. If it only offers Python execution, send the contents of `scripts/c4d_readout.py` as the code (it only reads) | MCP images arrive as images, not files. Use the imagined grid unless they can be saved and run through `frame_prep.py` |
-| A shell or code execution (claude.ai, Claude Desktop, Claude Code) | Run `scripts/frame_prep.py` on attached or local frames. If Pillow is missing, install it or fall back to the imagined grid | Read the attached readout JSON, or in Claude Code read it from the path the user gives | Grid overlay from `frame_prep.py` |
-| The scene is built by a script (a build file plus data, often headless c4dpy) | Render drafts from the script, or use its output frames | The build data is the readout: cameras, lights, materials and counts are known exactly. Read the saved .c4d with `scripts/c4d_readout.py` through c4dpy if needed. Confidence High | Grid overlay from `frame_prep.py` |
+| Cinema 4D MCP tools are listed (Claude Desktop with Maxon's server; Claude Code works but is unofficial) | Render the viewport or shot camera through the MCP, or use attached frames | The server's read tools. If it only offers Python execution, send the contents of `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/c4d_readout.py` as the code (it only reads) | MCP images arrive as images, not files. Use the imagined grid unless they can be saved and run through `frame_prep.py` |
+| A shell or code execution (claude.ai, Claude Desktop, Claude Code) | Run `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/frame_prep.py` on attached or local frames. If Pillow is missing, install it or fall back to the imagined grid | Read the attached readout JSON, or in Claude Code read it from the path the user gives | Grid overlay from `frame_prep.py` |
+| The scene is built by a script (a build file plus data, often headless c4dpy) | Render drafts from the script, or use its output frames | The build data is the readout: cameras, lights, materials and counts are known exactly. Read the saved .c4d with `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/c4d_readout.py` through c4dpy if needed. Confidence High | Grid overlay from `frame_prep.py` |
 | Neither | Work on the attached frames | Ask once for the JSON. The user runs `c4d_readout.py` in C4D's Script Manager or `ae_readout.jsx` via Run Script File | Imagined 4×4 grid: columns A–D left to right, rows 1–4 top to bottom; confidence one step lower |
 
 - Scripts that run inside C4D or AE are run by the user, unless an MCP tool can run them.
@@ -174,7 +174,7 @@ Offer it at plan stage for remakes, after the first pass when the shot still sit
 ## Set mode (4 or more frames of one package)
 
 - Output one line per frame (`F3: <main note> → <ID>`), then up to 5 set-wide moves, then one **consistency line**:
-  hue (`scripts/set_hue.py`), black level and glow across the set. A frame that doesn't match the others is a FIX.
+  hue (`${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/set_hue.py`), black level and glow across the set. A frame that doesn't match the others is a FIX.
 - Rank set-wide moves the same way (FIX before C→S before S→W).
 - When the user has to pick between versions, show them as labelled strips (A, B, C), one strip per option across the same frames, so the pick is one look.
 
@@ -222,13 +222,13 @@ Offer it at plan stage for remakes, after the first pass when the shot still sit
 
 | Script | Runs in | What it does | Writes |
 |---|---|---|---|
-| `scripts/frame_prep.py` | Any shell with Python 3 + Pillow (`pip install pillow`). Don't run it with `python3 -I`: isolated mode hides a user-installed Pillow. Or use `uv run --with pillow python scripts/frame_prep.py …` | Resizes to a long edge, adds grid marks, cuts 1:1 crops, writes a manifest | The `--out` folder |
-| `scripts/c4d_readout.py` | C4D 2026 Script Manager, or the MCP Python tool | Read-only dump: render settings, cameras, lights, extrudes and text, materials, takes | JSON next to the saved .c4d, plus stdout |
-| `scripts/ae_readout.jsx` | AE: File ▸ Scripts ▸ Run Script File… | Read-only dump: comp, layers, effects, text, key eases, cameras, lights | JSON next to the saved .aep |
-| `scripts/set_hue.py` | Python 3 + OpenCV + numpy | Median hue of bright gold/brand pixels per frame vs a reference frame; flags drift over 3 deg (`--selftest` runs its known miss) | stdout |
+| `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/frame_prep.py` | Any shell with Python 3 + Pillow (`pip install pillow`). Don't run it with `python3 -I`: isolated mode hides a user-installed Pillow. Or use `uv run --with pillow python "${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/frame_prep.py" …` | Resizes to a long edge, adds grid marks, cuts 1:1 crops, writes a manifest | The `--out` folder |
+| `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/c4d_readout.py` | C4D 2026 Script Manager, or the MCP Python tool | Read-only dump: render settings, cameras, lights, extrudes and text, materials, takes | JSON next to the saved .c4d, plus stdout |
+| `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/ae_readout.jsx` | AE: File ▸ Scripts ▸ Run Script File… | Read-only dump: comp, layers, effects, text, key eases, cameras, lights | JSON next to the saved .aep |
+| `${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/set_hue.py` | Python 3 + OpenCV + numpy | Median hue of bright gold/brand pixels per frame vs a reference frame; flags drift over 3 deg (`--selftest` runs its known miss) | stdout |
 
 ```
-python3 scripts/frame_prep.py F1.png F2.png --out prep --crop "K1=F1:1200,400,600,400"
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/elevate/scripts/frame_prep.py" F1.png F2.png --out prep --crop "K1=F1:1200,400,600,400"
 ```
 
 The AE script needs Preferences ▸ Scripting & Expressions ▸ Allow Scripts to Write Files and Access Network. Neither readout script changes the scene.

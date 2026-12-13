@@ -1,6 +1,7 @@
 # Evidence
 
-Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a copy.
+Shared by challenger and shakedown (and a stress-test skill, if installed).
+Edit in `core/`, never in a copy.
 
 ## The ladder
 

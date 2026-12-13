@@ -115,7 +115,7 @@ For longer pieces (pages, emails, scripts), deliver the piece itself, then a 2-3
 
 ## Optional extras (open only when needed)
 
-- **Mechanical check:** `python scripts/check_copy.py <file>` flags hype words, AI-sounding patterns, ad-speak, weak CTAs, reading level, days of the week and house-style breaks (I/me/my, you/your). Add `--allow-address` for microcopy and transactional emails, `--allow-days` for real schedule facts. Useful as a last pass; it can't judge quality.
+- **Mechanical check:** `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/copywriting/scripts/check_copy.py" <file>` flags hype words, AI-sounding patterns, ad-speak, weak CTAs, reading level, days of the week and house-style breaks (I/me/my, you/your). Add `--allow-address` for microcopy and transactional emails, `--allow-days` for real schedule facts. Useful as a last pass; it can't judge quality.
 - **Research library** in `references/`: open a file only when the user asks for that depth, never by default (in testing, loading it before drafting made brand copy more literal).
   - Brand voice guide or tone map: references/13-voice-library.md
   - Script, manifesto, poster, radio, brief, naming, client intake and customer-interview questions, capabilities decks and proposals, pitch and payment-reminder emails: references/11-formats.md

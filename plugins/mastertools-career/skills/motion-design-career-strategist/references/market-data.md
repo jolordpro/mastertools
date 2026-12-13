@@ -19,7 +19,7 @@ Sections: §1 Job-board endpoints · §2 Big-tech career sites · §3 Pay record
 | Workday | `POST https://{tenant}.{wdN}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` with `{"appliedFacets":{},"limit":20,"offset":0,"searchText":"motion"}`; detail at `.../wday/cxs/{tenant}/{site}{externalPath}` | In the description text |
 | Eightfold (Netflix) | `https://explore.jobs.netflix.net/api/apply/v2/jobs?domain=netflix.com&query=motion&num=50`; detail `.../api/apply/v2/jobs/{id}?domain=netflix.com` | In `job_description` ("The range for this role is ...") |
 
-Adding a board: `python3 scripts/scan_postings.py --boards greenhouse:{token}` once to confirm it returns jobs, then add it to `boards.json` with a `verified` date.
+Adding a board: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/motion-design-career-strategist/scripts/scan_postings.py" --boards greenhouse:{token}` once to confirm it returns jobs, then add it to `boards.json` with a `verified` date.
 
 ## 2. Big-tech career sites (not in the scan)
 

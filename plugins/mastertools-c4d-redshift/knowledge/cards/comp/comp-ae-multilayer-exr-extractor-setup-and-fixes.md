@@ -16,3 +16,5 @@ conflicts: none
 LightArchitect (Blender VFX tutor, 2021, low). Steps [00:38-04:47]: import plate and EXR sequence; set the sequence frame rate to the project's (23.976 in his case) via Interpret Footage, since a mismatch breaks the camera track match; a plain drop shows black until passes are extracted; turn on Linearize Working Space with an sRGB working space in project settings and check the EXR's colour management is sRGB too; apply the 3D Channel Extractor effect and pick the layer (combined beauty), duplicate the layer per pass (shadow combined moved below the object, AO as Multiply); if a pass has no alpha, raise the black level in the Extractor; tick unmultiply on every pass layer so blurred transparent edges do not render dark artefacts.
 
 **Use it:** Matches the comp template steps for Redshift multichannel EXRs in AE (frame rate, linear workspace, one Extractor per pass). Working space sRGB is his 2021 choice; confirm against current colour rules.
+
+Related: `comp-ae-extractor-channel-by-script-via-saved-preset` sets the pass from a script through a saved preset.

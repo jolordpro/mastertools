@@ -5,7 +5,7 @@ description: Resume threads handed off from another Claude account or an earlier
 
 # Handoff resume
 
-The other side of the handoff skill. It never writes handoffs, so running it on the new account can't overwrite a good one. Scripts are in the handoff skill's `scripts/` folder (`../handoff/scripts/` from this skill). `<HANDOFF>` is the folder `handoff_rollup.py --print-dir` prints.
+The other side of the handoff skill. It never writes handoffs, so running it on the new account can't overwrite a good one. Scripts are in the handoff skill's `scripts/` folder: `${CLAUDE_PLUGIN_ROOT}/skills/handoff/scripts/`. `<HANDOFF>` is the folder `handoff_rollup.py --print-dir` prints.
 
 Every resumed thread starts with an empty context; the prompt cache can't move. "Expensive to resume" means how much a thread must re-read: its handoff, the files it names, and any digging in its old transcript.
 

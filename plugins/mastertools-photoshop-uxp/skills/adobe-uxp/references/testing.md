@@ -13,12 +13,12 @@ No UXP Developer Tool and no debugger, because developer mode needs admin. Prove
 
 ## 2. Install → restart → open
 ```bash
-python3 ~/.claude/skills/adobe-uxp/scripts/uxp_build.py <dir> --install     # bumps version, builds, UPIA installs
+python3 <scripts>/uxp_build.py <dir> --install   # <scripts> = the folder SKILL.md names; bumps, builds, UPIA installs
 osascript -e 'tell application "Adobe Photoshop 2026" to quit'                # only if no unsaved user documents
 open -a "Adobe Photoshop 2026"
 ```
 Before quitting an app, check it has no user documents open (`count documents` for PS/ID via AppleScript). **Never
-close something the user opened** (see feedback-never-close-unowned-project).
+close something the user opened.**
 Open the panel through the menu with System Events (works even when the app isn't frontmost):
 ```bash
 osascript -e 'tell application "System Events" to tell process "Adobe Photoshop 2026" to click menu item "My Panel" of menu 1 of menu item "My Panel" of menu "Plugins" of menu bar 1'
@@ -32,13 +32,13 @@ Clicking the menu item of an already-open panel **closes** it. Check the log/win
 - `screencapture -x -o -l <id> out.png` captures one window even behind the Claude window.
 - A floating panel may restore **off-screen** (x beyond the display after a monitor change):
   `osascript -e 'tell application "System Events" to tell process "Adobe Photoshop 2026" to set position of window 1 to {1000, 200}'`
-- Photoshop/InDesign **home screens cover docked panels**: with the app frontmost, `macctl key escape` dismisses it.
+- Photoshop/InDesign **home screens cover docked panels**: with the app frontmost, pressing Escape dismisses it.
 
 ## 4. Clicking (real UI, real handlers)
-- Locate with OCR: `macctl find "Panel Test"` prints click points in screen points. Don't compute coordinates by hand
-  from a scaled screenshot; that's how a click landed in System Settings once.
-- Click with `gclick "<App process name>" X Y`. It aborts unless that app is frontmost **at that instant**. The user works
-  between steps and the Claude window comes forward often.
+- Locate the panel from a screenshot, using OCR or the UI-automation tool's own element search, and work in screen
+  points. Don't compute coordinates by hand from a scaled screenshot; a click can land in the wrong app that way.
+- Click with any UI-automation tool that checks the target app is frontmost **at the instant of the click** and aborts
+  otherwise. The user works between steps and the Claude window comes forward often.
 - The first click into a freshly restarted panel may only focus it. If nothing happened, click the row again.
 - Never click in System Settings privacy panes, password prompts or IT Self Service.
 

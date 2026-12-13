@@ -6,6 +6,8 @@ Plan, audit and research skills for Claude Code.
 - **`shakedown`** audits a finished build or deliverable and ranks findings by severity.
 - **`scout`** gathers evidence on what is true now, with sources.
 
+**Needs:** Python 3 for the prose check `shakedown` runs on its reports (standard library only). Without Python the skills still run, and the report is checked by hand against the same rules. The `mastertools-core` doctor lists whatever is missing.
+
 ## Install
 
 Needs `mastertools-core`:

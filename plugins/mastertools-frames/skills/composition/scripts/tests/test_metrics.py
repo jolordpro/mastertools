@@ -1,18 +1,29 @@
-import numpy as np
 """Known-positive / known-negative checks for look.py. run_all() -> list of (name, status, detail).
-status is PASS, FAIL or SKIP (SKIP only when Apple Vision is not available on this machine)."""
+status is PASS, FAIL or SKIP (SKIP when Apple Vision is not available on this machine, or when numpy,
+OpenCV or Pillow is missing).
+
+Also a unittest module: `python3 -I test_metrics.py` or unittest discovery. Without numpy, OpenCV (cv2)
+or Pillow (PIL) it prints why it skipped and exits 0."""
+import importlib.util
 import json
 import os
 import shutil
 import sys
 import tempfile
+import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
-import cv2  # noqa: E402
-import look  # noqa: E402
-import synth  # noqa: E402
+
+MISSING = [m for m in ("numpy", "cv2", "PIL") if importlib.util.find_spec(m) is None]
+SKIP_REASON = ("needs numpy, OpenCV (cv2) and Pillow (PIL); missing: %s" % ", ".join(MISSING)) if MISSING else ""
+
+if not MISSING:
+    import numpy as np  # noqa: E402
+    import cv2  # noqa: E402
+    import look  # noqa: E402
+    import synth  # noqa: E402
 
 
 def _run(img, tmp, name, no_vision):
@@ -31,6 +42,8 @@ def _vision_available(tmp):
 
 
 def run_all():
+    if MISSING:
+        return [("look.py checks", "SKIP", SKIP_REASON)]
     res = []
     tmp = tempfile.mkdtemp(prefix="comp_selftest_")
 
@@ -165,3 +178,19 @@ def run_all():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return res
+
+
+@unittest.skipIf(MISSING, SKIP_REASON)
+class LookChecks(unittest.TestCase):
+    def test_known_positives_and_negatives(self):
+        results = run_all()
+        fails = [(name, detail) for name, status, detail in results if status == "FAIL"]
+        self.assertTrue(results, "run_all returned no checks")
+        self.assertEqual(fails, [], "look.py checks failed: %r" % fails)
+
+
+if __name__ == "__main__":
+    if MISSING:
+        print("skipped: test_metrics " + SKIP_REASON)
+        sys.exit(0)
+    unittest.main()

@@ -1,15 +1,15 @@
 # Running scripts in After Effects
 
-`scripts/aerun.py` is the one default way to run any `.jsx` in AE, from any project. Call it from this skill's
-`scripts/` folder. Never copy it into a project: a copy drifts from the frozen one and stops getting fixes. Its header
+`aerun.py` is the one default way to run any `.jsx` in AE, from any project. Call it from the scripts folder named in
+SKILL.md (`<scripts>` below). Never copy it into a project: a copy drifts from the frozen one and stops getting fixes. Its header
 names the source sha (a29cd534), the QC freeze (FREEZE_render v2 b941ea8aa0c04258) and the only changes made for the skill.
 
 ```
-python3 -I <skill>/scripts/aerun.py --app 2026|2027|beta <tool.jsx> [KEY=VALUE ...] [--lane A] [--timeout SEC]
-python3 -I <skill>/scripts/aerun.py --app 2026|2027|beta --running   exit 0 runs, 5 not running (sends nothing)
-python3 -I <skill>/scripts/aerun.py --app 2026|2027|beta --dialogs launch  G3 scan only: 0 clean, 6 a dialog
-python3 -I <skill>/scripts/aerun.py --app 2027 --slot take|free|show   AE 2027's own slot (bare --slot is 2026's)
-python3 -I <skill>/scripts/aerun.py --gateinfo                        the qc_gate.py it will use, with its sha
+python3 -I "<scripts>/aerun.py" --app 2026|2027|beta <tool.jsx> [KEY=VALUE ...] [--lane A] [--timeout SEC]
+python3 -I "<scripts>/aerun.py" --app 2026|2027|beta --running   exit 0 runs, 5 not running (sends nothing)
+python3 -I "<scripts>/aerun.py" --app 2026|2027|beta --dialogs launch  G3 scan only: 0 clean, 6 a dialog
+python3 -I "<scripts>/aerun.py" --app 2027 --slot take|free|show   AE 2027's own slot (bare --slot is 2026's)
+python3 -I "<scripts>/aerun.py" --gateinfo                        the qc_gate.py it will use, with its sha
 ```
 
 Exit codes: 0 done, 1 script error / lint or gate refusal / no END line / osascript failed, 2 usage, 3 lock wait
@@ -17,7 +17,7 @@ ran out, 4 slot held by another lane, 5 AE not running, 6 a dialog (or breadcrum
 
 Settings, all optional except the ES3 lint:
 - `AE_ES3LINT`: path to an `es3lint.sh` (else the one shipped next to aerun.py in this skill). It needs `node` on PATH (a launchd or cron PATH may lack it). Missing: every call is refused.
-- `AE_QC_GATE`: used only when the skill's own `scripts/qc_gate.py` is missing.
+- `AE_QC_GATE`: used only when the skill's own `<scripts>/qc_gate.py` is missing.
 - `AERUN_KITS="name=/abs/tools/dir;name2=/abs/dir2"` and `AERUN_KIT=name`: look a bare tool name up in a kit folder.
 - `AE_LANE` (or `--lane`): the lane that owns the AE 2026 slot (`--slot take|free|show`) or the AE 2027 slot
   (`--app 2027 --slot take|free|show`). Each app keeps its own: `/tmp/ae_slot_2026`, `/tmp/ae_slot_2027`. The Beta has none.
@@ -39,7 +39,7 @@ Settings, all optional except the ES3 lint:
 5. **Exit 0 needs two things:** osascript's own rc 0, and a log whose last line starts `END`, written by `H.run`'s
    `finally`. Any `ERR ` line, a missing END or a missing log is exit 1, even when other lines are there.
 - Re-pin `SENTRY` in aerun.py when AE or the Beta changes major version: a pinned folder for an old version stays readable, so the scan would report clean and miss real dialogs.
-6. **Lint before send:** `scripts/ae_dialog_lint.py` on every `.jsx`, `.sh` and `.py` the job uses (alert/confirm/
+6. **Lint before send:** `<scripts>/ae_dialog_lint.py` on every `.jsx`, `.sh` and `.py` the job uses (alert/confirm/
    prompt, entry code outside `H.run`, `endSuppressDialogs` outside `finally`, `app.quit`, unguarded `.save(`,
    `open -a` without `-g`, `tell application` with no "is running" check, `chmod` read-only on an `.aep`). aerun then
    runs es3lint and `qc_gate.py` on the filled script itself. Never pass `--nogate`.

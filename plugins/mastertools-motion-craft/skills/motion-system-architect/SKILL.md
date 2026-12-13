@@ -159,7 +159,7 @@ or imply certainty the system does not have.
 ## Producing tokens: the loop
 1. Write `tokens/motion.tokens.json` following token-architecture.md (tiers, `$extensions` namespace, modes).
    Start from `assets/example-tokens.json`, which passes.
-2. Run: `python3 <this skill's folder>/scripts/validate_tokens.py path/to/motion.tokens.json`
+2. Run: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/motion-system-architect/scripts/validate_tokens.py" path/to/motion.tokens.json`
    Add `--strict` for CI, `--ns your.namespace` if you renamed the extension namespace.
 3. Fix errors, read the warnings (they usually point at a design smell: raw values at the component tier, orphan
    primitives, active tokens on deprecated ones), re-run. Report the final result in your hand-off.

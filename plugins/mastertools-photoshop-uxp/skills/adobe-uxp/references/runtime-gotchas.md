@@ -93,5 +93,11 @@ Synchronous; returns the ExtendScript value. Measured 230 ms first run.
 - `require("uxp").entrypoints.setup({ panels: { <entrypointId>: { show() {…}, hide() {…} } } })` must be called during the
   first synchronous tick, before any `await`. Wrap in try/catch; it's optional.
 - Plugins load at app launch. After installing a new version, **restart the app**.
+- **Blank panel after an update** (seen once, field note, Photoshop 28.0.0, 2026-12-03; load order looked like chance). An
+  update was installed while Photoshop was open. On the next start Photoshop loaded the old plugin entry first, refused the
+  new version as already existing, and then the installer removed the old version's folder. The panel stayed blank and the
+  UXP log showed `Cannot resolve module: index.html`. A second restart loaded the new version. An earlier start with the same
+  swap loaded the new version first and worked. Advice: quit Photoshop before installing an update. On a blank panel after
+  an update, restart once more and read the panel's own start-up log line before changing anything.
 - `uxp.host.name`, `uxp.host.version`, `uxp.versions.uxp` (e.g. `uxp-9.3.0-uxp`) are worth logging at start-up.
 - `localStorage` works for per-panel settings (pins, last folder).

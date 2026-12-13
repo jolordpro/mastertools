@@ -1,6 +1,6 @@
 {
   "name": "mastertools-frames",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Composition notes for frames, styleframes and layouts: focal point, hierarchy, balance, value, crops and safe areas.",
   "license": "MIT",
   "dependencies": [

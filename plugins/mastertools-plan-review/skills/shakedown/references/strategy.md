@@ -6,9 +6,10 @@ Shakedown assumes the direction is set and asks one narrow question: **is
 the plan written right?** Its assumptions are stated and evidenced, its
 numbers reconcile, its sequence holds, every deliverable has an owner, every
 goal has a measure. Whether the plan survives attack (hostile parties, what
-success breaks, a red team trying to sink it) is stress-test's question.
-Sections 4 and 5 check only that the plan names each risk and its answer;
-hand the full attack to stress-test. If the audit keeps finding that the
+success breaks, a red team trying to sink it) is a question for a
+stress-test skill, if installed. Sections 4 and 5 check only that the plan
+names each risk and its answer; hand the full attack to that skill, or name
+it as a gap when none is installed. If the audit keeps finding that the
 direction itself is the problem — that's the cluster rule; hand it to
 Challenger.
 

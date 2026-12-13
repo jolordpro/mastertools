@@ -8,7 +8,7 @@
 // AI tells), measured on the first screen. They never change pass/fail: fixed rules predict picks worse than the judge.
 // --shot saves a full-page PNG for the taste judge.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 const argv = process.argv.slice(2);
@@ -18,10 +18,25 @@ let [target, mode = 'ios'] = argv;
 if (!/^https?:|^file:/.test(target)) target = 'file://' + resolve(target);
 const VP = { ios: [390, 844, 44], android: [412, 915, 48], desktop: [1440, 900, 0] }[mode];
 // Port 0 lets Chrome pick a free port, so several checks can run at once.
+// Exit 2 means the check could not run (no Chrome, no WebSocket); exit 1 is kept for a failed page.
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+if (!existsSync(CHROME)) { console.error('check.mjs: Google Chrome not found at ' + CHROME + '; contrast and target checks skipped'); process.exit(2); }
+if (typeof WebSocket === 'undefined') { console.error('check.mjs: needs Node 22 or later (global WebSocket); contrast and target checks skipped'); process.exit(2); }
 const profile = mkdtempSync(tmpdir() + '/dtcheck-');
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME,
+  ['--headless=new', '--use-mock-keychain', '--password-store=basic', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+// Stop Chrome, wait for it to close, then delete its throwaway profile so runs leave nothing in the temp folder.
+const finish = async (code) => {
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    const closed = new Promise(r => chrome.once('exit', r));
+    chrome.kill();
+    await Promise.race([closed, sleep(3000)]);
+  }
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {}
+  process.exit(code);
+};
+chrome.on('error', (e) => { console.error('check.mjs: could not start Chrome: ' + e.message); finish(2); });
 let info;
 for (let i = 0; i < 60 && !info; i++) {
   await sleep(250);
@@ -30,7 +45,7 @@ for (let i = 0; i < 60 && !info; i++) {
     info = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
   } catch {}
 }
-if (!info) { chrome.kill(); console.error('check.mjs: Chrome did not start'); process.exit(2); }
+if (!info) { console.error('check.mjs: Chrome did not start'); await finish(2); }
 const ws = new WebSocket(info.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pending = new Map();
 ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } };
@@ -122,7 +137,7 @@ if (shot) {
   writeFileSync(shot, Buffer.from(img.data, 'base64'));
   out.shot = shot;
 }
-ws.close(); chrome.kill();
+ws.close();
 const pass = !out.contrast_fails.length && !out.small_targets.length && !out.overflow_x;
 console.log(JSON.stringify({ target, mode, pass, ...out }, null, 2));
-process.exit(pass ? 0 : 1);
+await finish(pass ? 0 : 1);

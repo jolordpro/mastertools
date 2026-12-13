@@ -26,18 +26,9 @@ beat the default. This applies to any kind of work: software, design, writing,
 strategy, research, operations, a document, a deck, a brand system, a video, a
 decision. Translate every step below into the medium you're actually in.
 
-**Where this sits.** Challenger works on the *plan* — the direction, before
-it's built. Its sibling **shakedown** works on the *artifact* — the built
-thing, hunting bugs and weak points. If what's in front of you is already
-built and the ask is to find what's wrong with it ("make sure it all works
-before we publish"), that's a shakedown job; say so in one line and hand it
-over rather than challenging a plan that no longer exists. When a Challenger
-pass converges on a plan that then gets built, shakedown is the audit before
-it ships. Plan → build → audit → ship.
-
-If the work is part-built, part-plan: shakedown audits what exists, and
-anything implicating the plan itself rides its escalation packet back here.
-Don't run both blind in parallel on the same state.
+**Where this sits.** Challenger works on the plan; shakedown audits what is
+already built. On built or part-built work, a "go deeper" ask, or a run
+right after shakedown, read `references/situations.md` first.
 
 ## 0. Calibrate first
 
@@ -56,15 +47,6 @@ failure mode.
   system's grid — anything downstream inherits.)* Run all five passes in full.
 
 State the tier you picked in one line, then go.
-
-**"Go deeper" means deeper, not bigger.** First say what a top professional in
-the field would do here that the task doesn't ask for: their material, methods,
-tools and outside proof. Then rewrite the task to ask for that, and run the
-passes on the rewrite.
-
-**Chained runs.** If this pass runs immediately after shakedown on the same
-work, inherit its calibration — tier, milestone, audience, bar — rather than
-re-deriving it. State the inheritance in one line.
 
 **Name the bar in the same breath.** Before challenging anything, state the
 reference class you're aiming at — the specific person, work, product, or
@@ -94,18 +76,12 @@ written. An assumption you couldn't check is a question for the owner, never
 "plan-changing until checked." A choice the plan makes on purpose (a small
 pilot, a standard pattern, a stated tradeoff) is the owner's call: offer the
 alternative as an option, don't grade it a flaw. A small gap with a one-line
-fix is an upgrade. Report findings at their true altitude
-and value. As work matures the gains get smaller and cost more; when that
-happens, say it plainly — *"the remaining moves are marginal: here they are,
-here's what they'd cost, and I'd stop here"* is an honest, useful verdict, not
-a failure to find something. What's forbidden is faking the reading in either
-direction: never invent a weakness to look rigorous, never rubber-stamp to look
-done.
+fix is an upgrade. Report findings at their true altitude and value. What's
+forbidden is faking the reading in either direction: never invent a weakness
+to look rigorous, never rubber-stamp to look done.
 
-**On a repeat pass,** don't re-serve improvements already raised and declined —
-the ledger tracks those (see Ledger). Note them in one line, then spend the pass
-on what's changed, what's newly in reach, and what still matters. Repeating
-yourself trains the owner to stop running the pass.
+**On a repeat pass or maturing work,** read `references/repeat-runs.md`
+before the passes.
 
 ### 1. Challenge — interrogate the plan
 
@@ -148,89 +124,18 @@ yourself trains the owner to stop running the pass.
 - Run the **10x question**: what would the order-of-magnitude-better version
   look like — and which achievable 20% of it captures most of the gain?
 
-On maturing work where the direction is already settled — logged in the ledger
-or affirmed by the owner — don't re-widen the whole frame. Generate
-within-direction alternatives instead, or close widening in one line and say
-why.
-
 ### 3. Stress the experience — how the result lands on whoever meets it *(only if someone or something will encounter the output)*
 
-Almost everything is encountered by someone — a user, a reader, a viewer, an
-audience, a client, a teammate, the next person who has to extend it. Run this
-pass against *their* experience, in this medium's own terms. Skip it only for
-pure internal machinery nobody interacts with.
-
-- **Name who meets this, and in what state** — cold, skeptical, rushed, expert,
-  first-timer. Design for the real one, not an idealized one.
-- **Map the primary path** — what 80% of them will do, read, or follow. Make it
-  as short, clear, and direct as the medium allows. Cut every step, sentence, or
-  beat that can be inferred, defaulted, merged, or removed outright.
-- **Map the power/edge path** — the 20% who need more. Make it reachable without
-  burdening the common path.
-- **Friction audit:** mark every point where the receiver has to work, wait,
-  backtrack, re-read, decide, or get confused. Each is a tax — justify it or
-  kill it.
-- **First impression / defaults:** the opening — first screen, first ten
-  seconds, first paragraph, default state — is the highest-leverage choice. Make
-  it right for the typical person.
-- **Progressive disclosure:** graspable up front, depth on demand. Never make
-  the newcomer pay the expert's complexity tax, or strand the expert at the
-  beginner's ceiling.
-- **Then translate to the medium.** Interactive software: sane defaults,
-  command-palette/keyboard paths, optimistic instant-feeling actions, undo over
-  "are you sure?", specific recoverable errors, perceived speed via streaming and
-  skeletons, one coherent system over one-off styling. A document, deck, brand
-  system, video, or body of code — apply the same principle (clarity, flow, the
-  right default, depth on demand) in that medium's terms.
+Whenever this pass runs, read `references/experience.md`: who meets it, when
+to skip, the checklist by medium.
 
 ### 4. Break the frame — probe high-upside moves (with guardrails)
 
 This is where exceptional separates from competent. Hunt for moves that could be
 an **exponential** improvement, even if they bend a current parameter.
 
-First, separate real constraints from assumed ones:
-
-- **Real** (physics, security, privacy, legal, a hard dependency, the user's
-  explicit non-negotiables) → respect. Do not route around these.
-- **Assumed** (convention, a default setting or template, "that's how it's
-  usually done," an inherited pattern, scope drawn by habit) → fair game to bend.
-- **User-stated** (a deadline, a budget, a "must include X") → respect by
-  default, but check each one once: load-bearing, or habitual? If a stated
-  constraint is the single thing blocking the exponential version, neither
-  route around it nor override it — surface the tradeoff plainly ("Friday
-  costs you X; Monday buys you Y") and put the call in Decisions-for-you.
-
-For each bold move, state four things:
-
-1. The constraint you'd bend.
-2. The payoff — and *why it could be exponential rather than incremental*.
-3. The cost and blast radius.
-4. Reversibility.
-
-Then act by door type:
-
-- **Two-way door** (reversible, contained): prototype or draft it, compare
-  against the baseline, keep it if it wins. Show the diff, the draft, or the
-  result — whatever the medium allows.
-- **One-way door** (irreversible or high blast radius): **do not execute.**
-  Surface it as a recommendation with the four-point framing and let the human
-  decide.
-
-A reversible bet with large upside is usually worth taking. An irreversible one
-is a decision for the owner, not for you.
-
-**The shape, worked once:**
-
-- *Constraint bent:* "the report must cover all twelve findings equally"
-  (assumed — inherited from last quarter's template).
-- *Payoff:* leading with the two findings that drive the decision makes the
-  report act on its reader instead of merely informing them. The multiplier is
-  attention, not information — the same facts, aimed.
-- *Cost / blast radius:* ten findings demoted to an appendix; one stakeholder
-  may ask where theirs went.
-- *Reversibility:* two-way door — the appendix keeps everything; restoring the
-  old order is a re-sort.
-- *Action:* reversible, so drafted both openings and attached the comparison.
+Whenever this pass runs, read `references/break-the-frame.md`: constraints,
+the four points, the doors, a worked example.
 
 ### 5. Converge — synthesize, don't dump
 
@@ -241,14 +146,6 @@ Divergent thinking without convergence is just noise.
   once: scenarios that touch several parts, conflicts between their goals, clocks
   that collide, and what one part assumes about another. Any plan-changing finding
   means it isn't finished.
-- **Rounds tell you when to stop.** Across repeat passes, count the
-  plan-changing findings each round. Stop when the count falls to marginal
-  moves. If it holds or rises above marginal, the plan isn't converging: change the lens
-  (sequence, who meets it, what one part assumes of another) rather than
-  running the same pass again.
-- **Carry every decision.** Each call the owner has made since the last plan
-  shows up in the revised plan or its decisions list. A dropped ruling is a
-  plan-changing finding.
 - Pick the strongest synthesis across all passes. Justify it in a few lines.
 - Produce a **revised, concrete, sequenced plan** — specific changes, not vibes.
   Replace every vague verb with a concrete, checkable change. Not "make it
@@ -291,60 +188,15 @@ produce, in this order:
    (risks outside the plan's scope, unanchored worries) go here, worded as
    questions.
 8. **Appendix** — one-liners for anything past a cap.
-9. **Lessons for other skills** — *(only when the pass taught something another
-   skill should know)* one line each: the lesson, the skill it belongs to, and
-   where to file it (the project's skill inbox or change queue). Don't edit the
-   other skill from here.
-10. **Handoff** — if the revised plan is headed for a build, this block, so a
-   later shakedown run ingests it instead of re-deriving everything:
-
-   ```
-   HANDOFF → shakedown
-   - Milestone: <what the build is heading toward, and when>
-   - Audience: <who meets it, in what state>
-   - Bar: <the named reference class>
-   - Tier: <calibration tier used>
-   - Bets taken: <reversible bets executed, one line each>
-   - One-way doors approved: <owner-approved irreversible calls>
-   - Accepted risks: <ledger ids>
-   - Watch items: <the 1–3 places this plan most likely breaks in the
-     build — shakedown probes these first>
-   ```
-
-11. **Ledger block** — only when there is no filesystem (see Ledger).
-
-**When nobody can answer** (an overnight or unattended run): take the
-recommended option on reversible calls, list every idea you skipped with a
-one-line reason, and leave one-way doors and fixed calls listed for the owner,
-never executed. Don't stop to wait for a reply.
+9. **Lessons for other skills**, 10. **Handoff** and 11. **Ledger block**,
+when they apply, and what to do when nobody can answer (an unattended run):
+`references/handoff.md`.
 
 ## Ledger
 
-Challenger and shakedown share one ledger per project: `.ledger/ledger.md`. No
-filesystem in this environment? Emit the ledger block as the report's last item
-and ask the owner to paste it into the next run. Read it during Calibrate;
-append to it at Converge.
-
-- **At calibration:** read prior entries from every skill. Anything with status
-  `standing`, `closed`, `accepted-risk` or `deferred`, from any skill's prefix
-  — a decision already made, a bet already declined, a risk already accepted
-  or parked — is not re-raised unless its risk profile changed, and
-  then you name what changed.
-- **At converge:** open with a run line, then append what this pass settled —
-  decisions made, bets declined, the named bar. Append-only; supersede prior
-  entries by citing their id, never edit them away. Continue numbering from the
-  highest `L-` id; write only `L-` entries.
-
-```
-- RUN · 2026-07-01 · challenger · tier: Full · anchor: plan v3
-- L-014 · 2026-07-01 · challenger · bet-declined · "Kill the template gallery; ship one opinionated default" · closed
-```
-
-Fields: id · date · source · type · one-line summary · status. Types →
-statuses: decision → standing|superseded(L-id); bet-declined →
-closed|revisit-if(condition); accepted-risk → standing|escalated; bar →
-standing|superseded(L-id). Other skills' entries (SD-, ST-, FT-) carry more
-fields; read them, never rewrite them.
+Challenger and shakedown share one ledger per project: `.ledger/ledger.md`.
+Read it during Calibrate; append to it at Converge. Rules, the entry format,
+statuses and the no-filesystem fallback: `references/ledger.md`.
 
 ## Pre-flight (run silently; fix before emitting)
 
@@ -360,26 +212,4 @@ fields; read them, never rewrite them.
 - One-way doors surfaced, never executed.
 - **Honest-broker check:** would any part of this verdict soften or sharpen if
   the plan were a stranger's instead of the owner's? If yes, rewrite that part.
-
-## Anti-patterns (do not do these)
-
-- **Generic advice.** "Be creative / think bigger / make it pop" with no
-  concrete change attached is worthless. Every recommendation names a specific
-  move.
-- **Analysis paralysis.** The pass ends with a sharper plan and a decision list,
-  not an endless menu.
-- **Contrarianism.** Don't challenge to look smart. Steelman first; only strike
-  where it improves the outcome.
-- **Speculative alarms.** A worst case the plan never set out to handle, dressed
-  up as a flaw. Ask it as a question or offer it as an upgrade.
-- **Silent risky bets.** Never quietly rewrite scope, structure, dependencies, or
-  anything irreversible. Surface it for a human call.
-- **Scope-creep on trivial work.** Respect the calibration tier. A small task
-  gets a small pass.
-- **Research theater.** Describing how others solve this without having looked —
-  a guess dressed as a fact. Label it Sourced or Recalled and mean it.
-- **Auditing a build instead of challenging a plan.** If the thing is already
-  made and the job is finding what's broken in it, that's shakedown's work.
-- **Faking the reading — either direction.** Inventing weaknesses to look
-  rigorous, *or* rubber-stamping to look finished. When the plan is strong, say
-  so and name the marginal moves that remain; when it's weak, say that.
+- None of `references/anti-patterns.md` slipped in.

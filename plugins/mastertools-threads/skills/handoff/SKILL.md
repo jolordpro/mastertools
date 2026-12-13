@@ -24,7 +24,7 @@ Between handoffs, write decisions, plans, tests and reasoning into the repo or p
 | turn on auto-backup, fence a project, usage alert | **Setup** |
 | resume, pick up, points at START-HERE or a handoff folder | use the **handoff-resume** skill |
 
-Scripts live in this skill's `scripts/` folder. Run each with `python3 -I`. `<HANDOFF>` below means the folder printed by `handoff_rollup.py --print-dir` (`$HANDOFF_DIR`, else the path in `~/.config/handoff/dir`, else `~/.claude/handoffs`).
+Scripts live in `${CLAUDE_PLUGIN_ROOT}/skills/handoff/scripts/`. Run each with `python3 -I`. `<HANDOFF>` below means the folder printed by `handoff_rollup.py --print-dir` (`$HANDOFF_DIR`, else the path in `~/.config/handoff/dir`, else `~/.claude/handoffs`).
 
 ## What a thread's folder holds
 

@@ -1,6 +1,7 @@
 # Ledger
 
-Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a copy.
+Shared by challenger and shakedown (and a stress-test skill, if installed).
+Edit in `core/`, never in a copy.
 
 One file per project, `.ledger/ledger.md`, read and written by every review
 skill. It keeps reviews from becoming a nag and gives delta runs an anchor.
@@ -13,8 +14,8 @@ the report and tell the human to paste it into the next run.
 |---|---|
 | `L-` | challenger |
 | `SD-` | shakedown |
-| `ST-` | stress-test (the pack goes in the source field) |
-| `FT-` | Field Test, stress-test's older name; read only |
+| `ST-` | a stress-test skill, if installed (the pack goes in the source field) |
+| `FT-` | Field Test, an older name for that skill; read only |
 
 Read every prefix; write only your own. Continue numbering from the highest
 existing ID of your prefix; never restart.

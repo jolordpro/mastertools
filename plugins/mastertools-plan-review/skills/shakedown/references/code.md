@@ -163,7 +163,10 @@ chains):
   naming conventions, field expectations between tools.
 - **Silent failure.** Who finds out when it breaks — a human via alert, or
   nobody until the output is missed? "Cron job that fails quietly" is a
-  finding.
+  finding. A scan or sync that can't reach its source (a drive, a share, an
+  API) must fail loudly, never report "nothing new": a job that reads an
+  unreachable source as empty stays quiet for as long as the source is
+  gone. Test it: point the job at a missing source and check that it errors.
 - **Ordering and concurrency.** Two runs overlap — do they collide? Is
   there a lock or a queue?
 - **Poison inputs.** One malformed item — does it kill the whole batch or

@@ -1,6 +1,6 @@
-# ExtendScript authoring and QC (merged from ae-extendscript)
+# ExtendScript authoring and QC
 
-Merged word for word from the ae-extendscript skill. Its headless harness is in assets/, its QC gate in scripts/.
+The headless harness is in assets/, the QC gate in the scripts folder named in SKILL.md.
 
 Most AE script failures are not logic bugs. They are load-time syntax deaths, silent
 no-ops from suppressed dialogs, and resource exhaustion during long batch runs. This
@@ -19,7 +19,7 @@ It aggregates in-script, so a 63-layer comp is ~12 lines rather than 63, and a 7
 project indexes instead of dumping. Four separate exploratory probes and a 39 KB read is
 the failure mode it exists to prevent. Set `CFG.comps` for full detail on named comps.
 
-**`scripts/qc_gate.py <file.jsx>`** — run this on every script before delivering. It
+**`<scripts>/qc_gate.py <file.jsx>`** (the scripts folder named in SKILL.md): run this on every script before delivering. It
 parses the file and enforces the ES3 rules mechanically: no ES5+ syntax or methods, no
 reserved words as bare object keys or member accesses, balanced suppression and undo
 pairs, guarded polyfills. Reserved words are the one to care about — `{ in: 1 }`,

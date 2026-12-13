@@ -37,8 +37,8 @@ function CompItem(name, w, h, layers, opts) {
     this.name = name;
     this.width = w || 1920;
     this.height = h || 1080;
-    this.frameRate = opts.frameRate || 59.94;
-    this.frameDuration = 1001 / 60000;                  /* TODO match your comp */
+    this.frameRate = opts.frameRate || 24;              /* TODO match your comp */
+    this.frameDuration = 1 / this.frameRate;
     this.duration = (opts.duration === undefined) ? 10 : opts.duration;
     this._layers = layers || [];
     this.numLayers = this._layers.length;
@@ -138,6 +138,7 @@ function File(p) {
     this.fsName = String(p);
     this.name = String(p).split("/").pop();
     this.encoding = "";
+    this.error = "";
 }
 File.prototype.__defineGetter__("exists", function () { return !!FS[this.fsName]; });
 File.prototype.__defineGetter__("length", function () {
@@ -174,9 +175,18 @@ File.prototype.read = function () {
 File.prototype.close = function () { this._open = false; return true; };
 File.prototype.remove = function () { delete FS[this.fsName]; return true; };
 File.prototype.copy = function (dest) {
-    /* copy OVERWRITES an existing target (live test, After Effects (Beta) 27.1.0.63, 2026-12-10) */
+    /* copy OVERWRITES an existing target (live test, After Effects (Beta) 27.1.0.63, 2026-12-10).
+       Returns "true if the copy was successful, false otherwise" (File object page,
+       https://extendscript.docsforadobe.dev/file-system-access/file-object/, accessed 2026-12-13).
+       The page is silent on a missing source: returning false, setting this.error and creating
+       no target is a mock choice, not verified in AE. */
     var t = (dest instanceof File) ? dest.fsName : String(dest);
-    FS[t] = (FS[this.fsName] !== undefined) ? FS[this.fsName] : true;
+    if (FS[this.fsName] === undefined) {
+        this.error = "File or folder does not exist";
+        return false;
+    }
+    this.error = "";
+    FS[t] = FS[this.fsName];
     return true;
 };
 var WRITES = [];    /* everything written through File.write, for log assertions */

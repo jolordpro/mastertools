@@ -29,11 +29,11 @@ Prefer what they own. For every third-party tool, also name a native AE or Red G
 
 ### 2. Measure
 ```
-python3 scripts/analyze_plate.py "<plate>" --out "<folder>"
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/analyze_plate.py" "<plate>" --out "<folder>"
 ```
 About 35 s for 5 s of 1080p. It prints a one-screen summary and writes `plate_analysis.json`, `contact_sheet.jpg`, `overlay.jpg` and `maps.jpg`. Use `--start`/`--dur` to analyze part of a long clip.
 
-If the script was edited, run `python3 scripts/selftest.py` first. It must print 15/15.
+If the script was edited, run `python3 "${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/selftest.py"` first. It must print 15/15.
 
 ### 3. Look at the frames yourself
 Open `contact_sheet.jpg`, `overlay.jpg` and `maps.jpg`. The script proposes and the frames decide. Confirm at least:
@@ -86,9 +86,9 @@ When someone brings a layer and a shot ("harmonize this logo into the shot", "ma
 3. **Place the layer at plate size** (tracking and placement: `12-placing-graphics.md`), saved as an RGBA PNG or TIFF with straight alpha.
 4. **Run:**
    ```
-   python3 scripts/harmonize.py "<plate>" "<layer.png>" --kind <kind> --at <seconds> --out "<folder>"
+   python3 "${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/harmonize.py" "<plate>" "<layer.png>" --kind <kind> --at <seconds> --out "<folder>"
    ```
-   If `harmonize_core.py` or `harmonize.py` was edited, run `python3 scripts/selftest_harmonize.py` first. It must print 10/10.
+   If `harmonize_core.py` or `harmonize.py` was edited, run `python3 "${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/selftest_harmonize.py"` first. It must print 10/10.
 5. **Look before you report:**
    - `black_reference.jpg`: what was taken as black for the glare floor. A shadow or a dark-painted surface marked magenta means the floor is wrong; rerun with `--black-reflectance` set to that surface's value, or treat the floor as zero.
    - `squint.jpg`: paste vs harmonized as brightness only, each channel, heavy blur and edges at 200%. Brightness and blur rows first.
@@ -105,9 +105,9 @@ When someone brings a layer and a shot ("harmonize this logo into the shot", "ma
 - Write the plan in plain words: short lines, values in a consistent unit, one tool per step.
 
 ## Files
-- `scripts/analyze_plate.py`: the measurement script. All thresholds sit in its `TH` table with [rule] tags.
-- `scripts/selftest.py`: builds two synthetic plates with known answers and checks 15 measurements.
-- `scripts/harmonize.py`: Harmonize mode. Writes the harmonized frame, the layer alone, the squint board, the black reference, a cast LUT, `harmonize.json` and `plan.md`.
-- `scripts/harmonize_core.py`: the light match, glare floor and camera traits it uses. Tested against C4D/Redshift ground truth (2026-10-27).
-- `scripts/selftest_harmonize.py`: a synthetic painted wall with a known answer. 10 checks.
+- `${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/analyze_plate.py`: the measurement script. All thresholds sit in its `TH` table with [rule] tags.
+- `${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/selftest.py`: builds two synthetic plates with known answers and checks 15 measurements.
+- `${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/harmonize.py`: Harmonize mode. Writes the harmonized frame, the layer alone, the squint board, the black reference, a cast LUT, `harmonize.json` and `plan.md`.
+- `${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/harmonize_core.py`: the light match, glare floor and camera traits it uses. Tested against C4D/Redshift ground truth (2026-10-27).
+- `${CLAUDE_PLUGIN_ROOT}/skills/post-composite/scripts/selftest_harmonize.py`: a synthetic painted wall with a known answer. 10 checks.
 - `references/`: 00–15 plus README. Facts are tagged [doc], [rule], [verify] or [checked date].

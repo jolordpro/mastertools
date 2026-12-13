@@ -147,8 +147,8 @@ list (`references/banned-words.md`). Then score and report.
 ## The scorecard
 
 Every run ends with a score, built from two kinds of dimension. Run
-`scripts/tighten.py metrics --file <text> --banned references/banned-words.md
---pretty` to get the objective half as real counts.
+`python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/tighten/scripts/tighten.py" metrics --file <text> --banned "${CLAUDE_PLUGIN_ROOT}/skills/tighten/references/banned-words.md" --pretty`
+to get the objective half as real counts.
 
 **Objective (measured by the script -- these drive convergence):**
 
@@ -266,7 +266,7 @@ reasoning and the per-line changelog.
 One CSV per project: `.ledger/tighten-passes.csv` (sits beside the
 Challenger/Shakedown/Timecard ledgers -- same directory, different file). Append
 only; never edit prior rows. Override the path with the `TIGHTEN_LEDGER` env var.
-Write rows through `scripts/tighten.py log` so free-text fields are sanitized
+Write rows through `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/tighten/scripts/tighten.py" log` so free-text fields are sanitized
 against spreadsheet-formula injection; never hand-append.
 
 Schema (header written on init):

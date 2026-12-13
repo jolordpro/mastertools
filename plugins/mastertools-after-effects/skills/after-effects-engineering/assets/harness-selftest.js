@@ -42,6 +42,18 @@ t(new File("/out/legacy").length === 2048, "legacy boolean FS entry still report
 FS["/out/zero"] = "empty";
 t(new File("/out/zero").length === 0, "legacy 'empty' entry still reports 0");
 
+/* File.copy: missing source fails cleanly; an existing target is overwritten */
+var ghost = new File("/out/no-such-source.txt");
+t(ghost.copy(new File("/out/ghost-copy.txt")) === false, "copy from a missing source returns false");
+t(new File("/out/ghost-copy.txt").exists === false, "copy from a missing source creates no target");
+t(typeof ghost.error === "string" && ghost.error.length > 0, "copy from a missing source sets error", ghost.error);
+setFile("/out/src.txt", 3, "new");
+setFile("/out/dst.txt", 3, "old");
+t(new File("/out/src.txt").copy("/out/dst.txt") === true, "copy over an existing target returns true");
+t(new File("/out/dst.txt").read() === "new", "copy over an existing target overwrites it", new File("/out/dst.txt").read());
+setFile("/out/no-such-source.txt", 3, "late");
+t(ghost.copy(new File("/out/ghost-copy.txt")) === true && ghost.error === "", "a good copy after a failed one clears error", ghost.error);
+
 /* ---------- system.callSystem ---------- */
 resetWorld(); FOLDERS["/out"] = true; FOLDERS["/tmp"] = true;
 setFile("/tmp/src.mov", 1234, "payload");

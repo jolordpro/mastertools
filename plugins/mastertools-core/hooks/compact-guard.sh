@@ -1,5 +1,6 @@
 #!/bin/bash
-# PreCompact (auto only): postpones automatic compaction while the project's checkpoint says "Safe to compact: no".
+# PreCompact (auto only): postpones automatic compaction while the project's checkpoint says "Safe to compact: no",
+# or while a review skill's notes are owed (the opt-in review gate, scripts/review_gate.py; same 2-hour valve inside it).
 # Safety valves, so a forgotten "no" can't block forever:
 #   - the checkpoint is older than 2 hours: allow
 #   - the context is past a hard cap (threshold + 200k, at most 800k): allow
@@ -15,10 +16,16 @@ CWD=$(printf '%s' "$INPUT" | jq -r '.cwd // empty' 2>/dev/null)
 SESSION=$(printf '%s' "$INPUT" | jq -r '.session_id // empty' 2>/dev/null)
 TRANSCRIPT=$(printf '%s' "$INPUT" | jq -r '.transcript_path // empty' 2>/dev/null)
 
-[ -n "$CWD" ] && [ "$(checkpoint_busy "$CWD")" = "no" ] || exit 0
-
-AGE=$(file_age "$CWD/PROGRESS.md")
-[ -n "$AGE" ] && [ "$AGE" -lt 7200 ] || exit 0
+REASON=""
+if [ -n "$CWD" ] && [ "$(checkpoint_busy "$CWD")" = "no" ]; then
+  AGE=$(file_age "$CWD/PROGRESS.md")
+  [ -n "$AGE" ] && [ "$AGE" -lt 7200 ] && REASON=checkpoint
+fi
+if [ -z "$REASON" ] && [ -n "$SESSION" ] &&
+   [ "$(python3 -I "$(dirname "$0")/../scripts/review_gate.py" busy "$SESSION" 2>/dev/null)" = "yes" ]; then
+  REASON=gate
+fi
+[ -n "$REASON" ] || exit 0
 
 WINDOW=$(compact_window); WINDOW=${WINDOW:-400000}
 CAP=$(( WINDOW + 200000 )); [ "$CAP" -gt 800000 ] && CAP=800000
@@ -27,5 +34,9 @@ TOKENS=$(context_tokens "$TRANSCRIPT")
 
 S=$(state_file "$SESSION")
 N=$(( $(cat "$S.deferred" 2>/dev/null || echo 0) + 1 )); echo "$N" > "$S.deferred" 2>/dev/null
-echo "mastertools-core: compaction postponed ($N) because PROGRESS.md says \"Safe to compact: no\". Finish the current step, save, and set it to yes." >&2
+if [ "$REASON" = gate ]; then
+  echo "mastertools-core: compaction postponed ($N) because a review skill's notes are still owed (review gate). Write the notes, then it can run." >&2
+else
+  echo "mastertools-core: compaction postponed ($N) because PROGRESS.md says \"Safe to compact: no\". Finish the current step, save, and set it to yes." >&2
+fi
 exit 2

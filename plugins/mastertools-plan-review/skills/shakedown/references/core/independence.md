@@ -1,6 +1,7 @@
 # Independence
 
-Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a copy.
+Shared by challenger and shakedown (and a stress-test skill, if installed).
+Edit in `core/`, never in a copy.
 
 One context that finds, judges and approves its own work launders one
 opinion into a verdict. These rules keep the roles apart.

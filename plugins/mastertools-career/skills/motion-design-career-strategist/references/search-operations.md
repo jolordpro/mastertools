@@ -113,7 +113,7 @@ Tracker CSV columns for `scripts/funnel.py` (case-insensitive; extra columns ign
 
 Everyday labels are read too ("Phone Interview", "Final round", "Pending", "Friend referral", "LinkedIn Easy Apply"). A bare "Interview" is read as `recruiter_screen`. Slash dates are read month-first (US) unless a value over 12 in the first place proves the file is day-first; pass `--day-first` when the person writes day-first and no date proves it. A file with proof of both orders reads each settled value its way, and dates that could be either never age a row.
 
-Run: `python3 scripts/funnel.py tracker.csv --min-n 5 [--today YYYY-MM-DD] [--no-response-days 30] [--predictions predictions.json] [--format json]`.
+Run: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/motion-design-career-strategist/scripts/funnel.py" tracker.csv --min-n 5 [--today YYYY-MM-DD] [--no-response-days 30] [--predictions predictions.json] [--format json]`.
 
 - **Data check first.** The report opens with rows read vs used, skipped rows, labels it interpreted (stage, status and channel), channels it counted as `other`, and unreadable or ambiguous dates. Relay anything it corrected, and ask the person to fix interpreted rows that went further or sit in the wrong channel. If more than 10% of rows are skipped, the script withholds the diagnosis and the channel verdicts: get the labels fixed before diagnosing.
 - **Resolved rows only.** Active rows haven't had a chance to convert, unless they've been quiet for over 30 days. Quiet days run from `last_update`; at the applied stage, from `applied_date` when `last_update` is blank. Those rows count as no response at their stage (a heuristic; `--no-response-days 0` turns it off) and appear in the stale list. Rows past applied with no `last_update`, and rows with an either-way date in a mixed-order file, never age out; the data check says so.
@@ -157,7 +157,7 @@ Who: former colleagues now at target teams, design leaders on mentorship platfor
 
 ## 9. Getting the person's raw records
 
-- **LinkedIn connections:** Settings & Privacy → Data privacy → Get a copy of your data → choose Connections → Request archive. The connections file usually arrives within minutes; a full archive can take up to a day. Run `python3 scripts/warm_paths.py Connections.csv targets.txt` (targets: one company per line, aliases with `|`, e.g. `Meta|Facebook|Instagram`).
+- **LinkedIn connections:** Settings & Privacy → Data privacy → Get a copy of your data → choose Connections → Request archive. The connections file usually arrives within minutes; a full archive can take up to a day. Run `python3 "${CLAUDE_PLUGIN_ROOT}/skills/motion-design-career-strategist/scripts/warm_paths.py" Connections.csv targets.txt` (targets: one company per line, aliases with `|`, e.g. `Meta|Facebook|Instagram`).
 - **Reel analytics:** Vimeo and YouTube show audience retention by second. A drop in the first 10 seconds means the opening is the problem, not the length.
 - **Application history:** rebuild from email ("application received", "thank you for applying") and LinkedIn's applied-jobs list into the §5 tracker.
 - **Rejections:** paste the exact wording into `notes`; it often names the leak.

@@ -1,0 +1,73 @@
+# Checks on every push and pull request. No secrets: nothing here logs in or publishes.
+# Mac first, so macOS runs beside Linux; tests that need macOS-only tools skip themselves on Linux.
+# Action versions: latest major on each action's GitHub releases page, checked 2026-12-13.
+# `claude plugin validate` needs no login (live test, Claude Code 2.1.333, 2026-12-13, clean HOME, exit 0).
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # The npm package needs Node.js 18 or later: https://code.claude.com/docs/en/setup (accessed 2026-12-13).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+
+      - name: Install jq and ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq ffmpeg
+
+      - name: Install jq and ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install jq ffmpeg
+
+      - name: Install Python modules the image tools use
+        run: python3 -m pip install numpy opencv-python-headless pillow
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@latest
+
+      - name: Validate the marketplace and every plugin
+        run: |
+          set -u
+          fail=0
+          claude plugin validate --strict . || fail=1
+          for d in plugins/*/; do
+            claude plugin validate --strict "$d" || fail=1
+          done
+          exit $fail
+
+      - name: Skill header lint
+        run: python3 -I tools/lint_skill_adobe.py --strict plugins
+
+      - name: Skill references resolve
+        run: python3 -I tools/check_skill_refs.py .
+
+      - name: Cited files exist
+        run: python3 -I tools/check_cited_files.py .
+
+      - name: Knowledge cards check
+        run: python3 -I plugins/mastertools-c4d-redshift/knowledge/scripts/kb.py check
+
+      - name: Tests
+        run: python3 -I tools/run_tests.py --strict-deps

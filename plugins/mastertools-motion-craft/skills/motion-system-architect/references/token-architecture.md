@@ -147,10 +147,10 @@ hygiene; platform completeness; reduced-motion coverage; docs generated from the
 
 `scripts/validate_tokens.py` covers gates 1-5 and 7 for a single JSON file:
 ```
-python3 scripts/validate_tokens.py path/to/tokens.json            # report; exit 1 on errors
-python3 scripts/validate_tokens.py path/to/tokens.json --strict   # warnings fail too (use in CI)
-python3 scripts/validate_tokens.py path/to/tokens.json --json     # machine-readable
-python3 scripts/validate_tokens.py path/to/tokens.json --ns com.example.motion
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/motion-system-architect/scripts/validate_tokens.py" path/to/tokens.json            # report; exit 1 on errors
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/motion-system-architect/scripts/validate_tokens.py" path/to/tokens.json --strict   # warnings fail too (use in CI)
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/motion-system-architect/scripts/validate_tokens.py" path/to/tokens.json --json     # machine-readable
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/motion-system-architect/scripts/validate_tokens.py" path/to/tokens.json --ns com.example.motion
 ```
 Run it on every token file you produce and report the result. `assets/example-tokens.json` is a passing reference.
 The validator does not judge taste or choreography; value-range policy (e.g. max duration per tier) is a team

@@ -1,6 +1,6 @@
 {
   "name": "mastertools-after-effects",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "After Effects scripting: ExtendScript, ScriptUI panels, CEP extensions, expressions, render-queue tools and speed triage for slow projects.",
   "license": "MIT",
   "dependencies": [

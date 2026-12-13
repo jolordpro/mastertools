@@ -1288,7 +1288,7 @@ if (RE_TEAM5.test(ex)) { … }
 
 Only the *first* character matters — `/t\s*==\s*5/` is fine, `/==5/` is not.
 
-`scripts/qc_gate.py` now catches this. Note *why* it could not catch it as an ordinary
+`<scripts>/qc_gate.py` (the scripts folder named in SKILL.md) now catches this. Note *why* it could not catch it as an ordinary
 pattern check: the sweep runs on source whose string and regex **bodies have been blanked**
 (so the ES5 vocabulary sweep does not match its own error messages), and blanking the body
 removes the very `=` that makes the construct fatal. The detection therefore lives inside
@@ -2389,7 +2389,7 @@ failed. Every `.jsx` that Claude runs:
 
 - runs inside one wrapper: `app.beginSuppressDialogs()`, a `try / catch` that only logs, and
   `app.endSuppressDialogs(false)` in `finally`. Never call `app.open` while dialogs are suppressed;
-- is linted (`scripts/qc_gate.py` or es3lint) **after** its placeholders are filled. On Oct 29, JSON with quotes
+- is linted (`<scripts>/qc_gate.py` or es3lint) **after** its placeholders are filled. On Oct 29, JSON with quotes
   pasted into a `"%X%"` string passed the template's lint, then reached AE as a syntax-error modal that background
   control could not dismiss. Pass data through files, never inside string literals;
 - never keeps a property handle across `addProperty` on the same group: AE invalidates the siblings, so re-fetch;

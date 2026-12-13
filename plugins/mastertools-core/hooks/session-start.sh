@@ -32,7 +32,9 @@ CWD=$(printf '%s' "$INPUT" | jq -r '.cwd // empty' 2>/dev/null)
 MODEL=$(printf '%s' "$INPUT" | jq -r '.model // empty' 2>/dev/null)
 
 # Routing note: speak only when the user's own profile sets main_model, that setting names a model
-# family, and this session's model (an optional input field) is none of the families it names.
+# family, and this session's model family is not among the words of the setting.
+# The session's family comes from its model id (claude-<family>-..., or a bare alias such as "opus"),
+# so a setting that names a new family matches without any list edit.
 # No profile, no main_model, no family named in it, or no model in the input: say nothing.
 # The profile is found the same way hooks.json finds it for the rules commands.
 PROFILE="${CLAUDE_PLUGIN_OPTION_PROFILE:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/profile.md}"
@@ -40,19 +42,18 @@ if [ -n "$MODEL" ] && [ -f "$PROFILE" ]; then
   # Fields sit above the first "## " heading, one "name: value" per line; the last main_model line wins
   # (as render_rules.py reads them).
   WANT=$(awk '/^## /{exit} tolower($0) ~ /^main_model:/{v=$0; sub(/^[^:]*:[ \t]*/, "", v); sub(/[ \t]+$/, "", v); w=v} END{print w}' "$PROFILE" 2>/dev/null)
-  # Model families the setting names: a claude-<family> id, or a known family word.
   WL=$(printf '%s\n' "$WANT" | tr 'A-Z' 'a-z')
-  FAMILIES=$( { printf '%s\n' "$WL" | grep -oE 'claude-[a-z]+' | sed 's/^claude-//'
-                printf '%s\n' "$WL" | grep -oE '[a-z]+' | grep -xE 'opus|sonnet|haiku|fable'; } | sort -u)
-  if [ -n "$FAMILIES" ]; then
-    LOWER=$(printf '%s' "$MODEL" | tr 'A-Z' 'a-z')
-    HIT=""
-    for F in $FAMILIES; do
-      case "$LOWER" in *"$F"*) HIT=1;; esac
-    done
-    if [ -z "$HIT" ]; then
-      echo "Routing note: this session's main model is \"$MODEL\", but the profile's main_model setting says: \"$WANT\". If this is substantive work, mention it to the user once."
-    fi
+  LOWER=$(printf '%s' "$MODEL" | tr 'A-Z' 'a-z')
+  # This session's family: the first word after "claude-" (older ids put version numbers first).
+  FAMILY=$(printf '%s\n' "$LOWER" | grep -oE 'claude-([0-9]+-)*[a-z]+' | head -n 1 | sed -E 's/^claude-([0-9]+-)*//')
+  [ -z "$FAMILY" ] && printf '%s' "$LOWER" | grep -qxE '[a-z]+' && FAMILY="$LOWER"
+  # Does the setting name another family at all? A claude-<family> id or a known family word. This short list only
+  # tells "Opus for the whole thread" from "the strongest model"; matching the session never depends on it.
+  NAMED=$( { printf '%s\n' "$WL" | grep -oE 'claude-[a-z]+' | sed 's/^claude-//'
+             printf '%s\n' "$WL" | grep -oE '[a-z]+' | grep -xE 'opus|sonnet|haiku|fable'; } | sort -u)
+  if [ -n "$FAMILY" ] && [ -n "$WL" ] && ! printf '%s\n' "$WL" | grep -qwF "$FAMILY" && [ -n "$NAMED" ]; then
+    # Quote at most 300 characters of each, so a long setting can't crowd the checkpoint out of the cap.
+    echo "Routing note: this session's main model is \"$(printf '%s' "$MODEL" | cut -c1-300)\", but the profile's main_model setting says: \"$(printf '%s' "$WANT" | cut -c1-300)\". If this is substantive work, mention it to the user once."
   fi
 fi
 
@@ -81,7 +82,7 @@ while [ -n "$D" ] && [ "$D" != "/" ] && [ "$D" != "$HOME" ]; do
         else
           echo "Sequence build open at $D ($LINE), with no \"Sequence:\" line in PROGRESS.md's \"## Now\". Read buildplan/ before acting."
         fi
-        GATE=$(grep -i -m1 '^Gate .* status: *open' "$D/buildplan/GATE.md" 2>/dev/null)
+        GATE=$(grep -i -m1 '^Gate .* status: *open' "$D/buildplan/GATE.md" 2>/dev/null | cut -c1-500)
         # A gate card left for the user while they were away: name it on every start, so it never waits unseen.
         [ -n "$GATE" ] && echo "A gate card is waiting for the user at $D/buildplan/GATE.md: $GATE. Show it to them before other build work."
         ;;

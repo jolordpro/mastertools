@@ -10,7 +10,7 @@ Structured sensing pass that converts multi-layer observation into a calibrated 
 ## Find the library
 
 ```
-python3 -I <this skill>/../leadership-coach/scripts/library.py where
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" where
 ```
 
 Exit 0: the first line printed is `<REPO>`. Exit 3: the library isn't on this machine. Say so once,
@@ -25,7 +25,7 @@ PAGE   = <REPO>/Core_Canonical_Super_Pages/Observation_to_Coaching_Bridge_and_Ca
 ## Step 1 — Load
 
 Read `<REPO>/CLAUDE.md` (binding governance — all of it applies here), then the **Binding rules**
-section of `<this skill>/../leadership-coach/SKILL.md`. Every rule there binds this instrument;
+section of `${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/SKILL.md`. Every rule there binds this instrument;
 the ones most often broken here are marking unsourced timeframes as your judgment, stating the
 cultural assumption, and naming tensions from `<REPO>/05_Contradiction_and_Evidence_Log.md`.
 
@@ -112,7 +112,8 @@ Deliver:
 5. **Named unknowns:** the domains where you have no data and what would produce it.
 
 Then offer (do not force) a rendered dashboard artifact for client-facing use. If accepted,
-apply the `lord-brand` skill for the visual system and publish via the Artifact tool.
+apply the user's own brand or design-system skill, if one is installed, for the visual system
+and publish via the Artifact tool.
 
 ## Path K override
 

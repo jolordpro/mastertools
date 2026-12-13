@@ -2,6 +2,22 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-13 · Guided setup, a doctor for missing tools, and tests across the toolkit
+
+- Core: `/mastertools-core:setup` writes a profile from five short questions; `setup add` adds a house rule later, `setup paste` prints a short version for the Claude chat apps, and the default rules still load with no profile.
+- Core: `setup doctor` checks Python, bash, jq, ffmpeg, Node, numpy, OpenCV and Pillow, and prints an install command for anything missing (Homebrew on macOS, apt on Debian or Ubuntu). Each plugin README now has a Needs line.
+- Core: an optional review gate holds render commands after an /elevate or /motion-critique ask until that skill's notes are written. It stays off unless the profile turns it on.
+- Core: model routing now picks by role (the strongest model for judgment and gates, a lighter one for legwork), and most capability facts were rechecked against the official help and docs pages, with the rest marked unverified.
+- Cinema 4D: a new teardown skill measures how a finished scene was built, through a read-only readout, draft probes and labelled recipes. Its draft renders have not yet run inside c4dpy.
+- Knowledge: private card folders can now sit beside the bundled cards, and two new cards cover the EXtractoR saved preset and a quadratic ease-out stop.
+- 13 of the 14 plugins now ship tests; `tools/run_tests.py` runs them all, and a GitHub check is set up for macOS and Linux.
+- Repo checks now fail on a skill reference or a cited file that doesn't resolve.
+- Skills now run their bundled scripts from the plugin's own folder, so the commands work wherever the plugin is installed.
+- Plan review: challenger is over 40 percent shorter, with the detail moved into reference files, and scout now grades every outside claim before using it.
+- Developer: prompt-caching prices are re-dated, including the lower cached-read rates on the newest models.
+
+Versions: after-effects 0.1.7 → 0.1.8, c4d-redshift 0.1.9 → 0.1.10, career 0.1.5 → 0.1.6, core 0.1.8 → 0.1.9, developer 0.1.3 → 0.1.4, frames 0.1.5 → 0.1.6, leadership 0.1.3 → 0.1.4, ledgers 0.1.3 → 0.1.4, motion-craft 0.1.10 → 0.1.11, photoshop-uxp 0.1.4 → 0.1.5, plan-review 0.1.7 → 0.1.8, threads 0.1.6 → 0.1.7, ui-design 0.1.6 → 0.1.7, writing 0.1.6 → 0.1.7
+
 ## 2026-12-13 · After Effects facts brought current, clearer plugin listings, cleaner first run
 
 - After Effects: UXP is in public beta in After Effects Beta, so the skill offers it for Beta prototypes only; version facts, CEP end dates and file-copy behaviour are corrected and scoped to the version tested.

@@ -66,7 +66,7 @@ source that works, in this order:
 
 ### Shared core
 
-Challenger, shakedown and stress-test share one rule set in
+Challenger and shakedown share one rule set in
 `references/core/`. Load each file when its step comes up; where this file
 and the core differ, the core wins.
 
@@ -325,7 +325,8 @@ This runs as part of the hunt, not as an afterthought.
 
 ## 3. Edge cases
 
-For a full attack on whether the work survives hostile use, run stress-test.
+For a full attack on whether the work survives hostile use, run a
+stress-test skill, if installed.
 This pass ranks the edges a build audit should catch:
 
 - Bad, empty, huge, malformed, and adversarial inputs. Concurrency and
@@ -335,6 +336,8 @@ This pass ranks the edges a build audit should catch:
 - **Rank by likelihood × severity against the stated milestone**, with a
   clear cut line. Above it, test what the environment allows and write a
   test plan for the rest. Below it, one line in the appendix, if at all.
+- **Expected results first.** Before a test runs, write the expected result
+  for each row, then run it and score each row against what was written.
 
 ---
 
@@ -470,7 +473,9 @@ from their summaries in this file and say so.
 pass user B's ID?) · input validation at the boundary, not just the frontend ·
 injection via string-built queries/commands · check-then-act races and
 missing transactions · idempotency of anything retriable · unbounded queries
-and N+1s · silent catches and swallowed errors · secrets in repo, logs, or
+and N+1s · silent catches and swallowed errors · a background job or scan
+that can't reach its source must fail loudly, never report "nothing new"
+(cut the source and check that it errors) · secrets in repo, logs, or
 client code · timeouts on every outbound call · the six view states (loading,
 empty, populated, error, partial, stale) · the contract at every seam (names,
 casing, nullability, units, empty-vs-missing) · line pitfalls: missing

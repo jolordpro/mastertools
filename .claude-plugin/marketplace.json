@@ -9,7 +9,7 @@
       "name": "mastertools-core",
       "source": "./plugins/mastertools-core",
       "description": "Working rules for creative work, loaded at every session start from a short profile: model routing with helper agents, a build method for work that spans sessions, a check before saying Claude can't do something, and hooks that guard against lost context.",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "displayName": "Core",
       "category": "productivity",
       "tags": [
@@ -26,7 +26,7 @@
       "name": "mastertools-after-effects",
       "source": "./plugins/mastertools-after-effects",
       "description": "After Effects scripting: ExtendScript, ScriptUI panels, CEP extensions, expressions, render-queue tools and speed triage for slow projects.",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "displayName": "After Effects",
       "category": "design",
       "tags": [
@@ -37,13 +37,27 @@
         "expressions",
         "render-queue",
         "automation"
-      ]
+      ],
+      "relevance": {
+        "topic": "After Effects",
+        "signals": {
+          "cli": [
+            "aerender"
+          ],
+          "filesRead": [
+            "**/*.jsxinc",
+            "**/*.jsxbin",
+            "**/ScriptUI Panels/**/*.jsx",
+            "**/CSXS/manifest.xml"
+          ]
+        }
+      }
     },
     {
       "name": "mastertools-c4d-redshift",
       "source": "./plugins/mastertools-c4d-redshift",
-      "description": "Cinema 4D and Redshift: render settings and noise triage, a polish pass for near-finished shots, plate measurement for compositing, and a sourced knowledge base of dated cards.",
-      "version": "0.1.9",
+      "description": "Cinema 4D and Redshift: render settings and noise triage, a polish pass for near-finished shots, teardowns that measure how a finished scene was built, plate measurement for compositing, and a sourced knowledge base of dated cards.",
+      "version": "0.1.10",
       "displayName": "Cinema 4D and Redshift",
       "category": "design",
       "tags": [
@@ -54,13 +68,25 @@
         "compositing",
         "knowledge-base",
         "broadcast"
-      ]
+      ],
+      "relevance": {
+        "topic": "Cinema 4D",
+        "signals": {
+          "cli": [
+            "c4dpy",
+            "redshiftCmdLine"
+          ],
+          "filesRead": [
+            "**/*.c4d"
+          ]
+        }
+      }
     },
     {
       "name": "mastertools-career",
       "source": "./plugins/mastertools-career",
       "description": "Career strategy and portfolio audits for motion designers.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "displayName": "Career",
       "category": "productivity",
       "tags": [
@@ -76,7 +102,7 @@
       "name": "mastertools-developer",
       "source": "./plugins/mastertools-developer",
       "description": "Find where Claude API prompt caching saves money, add it there, and prove it.",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "displayName": "Claude API Developer",
       "category": "development",
       "tags": [
@@ -92,7 +118,7 @@
       "name": "mastertools-frames",
       "source": "./plugins/mastertools-frames",
       "description": "Composition notes for frames, styleframes and layouts: focal point, hierarchy, balance, value, crops and safe areas.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "displayName": "Frames",
       "category": "design",
       "tags": [
@@ -109,7 +135,7 @@
       "name": "mastertools-leadership",
       "source": "./plugins/mastertools-leadership",
       "description": "Coaching and diagnostics for leaders of leaders: capacity audits, cascade health checks, containment decisions and judgment drift checks.",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "displayName": "Leadership",
       "category": "productivity",
       "tags": [
@@ -125,7 +151,7 @@
       "name": "mastertools-ledgers",
       "source": "./plugins/mastertools-ledgers",
       "description": "A time-savings ledger: actual time comes from the clock, and the model never makes up a number.",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "displayName": "Time Ledger",
       "category": "productivity",
       "tags": [
@@ -141,7 +167,7 @@
       "name": "mastertools-motion-craft",
       "source": "./plugins/mastertools-motion-craft",
       "description": "Motion critique with timing and easing notes, a broadcast check for rendered frames, and motion system design: verbs, tokens and behavior cards.",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "displayName": "Motion Craft",
       "category": "design",
       "tags": [
@@ -158,7 +184,7 @@
       "name": "mastertools-photoshop-uxp",
       "source": "./plugins/mastertools-photoshop-uxp",
       "description": "Photoshop scripting, and UXP plugins for Photoshop, InDesign and Premiere Pro.",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "displayName": "Photoshop and UXP",
       "category": "development",
       "tags": [
@@ -169,13 +195,22 @@
         "batchplay",
         "extendscript",
         "adobe-plugins"
-      ]
+      ],
+      "relevance": {
+        "topic": "Photoshop scripting",
+        "signals": {
+          "filesRead": [
+            "**/*.psjs",
+            "**/*.ccx"
+          ]
+        }
+      }
     },
     {
       "name": "mastertools-plan-review",
       "source": "./plugins/mastertools-plan-review",
       "description": "Challenge a plan before building, audit a build before shipping, and research with sources.",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "displayName": "Plan and Review",
       "category": "productivity",
       "tags": [
@@ -191,8 +226,8 @@
     {
       "name": "mastertools-threads",
       "source": "./plugins/mastertools-threads",
-      "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it.",
-      "version": "0.1.6",
+      "description": "Hand off a thread so another session or account can pick it up from files alone, then resume it. Thread list needs the Claude desktop app on macOS.",
+      "version": "0.1.7",
       "displayName": "Threads and Handoff",
       "category": "productivity",
       "tags": [
@@ -208,7 +243,7 @@
       "name": "mastertools-ui-design",
       "source": "./plugins/mastertools-ui-design",
       "description": "A taste layer for UI work: it learns its user's picks into build rules by job, ranks options with a judge, and carries a canon of shipped UI.",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "displayName": "UI Design",
       "category": "design",
       "tags": [
@@ -224,7 +259,7 @@
       "name": "mastertools-writing",
       "source": "./plugins/mastertools-writing",
       "description": "Copywriting in the agency tradition, and a polish pass that makes prose tighter and more believable.",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "displayName": "Writing",
       "category": "productivity",
       "tags": [

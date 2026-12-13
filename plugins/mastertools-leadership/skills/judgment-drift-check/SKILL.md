@@ -11,7 +11,7 @@ to use — it is whether human evaluative capacity is improving or silently depr
 ## Find the library
 
 ```
-python3 -I <this skill>/../leadership-coach/scripts/library.py where
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" where
 ```
 
 Exit 0: the first line printed is `<REPO>`. Exit 3: the library isn't on this machine. Say so once,
@@ -28,7 +28,7 @@ ENERGY = <REPO>/Core_Canonical_Super_Pages/Resilience_Energy_Management.md
 ## Step 1 — Lead with the evidence band
 
 Read `<REPO>/CLAUDE.md`, then the **Binding rules** section of
-`<this skill>/../leadership-coach/SKILL.md`. Every rule there binds this instrument; the ones most
+`${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/SKILL.md`. Every rule there binds this instrument; the ones most
 often broken here are marking your own review cadences as judgment and stating the cultural
 assumption behind any read of override behavior.
 

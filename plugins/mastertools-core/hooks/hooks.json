@@ -1,5 +1,5 @@
 {
-  "description": "Renders the always-on and model-routing rules from the user's profile at every session start, one part per command so no output passes Claude Code's 10,000-character hook cap; restores the project checkpoint after compaction; prints an open sequence build's checkpoint in its folder; warns when compaction is close; postpones automatic compaction while a multi-step operation is mid-way.",
+  "description": "Renders the always-on and model-routing rules from the user's profile at every session start, one part per command so no output passes Claude Code's 10,000-character hook cap; restores the project checkpoint after compaction; prints an open sequence build's checkpoint in its folder; warns when compaction is close; postpones automatic compaction while a multi-step operation is mid-way; with review_gate set in the profile, holds render launches after an /elevate or /motion-critique ask until the review notes are written.",
   "hooks": {
     "SessionStart": [
       {
@@ -51,6 +51,26 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/review_gate.py\" skill",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/review_gate.py\" wrote",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreCompact": [
@@ -61,6 +81,29 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/compact-guard.sh\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/review_gate.py\" gate",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/review_gate.py\" prompt",
+            "timeout": 5
           }
         ]
       }

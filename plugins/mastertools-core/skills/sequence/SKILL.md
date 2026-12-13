@@ -142,6 +142,9 @@ every time, never before.**
 | 7 · Verify | every Brief measure graded · **Gate D:** the user accepts | `build-verify.md` |
 | 8 · Ship and learn | delivery note, five-line `RETRO.md`, a ledger lesson, build-log line | `build-verify.md`, `retro.md` |
 
+This skill's scripts (the trace check, `trace_check.py`) live in
+`${CLAUDE_PLUGIN_ROOT}/skills/sequence/scripts/`.
+
 Before every gate, read `attention.md` and `outcome-card.md` again, then
 confirm each line of the gate check. Any "no" is fixed before the card goes out:
 

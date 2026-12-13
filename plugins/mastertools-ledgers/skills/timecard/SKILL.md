@@ -42,7 +42,7 @@ if the user wants one combined table across all their scripts, point
 `TIMECARD_LEDGER` at an absolute path:
 
 ```
-python3 scripts/timelog.py init
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" init
 # optional, in ~/.bashrc or ~/.zshrc:
 export TIMECARD_LEDGER="$HOME/.timecard/time-savings.csv"
 ```
@@ -50,6 +50,15 @@ export TIMECARD_LEDGER="$HOME/.timecard/time-savings.csv"
 That's it. From there, either let Claude instrument scripts (default) or log
 runs by hand with `log-run`. Windows users without WSL/Git Bash: use the
 Python timekeeping block, not the bash one.
+
+**Say it once, on first use.** When the ledger file does not exist yet (the
+first instrumented script on this machine or in this project), tell the user in
+one line what was added and how to stop it, for example: "Added a timing block:
+it prints one `[timecard]` line and appends a row to the ledger (`.ledger/time-savings.csv` unless TIMECARD_LEDGER points elsewhere).
+Say 'no timing block' to leave it out, or turn the module off with
+`claude plugin disable mastertools-ledgers@mastertools-stable`." Say it once,
+not on every script; the second-script note under **Path scope** below is a
+separate one-time line.
 
 ---
 
@@ -180,14 +189,14 @@ arithmetic so the model doesn't. `--ledger PATH` is global and goes **before**
 the command (or set `TIMECARD_LEDGER`):
 
 ```
-python3 scripts/timelog.py [--ledger PATH] init
-python3 scripts/timelog.py [--ledger PATH] log-build --task X --minutes N [--user U] [--notes ...]
-python3 scripts/timelog.py [--ledger PATH] log-run   --task X --runtime-min R
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" [--ledger PATH] init
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" [--ledger PATH] log-build --task X --minutes N [--user U] [--notes ...]
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" [--ledger PATH] log-run   --task X --runtime-min R
         [--benchmark N --source user_stated|user_timed|estimated]
         [--review-min V] [--user U] [--notes ...]
-python3 scripts/timelog.py [--ledger PATH] summary [--task X]
-python3 scripts/timelog.py [--ledger PATH] rows    [--task X] [--limit N]   # limit 0 = all
-python3 scripts/timelog.py [--ledger PATH] check                            # validate ledger health
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" [--ledger PATH] summary [--task X]
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" [--ledger PATH] rows    [--task X] [--limit N]   # limit 0 = all
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/timecard/scripts/timelog.py" [--ledger PATH] check                            # validate ledger health
 ```
 
 `summary` reports, per task: run count, gross saved, build cost, **net**

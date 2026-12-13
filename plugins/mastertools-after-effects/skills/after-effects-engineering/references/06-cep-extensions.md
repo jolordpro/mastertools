@@ -62,7 +62,7 @@ function hostFail(where, e) {
 ```
 A `null` parse on the client then means **only** a genuine no-response. **`node --check` does NOT catch a call
 to an undefined function** (it's a runtime `ReferenceError` — the classic "every send throws because a helper was
-never defined" bug). Run the **called-vs-defined audit** (`scripts/qc.sh`) on every host, and confirm every
+never defined" bug). Run the **called-vs-defined audit** (`<scripts>/qc.sh`, the scripts folder named in SKILL.md) on every host, and confirm every
 `hostFn()` the client calls is defined in its host. **Keep the wrapper + the audit on every new entry point.**
 
 ---
@@ -121,8 +121,8 @@ Plus these CEP-specific lessons:
   its default size — always add a generous `<MaxSize>`.
 - **House defaults (the user's):** inline errors (never a blocking host `alert()`); momentary success color that
   fades to calm; post-action round-trip confirmation; Enter = primary / Esc = close; compact, density-responsive;
-  muted (not blue) links. Brand = **LORD (gold on warm ink)** via the `lord-brand` skill, with "match the host
-  Adobe theme" as the neutral default.
+  muted (not blue) links. Brand = the user's own brand system when one exists, else "match the host Adobe theme"
+  as the neutral default.
 - **Validation caveat:** debugger-driven checks (forcing `.hidden=false`, calling host fns) **cannot catch CSS/
   tier/visibility bugs.** Either a human clicks at the smallest realistic docked size, or drive the CEF debugger
   with `element.click()` + `getComputedStyle()`/`getBoundingClientRect()` reads while forcing each tier class.
@@ -197,7 +197,7 @@ in-panel footer**, and check both folders for duplicates before installing a new
 
 ---
 
-## §10 — QC GATE (codified in `scripts/qc.sh`)
+## §10 — QC GATE (codified in `<scripts>/qc.sh`)
 
 No DOM unit-test harness exists; "compiles + ES3-clean + math passes" is **necessary-but-not-sufficient** — the
 human confirms real transfers in-app. The gate runs in sequence, exits non-zero on any failure:

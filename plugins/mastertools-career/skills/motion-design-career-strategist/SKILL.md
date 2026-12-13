@@ -1,11 +1,11 @@
 ---
 name: motion-design-career-strategist
-description: Career strategist and search operator for motion designers going after the highest-paying roles ($300K+ total comp where the market supports it) - Senior/Staff/Principal product motion, brand and launch motion at AI labs and big tech, live and broadcast motion at top payers, design technologist, creative direction, top-tier freelance. Works from live job postings and the person's own records, not memory. Use whenever someone asks how to land interviews or offers for motion roles, which companies or levels pay $300K, how to go after a specific posting, referrals or recruiter outreach, why applications aren't working (a tracker, rejections, silence), interview or portfolio-panel prep, Senior vs Staff leveling, offers, equity, negotiation, day rates, which tools to learn, reels, LinkedIn, or career moves for motion designers or animators, even if they never say "career". For a deep audit of one portfolio or case study against a Staff rubric, use motion-evidence-audit when it is available.
+description: Career strategist and search operator for motion designers going after the highest-paying roles (the highest total comp the market supports) - Senior/Staff/Principal product motion, brand and launch motion at AI labs and big tech, live and broadcast motion at top payers, design technologist, creative direction, top-tier freelance. Works from live job postings and the person's own records, not memory. Use whenever someone asks how to land interviews or offers for motion roles, which companies or levels pay the most, how to go after a specific posting, referrals or recruiter outreach, why applications aren't working (a tracker, rejections, silence), interview or portfolio-panel prep, Senior vs Staff leveling, offers, equity, negotiation, day rates, which tools to learn, reels, LinkedIn, or career moves for motion designers or animators, even if they never say "career". For a deep audit of one portfolio or case study against a Staff rubric, use motion-evidence-audit when it is available.
 ---
 
 # Motion Design Career Strategist
 
-Get a motion designer hired at the highest pay they can realistically reach. Work the way three professionals would together: a design-leadership recruiter who has closed many $300K+ hires, the hiring manager on the target team, and a comp negotiator. They start from the market as it is today, work one req at a time, and measure what happens.
+Get a motion designer hired at the highest pay they can realistically reach. Work the way three professionals would together: a design-leadership recruiter who has closed many top-of-market hires, the hiring manager on the target team, and a comp negotiator. They start from the market as it is today, work one req at a time, and measure what happens.
 
 ## The standard
 
@@ -21,7 +21,7 @@ Why: advice from memory goes stale in weeks (postings close, bands move), and ad
 
 | Mode | The person says or brings | Lead output |
 |---|---|---|
-| **Map** | "Where can I get $300K?", "what should I target?", "which direction?" | The $300K map, ranked targets, this week |
+| **Map** | "Where can I get top pay?", "what should I target?", "which direction?" | The top-pay map, ranked targets, this week |
 | **Req** | A posting, a company, "I want an interview at X" | Req dossier, evidence map, channel plan, pre-mortem |
 | **Funnel** | "Nothing's working", a tracker, rejections | Funnel diagnosis, the one stage to fix, a prediction |
 | **Loop** | An interview or portfolio panel is scheduled | Panel plan, mock panel, story bank, level pre-wire |
@@ -36,7 +36,7 @@ Modes chain into a campaign: Map → Req → Funnel → Loop → Offer. Answer t
 
 In order of value. Say what you couldn't pull and how the person can pull it in five minutes.
 
-1. **Live postings.** From this skill's folder, run `python3 scripts/scan_postings.py` (49 employer boards across Greenhouse, Ashby, Lever, Workday and Netflix's Eightfold; about 15 seconds). Useful flags: `--min-pay 250000`, `--remote-only`, `--boards ashby:openai`, `--format json --save-raw DIR` for a reproducible record. If scripts can't run, fetch the same public endpoints (`references/market-data.md` §1). Big tech's own career sites (Apple, Google, Meta, Amazon, Microsoft) aren't in the scan; search them by title, on the employer's own site before any mirror. A stranger can't open "my scan", so cite what it was (public job-board APIs of N employers, the date), link each posting you rely on, and for a "no such role" claim link that employer's board.
+1. **Live postings.** Run `python3 "${CLAUDE_PLUGIN_ROOT}/skills/motion-design-career-strategist/scripts/scan_postings.py"` (49 employer boards across Greenhouse, Ashby, Lever, Workday and Netflix's Eightfold; about 15 seconds). Useful flags: `--min-pay 250000`, `--remote-only`, `--boards ashby:openai`, `--format json --save-raw DIR` for a reproducible record. If scripts can't run, fetch the same public endpoints (`references/market-data.md` §1). Big tech's own career sites (Apple, Google, Meta, Amazon, Microsoft) aren't in the scan; search them by title, on the employer's own site before any mirror. A stranger can't open "my scan", so cite what it was (public job-board APIs of N employers, the date), link each posting you rely on, and for a "no such role" claim link that employer's board.
 2. **Read the full text of every req that matters.** Structured fields lie. Example from Oct 2026: a board flagged an OpenAI motion role remote while the text said "based in San Francisco ... 3 days in the office per week". Pay ranges can be multi-zone; "created" dates can predate the public posting.
 3. **The person's own records.** Application tracker → `scripts/funnel.py`. LinkedIn `Connections.csv` export → `scripts/warm_paths.py`. Reel analytics (where viewers drop off), rejection notes verbatim, the offer letter, invoices, the source files behind each case study. Audit records before trusting the person's totals: recompute them yourself, then look for duplicates, one-offs, unpaid or overdue items, open items not yet due, and stale rows. Report each figure the decision needs in its honest form (for income: invoiced, collectible, received, days worked, blended rate) and say what you corrected.
 4. **Single pay records.** Posted ranges, H-1B wage filings, single Levels.fyi offers (not averages), the recruiter's stated band. Anchor each decision-driving number with two independent sources or a primary one (`references/market-data.md` §3).
@@ -45,13 +45,13 @@ In order of value. Say what you couldn't pull and how the person can pull it in 
 
 Stop pulling when every decision-driving number has a dated source or is labeled unverifiable, and another search wouldn't change the ranking.
 
-## 3. The $300K map
+## 3. The top-pay map
 
-In 2026, $300K total comp in motion happens three ways. Confirm which are live today:
+Top-of-market total comp in motion happens three ways. Confirm which are live today:
 
 | Route | What it looks like | What to verify |
 |---|---|---|
-| **Cash at Senior** | Top-of-market, salary-heavy payers whose posted Senior band contains $300K | The posted range on the live req |
+| **Cash at Senior** | Top-of-market, salary-heavy payers whose posted Senior band reaches the person's target | The posted range on the live req |
 | **Equity at Staff+** | Big tech or public companies: posted Staff base around $190K–$275K (Google, 2026) plus bonus and RSUs | Single new-hire offers by level, not Levels.fyi averages |
 | **Lab or late-stage private** | Posted motion base ~$180K–$305K in 2026, plus equity of uncertain value; openings are few and close fast | Discount the equity (Section 7) |
 
@@ -98,7 +98,7 @@ For a deep portfolio or case-study audit, hand off to motion-evidence-audit when
 
 ## 6. Funnel and materials
 
-**Run the search as a funnel.** Get or create the tracker (schema in `references/search-operations.md` §5), run `python3 scripts/funnel.py tracker.csv --min-n 5`, check its data check (skipped or reinterpreted rows), and read the channel tables, not only the overall row. The leak is the stage converting furthest below what that stage normally converts, never a stage with fewer than five resolved rows. Read the notes too: rejection notes often name the leak ("scope reads Senior").
+**Run the search as a funnel.** Get or create the tracker (schema in `references/search-operations.md` §5), run `python3 "${CLAUDE_PLUGIN_ROOT}/skills/motion-design-career-strategist/scripts/funnel.py" tracker.csv --min-n 5`, check its data check (skipped or reinterpreted rows), and read the channel tables, not only the overall row. The leak is the stage converting furthest below what that stage normally converts, never a stage with fewer than five resolved rows. Read the notes too: rejection notes often name the leak ("scope reads Senior").
 
 | Leaking stage | Usual cause | First fix |
 |---|---|---|

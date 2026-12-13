@@ -1,16 +1,33 @@
 // Screenshot pages with headless Chrome over the DevTools protocol (no packages).
 // usage: node shoot.mjs <outdir> <date> <width>x<height> <id>=<url> [<id>=<url> ...]
 import { spawn } from 'node:child_process';
-import { writeFileSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 const [outdir, day, vp, ...jobs] = process.argv.slice(2);
 const [W, H] = vp.split('x').map(Number);
 const mobile = W < 600;
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ['--headless=new', '--remote-debugging-port=9333', `--user-data-dir=${mkdtempSync(tmpdir() + '/cdp-')}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+// Exit 2 means the captures could not run (no Chrome, no WebSocket, Chrome did not start).
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+if (!existsSync(CHROME)) { console.error('shoot.mjs: Google Chrome not found at ' + CHROME + '; no screens captured'); process.exit(2); }
+if (typeof WebSocket === 'undefined') { console.error('shoot.mjs: needs Node 22 or later (global WebSocket); no screens captured'); process.exit(2); }
+const profile = mkdtempSync(tmpdir() + '/cdp-');
+const chrome = spawn(CHROME,
+  ['--headless=new', '--use-mock-keychain', '--password-store=basic', '--remote-debugging-port=9333', `--user-data-dir=${profile}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+// Stop Chrome, wait for it to close, then delete its throwaway profile.
+const finish = async (code) => {
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    const closed = new Promise(r => chrome.once('exit', r));
+    chrome.kill();
+    await Promise.race([closed, sleep(3000)]);
+  }
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {}
+  process.exit(code);
+};
+chrome.on('error', (e) => { console.error('shoot.mjs: could not start Chrome: ' + e.message); finish(2); });
 let info;
 for (let i = 0; i < 40 && !info; i++) { await sleep(250); try { info = await (await fetch('http://127.0.0.1:9333/json/version')).json(); } catch {} }
+if (!info) { console.error('shoot.mjs: Chrome did not start'); await finish(2); }
 const ws = new WebSocket(info.webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
 let id = 0; const pending = new Map();
@@ -32,4 +49,5 @@ for (const job of jobs) {
   else console.log('fail', name, JSON.stringify(shot.error));
   await send('Target.closeTarget', { targetId });
 }
-ws.close(); chrome.kill();
+ws.close();
+await finish(0);

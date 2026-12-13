@@ -1,6 +1,7 @@
 # Severity
 
-Shared by challenger, shakedown and stress-test. Edit in `core/`, never in a copy.
+Shared by challenger and shakedown (and a stress-test skill, if installed).
+Edit in `core/`, never in a copy.
 
 ## One scale
 
@@ -16,7 +17,7 @@ The same defect can change level when the milestone changes; say what moved.
 
 "Polish" is no longer a severity. It survives only as a finding type (below).
 
-## Stress Test's idea lane
+## A stress-test skill's idea lane (if installed)
 
 The judge's rulings map onto the scale:
 
@@ -27,7 +28,7 @@ The judge's rulings map onto the scale:
 | Contained | Low, or no finding |
 | Refuted | no finding |
 
-## Stress Test's tool lane
+## A stress-test skill's tool lane (if installed)
 
 The tool lane keeps its own score table (frequency + cost per hit + reach),
 which already outputs High, Medium and Low; the Blocker conditions above

@@ -1,6 +1,6 @@
 {
   "name": "mastertools-leadership",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Coaching and diagnostics for leaders of leaders: capacity audits, cascade health checks, containment decisions and judgment drift checks.",
   "license": "MIT",
   "dependencies": [

@@ -12,12 +12,32 @@ It exists so sessions answer from checked notes instead of searching the web aga
 ## 1. Find it
 
 ```
-python3 -I <this skill>/scripts/cgk.py where
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/cg-knowledge/scripts/cgk.py" where
 ```
 
 The location comes from `$CG_KNOWLEDGE_DIR`, else the first line of
 `~/.config/cg-knowledge/dir`, else the cards bundled with this plugin at
 `${CLAUDE_PLUGIN_ROOT}/knowledge/`. It is set once per machine and never kept in this skill.
+
+**Private card folders (overlays).** Each further line of `~/.config/cg-knowledge/dir`
+names an extra folder with its own `cards/<topic>/*.md`, searched on top of the main base.
+`$CG_KNOWLEDGE_OVERLAYS` (folders separated by `:`) replaces those lines. When
+`$CG_KNOWLEDGE_DIR` is set, the dir file is not read. Keep private or licensed cards
+in such a folder, outside this plugin and any public repo, so the main base never
+needs a private copy.
+
+- `where` lists the base and each overlay with its card counts, and prints every id clash.
+- `find` marks overlay hits with the folder name in brackets, such as `[private-cards]`.
+  With overlays set, `cgk.py` ranks the base and overlays itself, the same way the base's `kb.py` does.
+- `show`, `grade` and `feeds` read overlay cards like base cards: status and confidence decide, not the folder.
+- Use absolute paths or `~/` paths for overlays. A relative path is skipped with a warning,
+  since it would point somewhere different depending on where `cgk.py` runs.
+- On a clash of card ids the main base wins, then the earlier overlay. A repeated id
+  inside one folder keeps both cards, as the base does.
+- Two overlays with the same folder name are told apart as `[parent/name]`.
+- A missing overlay folder prints a warning and is skipped. The base is still searched.
+- An overlay card that isn't UTF-8 text is skipped with a warning; the rest still loads.
+- With no overlay lines, every command behaves exactly as before.
 
 - **Exit 3 (not reachable):** say once that the knowledge base isn't on this machine,
   then work as usual. Don't search the disk for it.
@@ -38,8 +58,8 @@ Skip it for quick talk with no fact at stake.
 ## 3. How to search
 
 ```
-python3 -I <this skill>/scripts/cgk.py find <words>
-python3 -I <this skill>/scripts/cgk.py show <card-id>
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/cg-knowledge/scripts/cgk.py" find <words>
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/cg-knowledge/scripts/cgk.py" show <card-id>
 ```
 
 - Use separate plain words. Try two or three phrasings, including trade synonyms

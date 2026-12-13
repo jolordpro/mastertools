@@ -11,7 +11,7 @@ instinct gets wrong — hold it.
 ## Find the library
 
 ```
-python3 -I <this skill>/../leadership-coach/scripts/library.py where
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" where
 ```
 
 Exit 0: the first line printed is `<REPO>`. Exit 3: the library isn't on this machine. Say so once,
@@ -27,7 +27,7 @@ CQ     = <REPO>/Core_Canonical_Super_Pages/Cultural_Intelligence_and_Context.md
 ## Step 1 — Escalation screen, before anything else
 
 Read `<REPO>/CLAUDE.md`, the **Binding rules** section of
-`<this skill>/../leadership-coach/SKILL.md` (every rule there binds this instrument), and `PAGE`.
+`${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/SKILL.md` (every rule there binds this instrument), and `PAGE`.
 
 If **legal risk, harassment, or integrity issues** are present → escalate immediately per
 `<REPO>/00_START_HERE.md` §7. Do not coach, do not run the framework, do not weigh options. Name

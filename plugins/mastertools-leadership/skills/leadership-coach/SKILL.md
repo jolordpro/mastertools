@@ -14,7 +14,7 @@ library covers a topic, the library governs over general knowledge.
 A copy of the library ships with this plugin, in its `library/` folder; a newer copy can live elsewhere. Before anything else, every session:
 
 ```
-python3 -I <this skill>/scripts/library.py where
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" where
 ```
 
 The location comes from `$LEADERSHIP_LIBRARY_DIR`, else the first line of
@@ -26,7 +26,7 @@ per machine and never kept in this skill.
 - **Exit 3 (not reachable):** say once, plainly, that the leadership library isn't on this
   machine, and stop coaching library-covered topics. No Document IDs, no evidence bands, nothing
   presented as "the library says". Offer the two fixes: on a machine that has the library, run
-  `python3 -I <this skill>/scripts/library.py set "<library folder>"` once; anywhere else, use the
+  `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" set "<library folder>"` once; anywhere else, use the
   claude.ai Project version of the library. Don't search the disk for it.
 
 ## Load order
@@ -208,7 +208,7 @@ specific decision instruments:
 Every § pointer in these five skills is checked against the library's real headings:
 
 ```
-python3 -I <this skill>/scripts/library.py check
+python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/leadership-coach/scripts/library.py" check
 ```
 
 Run it after any change to the library or to these skills. A pointer that no longer lands is a

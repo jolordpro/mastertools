@@ -43,15 +43,15 @@ has the per-app detail, including what each host can and can't run (ExtendScript
 
 ## Workflow
 
-1. **Scaffold**: `python3 scripts/uxp_new.py <project-dir> --name "My Panel" --id com.example.mypanel --apps PS,ID,PR`.
+1. **Scaffold**: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/adobe-uxp/scripts/uxp_new.py" <project-dir> --name "My Panel" --id com.example.mypanel --apps PS,ID,PR`.
    It creates `uxp.config.json` plus `src/` (panel HTML/CSS/JS that already avoids the UI traps and logs to
    `/private/tmp/<id>.log`). One plugin id per app (`com.example.mypanel.ps`) so one app refusing can't block the others.
 2. **Write the plugin** in `src/`. Read `references/runtime-gotchas.md` before touching files, ExtendScript or
    Photoshop modal state, and `references/ui-kit.md` before writing markup or CSS.
-3. **Check**: `python3 scripts/uxp_check.py <project-dir>`. Static lint for UXP-hostile markup and CSS, permission/code
+3. **Check**: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/adobe-uxp/scripts/uxp_check.py" <project-dir>`. Static lint for UXP-hostile markup and CSS, permission/code
    mismatches (e.g. `AsyncFunction` without `allowCodeGenerationFromStrings`), `write("")` and manifest errors. Fix
    every ERROR.
-4. **Build + install**: `python3 scripts/uxp_build.py <project-dir> --install`. It **bumps the patch version every
+4. **Build + install**: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/adobe-uxp/scripts/uxp_build.py" <project-dir> --install`. It **bumps the patch version every
    build**, because UPIA reports "Installation Successful" for an unchanged version and keeps the old files. That's
    the trap this step exists to prevent. Writes `dist/<Name>-<APP>.ccx` and installs each through UPIA (per user,
    no admin). `--list` shows what's installed. `--remove` uninstalls by plugin **name**, so it removes every
@@ -85,7 +85,7 @@ panes. Full procedure in `references/testing.md`.
 
 ## Delivery notes for the user
 
-- Install per Mac user: `python3 scripts/uxp_build.py <dir> --install`, or double-click each `.ccx` (Creative Cloud
+- Install per Mac user: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/adobe-uxp/scripts/uxp_build.py" <dir> --install`, or double-click each `.ccx` (Creative Cloud
   asks "do you trust this?"). No admin.
 - Tell them **what must travel to another Mac**: the project folder (or just `dist/*.ccx`) plus any data folders the
   plugin reads, and that each user runs the install once.

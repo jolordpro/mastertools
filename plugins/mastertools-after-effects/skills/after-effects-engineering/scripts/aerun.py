@@ -4,7 +4,7 @@ Call it from the skill's scripts/ folder; never copy it into a project.
 
 Skill copy of a QC-frozen project runner. Source sha256 a29cd534 (a29cd5341e4d72ff082f4092373e73015ae28b67f5f7ecca2c0760dd607b2408),
 QC freeze FREEZE_render v2 b941ea8aa0c04258. Changes from that source, nothing else:
-* qc_gate.py lookup: the skill's own scripts/qc_gate.py (next to this file) first, then AE_QC_GATE, then GATE_GLOBS.
+* qc_gate.py lookup: the skill's own scripts/qc_gate.py (next to this file) first, then AE_QC_GATE. No other place is searched.
 * AE Beta Sentry glob pinned to the 27.0 folder (it matched 26.0 and 27.0).
 * AE 2027 added (Nov 24, 2026): --app 2027, its own lock, slot and stop flag, Sentry pinned to After Effects/27.0
   (the Beta's is After Effects (Beta)/27.0, a different folder).
@@ -56,27 +56,24 @@ import os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 KITS = dict(kv.split("=", 1) for kv in os.environ.get("AERUN_KITS", "").split(";") if "=" in kv)   # name -> absolute tools dir
-GATE_GLOBS = ("~/.claude/skills/ae-extendscript/scripts/qc_gate.py", "~/.claude/skills/synced/*/ae-extendscript/scripts/qc_gate.py")
 
 
 def find_gate():
     """The house lint gate (QC, Oct 30: the old fixed path did not exist, so every runner passed --nogate and the gate never
-    ran). The skill's own qc_gate.py next to this file comes first; then AE_QC_GATE names it outright and must exist; else the newest match of GATE_GLOBS. None when nothing is found:
-    the caller then refuses to run. Never skipped silently."""
-    import glob
+    ran). The skill's own qc_gate.py next to this file comes first; then AE_QC_GATE names it outright and must exist. None
+    when nothing is found: the caller then refuses to run. Never skipped silently."""
     own = os.path.join(HERE, "qc_gate.py")
     if os.path.isfile(own): return own
     env = os.environ.get("AE_QC_GATE")
     if env: return env if os.path.isfile(env) else None
-    hits = [h for g in GATE_GLOBS for h in glob.glob(os.path.expanduser(g)) if os.path.isfile(h)]
-    return max(hits, key=os.path.getmtime) if hits else None
+    return None
 
 
 def gate_info():
     """--gateinfo: prints the gate's path and sha (first 16), exit 0; GATE MISSING and exit 1 when none is found."""
     import hashlib
     g = find_gate()
-    if not g: print("QC GATE MISSING (AE_QC_GATE=%s; globs %s): nothing may run" % (os.environ.get("AE_QC_GATE", ""), ", ".join(GATE_GLOBS))); return 1
+    if not g: print("QC GATE MISSING (no qc_gate.py next to aerun.py; AE_QC_GATE=%s): nothing may run" % os.environ.get("AE_QC_GATE", "")); return 1
     print("QC GATE %s %s" % (hashlib.sha256(open(g, "rb").read()).hexdigest()[:16], g)); return 0
 APPS = {"2026": "/Applications/Adobe After Effects 2026/Adobe After Effects 2026.app",
         "2027": "/Applications/Adobe After Effects 2027/Adobe After Effects 2027.app",

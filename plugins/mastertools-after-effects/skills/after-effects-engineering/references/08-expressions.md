@@ -65,7 +65,7 @@ a value *react live*. A script that writes an expression must write syntax match
   dot/cross products for facing/lighting math.
 - **Data / text:** `thisComp.layer("Data").text.sourceText` + parsing; `comp("X")` / `footage("data.json")
   .sourceData` (JSON) for data-driven graphics — "if you're typing a score into a graphic by hand, you're doing
-  it wrong."
+  it wrong." CSV/TSV `dataValue` index order and other measured behaviour: §5.
 - **Control rigs:** drive expressions from **slider/checkbox/angle/color** Expression Controls effects so the
   artist edits controls, not code. *"Every magic number in an expression is a future bug"* — expose it as a
   control or a comment.
@@ -87,3 +87,22 @@ When delivering an expression, name the engine, comment any non-obvious math, ex
 and flag any construct whose behavior differs between the JS and Legacy engines. Authoritative reference:
 motionscript.com (Dan Ebberts) and Adobe's Expression Language Reference — verify any newer expression API per
 the freshness protocol (`00` §0).
+
+---
+
+## §5 — LIVE-TESTED IN THE JAVASCRIPT ENGINE (After Effects (Beta) 27.1.0.63)
+
+Each line below was measured in After Effects (Beta) 27.1.0.63 with the JavaScript expression engine on 2026-12-10. None of it is a claim about After Effects 2026 (26.x), release 27.0 or the Legacy ExtendScript engine; re-test before relying on it outside 27.1.0.63.
+
+- **CSV / TSV `dataValue([a, b])` is `[column, row]`, zero-indexed, header row not counted.** In a 3 x 3 CSV, `[0, 1]` returned column 1 of data row 2 and `[1, 0]` column 2 of data row 1; a TSV gave the same. An index past the last row or column errors "Invalid node index". The row-first reading of Adobe's example does not hold (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`setKerning`, `setKerningType` and `setTsume` return a TextStyle and chain:** `.setTsume(50).setFontSize(77)` reached 77 with no error. The expression `tsume` getter reads 50 after `setTsume(50)` (a 0 to 100 scale; the scripting `TextDocument.tsume` reads 0.5 for the same text), and `setTsume(0.5)` read back 0. `setKerningType("manual")` throws (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`setJustification()` can sit anywhere in a style chain.** Before `setFontSize`, before `setText`, or between them, it applied in all five orders tried, with no error (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`sourceText.style` follows the current time.** With font size keyframed 40 at 0 s and 90 at 2 s, `sourceText.style.fontSize` read 90 at 3 s, the same as `getStyleAt(0, time)` and not `getStyleAt(0, 0)` (40) (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`cam.zoom` works without `.cameraOption`.** `cam.zoom`, `cam.cameraOption.zoom` and `thisComp.activeCamera.zoom` all returned the camera's Zoom value (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`thisComp.layer(thisLayer, -1)` is the layer above, `+1` the layer below** (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`sourceRectAtTime(t)` takes layer time, not comp time.** On a text layer with startTime 4, `sourceRectAtTime(5.5)` measured the text shown at comp 9.5. Inferred from this result, not tested: on a layer whose startTime is not 0, pass `time - thisLayer.startTime` to measure at the current comp time (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`hexToRgb` needs a string.** `hexToRgb(sourceText)` errors "Bad argument"; `hexToRgb(sourceText.value)`, `sourceText.value.toString()` and `sourceText.toString()` all work (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **A Point Control does not destructure directly.** `const [a, b] = effect("Point Control")("Point")` throws "TypeError: effect is not iterable". Reading `.value` first is the likely fix, untested (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **Array math works element by element:** `value + [10, 0]`, `[3, 4] * 2` and `value - [10, 20]` all behave as expected; `10 / [1, 2]` errors "second argument to div() must be a scalar" (divide an array by a number, never a number by an array) (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **Effect lookups by match name work.** `effect("ADBE Gaussian Blur 2")("ADBE Gaussian Blur 2-0001")` read the same Blurriness as the display-name form, as did `thisLayer("Effects")(...)` and `thisComp.layer(...)("Effects")(...)`; a bare `("Effects")(...)` with no layer before it errors (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).
+- **`lookAt` sign for art drawn pointing +X.** Controls: with no offset, `lookAt(from, at)` aims the layer's +Z axis at the target and the reversed order `lookAt(at, from)` aims it away. For +X art, `lookAt(from, at)` needs Y Rotation -90, and `lookAt(at, from)` needs +90 (live test, After Effects (Beta) 27.1.0.63, JavaScript engine, 2026-12-10).

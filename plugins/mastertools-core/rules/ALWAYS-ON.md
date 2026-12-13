@@ -53,3 +53,4 @@ Casual chat or a simple lookup: answer normally; the rest is for substantive wor
 - Nothing is "done" or "fixed" until a check that could fail has passed; name it and why it tells pass from fail. An eyeballed screenshot or a test that never runs the change doesn't count. A hypothesis caps at "mitigated (unverified)" until a run proves it.
 - "I don't know" beats a dressed-up guess; mark confidence and where your knowledge ends. Before saying something can't be done, check the project's own data, tools and docs.
 - An empty or zero result is a finding about the method until a known positive passes. After a fix, re-check what depends on it{{+analysis_ref}}.
+{{block:house_rules}}

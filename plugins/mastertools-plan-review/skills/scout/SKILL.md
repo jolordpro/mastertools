@@ -24,7 +24,7 @@ or the other.
 - **The always-on rules** (`rules/ALWAYS-ON.md`) govern every session; scout is
   their evidence-acquisition arm when the deliverable is knowledge. Scout's own
   (S)/(R)/(I) labels and sheets apply inside them.
-- **challenger / shakedown / stress-test** consume evidence; scout produces it.
+- **challenger** and **shakedown** consume evidence; scout produces it.
   When a challenger pass or a claim check needs real research, it runs a scout
   block and cites the sheet.
 - **timecard** attaches if scout work produces a script; the sheets themselves
@@ -103,7 +103,7 @@ The laws in force at every tier:
 
 ## Adjudication — judging what you found
 
-The laws above govern acquiring evidence. These govern judging it. All four
+The laws above govern acquiring evidence. These govern judging it. All five
 situations are the norm in real research, not the exception, and a model with
 no rule for them defaults to the smoothest available move.
 
@@ -132,12 +132,27 @@ load-bearing claim. If it fails, that is the first finding, reported before the
 answer to the question asked. Researching downstream of an unverified premise
 is conclusion-shaped research with extra steps.
 
+**A5. Every outside claim gets a grade.** When a source (a tutorial, a book, a
+forum thread, another team's notes) offers claims to fold into notes, a
+knowledge base or a plan, grade each one before it lands:
+
+- **add**: new, and verified here or against a primary source.
+- **add after test**: new and plausible; held until one named test passes.
+  Name the test.
+- **conflict**: a verified source or test here disagrees. Report both
+  readings under A1.
+- **skip**: a duplicate, wrong, or resting on the outside source alone.
+
+Report the count per grade, so the reader sees how much of the source held up.
+
 ## The loop (L1 and up)
 
 1. **Pre-register** — write the questions and what would count as an answer,
    before the first search. Pre-registration requires a referent: if the
    research object is unnamed ("compare the two options"), get the names
-   first. At L2+, name what would falsify the working hypothesis.
+   first. At L2+, name what would falsify the working hypothesis. Before a
+   live test in an app, write the expected result for each row first, then
+   run the test and score each row against what was written.
 2. **Start wide** — short, broad queries to map the territory. Long specific
    queries come second, after the landscape is visible.
 3. **Interleave** — after every result batch: what did this answer, what's

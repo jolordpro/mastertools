@@ -66,6 +66,11 @@ Full decision detail: [`references/00-platform-facts.md`](references/00-platform
 
 ## Always-on hard rules (the load-bearing few)
 
+**Scripts folder:** `${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/`. Run each script from there by its
+full path, for example `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/aerun.py" --gateinfo`; never copy one into a project.
+Claude Code fills in `${CLAUDE_PLUGIN_ROOT}` inside skill text (https://code.claude.com/docs/en/plugins-reference#where-each-variable-resolves,
+accessed 2026-12-13).
+
 - **Two engines, never crossed.** Scripts (`.jsx`) are **strict ES3** ExtendScript. Expressions default to the
   **modern JS engine** (ECMAScript 2018; Adobe help, https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/legacy-and-extend-script-engine.html, accessed 2026-12-09). A CEP extension is **both**: an ES3 host (`host.jsx`) + a modern-JS Chromium
   client. Never apply ES3 rules to expressions/client, or modern syntax to a host.
@@ -84,14 +89,14 @@ Full decision detail: [`references/00-platform-facts.md`](references/00-platform
 - **CEP host entry points always return JSON** — wrap each as `function X(a){ try { return _X(a); } catch(e){
   return hostFail("X", e); } }` (the **hostFail invariant**; a bare throw becomes CEP's misleading
   `"EvalScript error."`). `node --check` does NOT catch undefined-function calls — run the **called-vs-defined**
-  audit (it's in `scripts/qc.sh`).
+  audit (it's in `qc.sh`: `bash "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/qc.sh" <path>`).
 - **A script Claude drives never raises an AE dialog** (an "Unable to execute script" modal blocks
   AE for every lane until someone clicks it away). One wrapper per entry point; lint after placeholders are filled; data
   through files. See `references/api-gotchas.md`, "Scripts Claude drives: no AE dialogs".
-- **Run every AE script through `scripts/aerun.py`** (the shared runner), called from this skill's folder, never copied into a
+- **Run every AE script through the shared runner**, `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/aerun.py" --app 2026|2027|beta <tool.jsx>`, never copied into a
   project. It never launches AE (exit 5), stops on any dialog in AE's Sentry breadcrumbs (exit 6), and counts a call
   done only with osascript rc 0 plus `H.run`'s END line. Open projects with `open -g -a`, never lock an `.aep`, and
-  run `scripts/ae_dialog_lint.py` before the send. See [`references/11-running-ae.md`](references/11-running-ae.md).
+  run `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/ae_dialog_lint.py" <files>` before the send. See [`references/11-running-ae.md`](references/11-running-ae.md).
 - **Never chain ternaries** in a `.jsx`: ExtendScript groups `a ? x : b ? y : z` wrong and never throws.
   Parenthesise or use `if / else`, and log the raw number next to any mapped name.
 - **Gated builds:** freeze readers before rendering, log GEN/GEN-END shas, and never skip the lint gate.
@@ -150,12 +155,12 @@ tool — plan first."
   validation, matchName, perf) and the ES3 + guarded-polyfill discipline.
 - **Phase 4 — QC** — [`05`](references/05-scriptui-quality-standard.md) §7 + [`04`](references/04-extendscript-rigor.md)
   expert addendum + [`01`](references/01-design-canon.md) Test Battery (the 5 gut checks). Run
-  `bash scripts/qc.sh <path>` on the code.
+  `bash "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/qc.sh" <path>` on the code.
 - **Phase 5 — Verify & hand off** — the **cold-start test**, the **adversarial fixtures** (locked / missing /
   0-duration / camera / guide / shy / 500+ layers; names with `()[]/\."'` + Unicode; deeply nested groups), the
   **exact per-OS / per-version install path**, and required prefs ("Allow Scripts to Write Files and Access
   Network" for I/O). Static checks are necessary-but-not-sufficient — **the real DOM test is the user running it
-  in the actual app.** Before that, run `scripts/qc_gate.py` and the headless harness (`10-extendscript-qc.md`).
+  in the actual app.** Before that, run `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/qc_gate.py" <file.jsx>` and the headless harness (`10-extendscript-qc.md`).
 
 ---
 
@@ -173,7 +178,7 @@ tool — plan first."
 - **House script contract:** in a folder whose `CLAUDE.md` sets a script contract (template, `// desc:` line,
   result global, `check.py` / `run.py`), that contract wins over these defaults. A project's own `CLAUDE.md` is
   one; read it before writing a script there.
-- **Testing:** `bash scripts/qc.sh` before every release (necessary-but-not-sufficient) → cold-start test →
+- **Testing:** `bash "${CLAUDE_PLUGIN_ROOT}/skills/after-effects-engineering/scripts/qc.sh" <path>` before every release (necessary-but-not-sufficient) → cold-start test →
   adversarial fixtures → in-app pass. When something misbehaves in-app, check the host's log file first.
 
 ## Authority order

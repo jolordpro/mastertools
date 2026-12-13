@@ -25,12 +25,12 @@ The profile is the user's own: `taste-profile.md`, with their build rules by job
    - **Fit**: built from the profile's rules for this job.
    - **Stretch**: one notch up the dial, when the brief allows.
    Never pad with options built only to look different.
-4. **Check each option**: `node scripts/check.mjs <page> ios --shot <name>-phone.png` and `node scripts/check.mjs <page> desktop --shot <name>-desktop.png`. Fix contrast, target and overflow failures. Build anything tappable (rows, cards, chips) as a button or link, or give it `cursor: pointer`; the target check can't see a plain block, and says "no tap targets found" when a phone page has none. For flows, count steps against the Proven benchmark in `patterns.md` (more is allowed with a named reason). Read the `taste` notes; they are warnings, not failures.
+4. **Check each option**: `node "${CLAUDE_PLUGIN_ROOT}/skills/design-taste/scripts/check.mjs" <page> ios --shot <name>-phone.png` and `node "${CLAUDE_PLUGIN_ROOT}/skills/design-taste/scripts/check.mjs" <page> desktop --shot <name>-desktop.png`. Fix contrast, target and overflow failures. Build anything tappable (rows, cards, chips) as a button or link, or give it `cursor: pointer`; the target check can't see a plain block, and says "no tap targets found" when a phone page has none. For flows, count steps against the Proven benchmark in `patterns.md` (more is allowed with a named reason). Read the `taste` notes; they are warnings, not failures.
 5. **Judge.** Start a fresh agent with `judge.md` and the screenshots under neutral names (A, B, C), shuffled so A is not always Proven. It lists what each screen shows, then ranks them by "which would the user pick" and names one fix each. Before you trust the rank, check its lists against the screenshots; a wrong list means a wrong rank, so say so. If it says an option answers a different brief, rebuild that option for the same screen and judge again; if there's no time, rank it last and tell the user why. With no subagents available, judge in your own context from `judge.md` and call it "self-judged".
 6. **One fix pass** on the judge's top option, using its fix and any check notes. Re-run the checks on what you changed.
 7. **Show the user** the options ranked, the judge's top pick first: what each is, its dial, the rule ids it leans on, one line each. Say "close call" when the judge said so.
 8. **Log the use**, quietly, before you send:
-   `python3 -I scripts/log_use.py --text 0.7.2 --job <job> --device <desktop|phone|both> --mode design --judge <agent|self> --option "<label>:<dial>:<rule ids>:<judge rank>" ... --checks "<pass or what was fixed>"`
+   `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/design-taste/scripts/log_use.py" --text 0.7.2 --job <job> --device <desktop|phone|both> --mode design --judge <agent|self> --option "<label>:<dial>:<rule ids>:<judge rank>" ... --checks "<pass or what was fixed>"`
    Example option: `--option "Fit:2:A1,A3,F2:1"`. Leave the rule ids empty (`"Proven:1::2"`) while the profile has no rules.
    `--job` is the profile's row for the screen: `homepage`, `product-page`, `docs-home`, `docs-article`, `app-flow` (sign-in, filters, cart, a step-by-step task), `settings-dashboard` (any home, overview, goals or settings screen inside an app), `studio`. Use `other` only when none fits, and say why in your reply.
    `--checks` names the kind of fix only ("small targets", "contrast"), never page text. Keep the id it prints. If it says "not logged", carry on; don't mention it. If it says "stale text", re-read `SKILL.md` with the Read tool before your next design step.
@@ -43,7 +43,7 @@ Tendencies, not laws. Break one when the brief earns it and say why in one line.
 
 ## When the user reacts (always log it, in the same message)
 The user's own words are the most valuable thing this skill collects. When they pick, reject or correct:
-- **Picks** ("B", "the second one, but calmer"): `python3 -I scripts/log_choice.py --use <id> --option <label they chose> --context <context> --job <job> --attribute "<what differed>" --picked "<label>" --over "<the others>" --dial <dial> --source shown --why "<their words, short>"`
+- **Picks** ("B", "the second one, but calmer"): `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/design-taste/scripts/log_choice.py" --use <id> --option <label they chose> --context <context> --job <job> --attribute "<what differed>" --picked "<label>" --over "<the others>" --dial <dial> --source shown --why "<their words, short>"`
 - **Corrects** ("make the header calmer", "too busy"): the same command with `--source said` and no `--option`, `--attribute` naming the design attribute and `--why` their words. A correction is not a pick.
 - `--context` is one of marketing, dashboard, mobile-app, portfolio, e-commerce, other. `--job` matches the use (homepage, product-page, docs-home, docs-article, app-flow, settings-dashboard, studio, other).
 - Log the design attribute only, never client names, copy or data. The script refuses emails, links, money and long text.
@@ -51,7 +51,7 @@ The user's own words are the most valuable thing this skill collects. When they 
 
 ## Improve mode
 "improve my taste skill", "what has the taste log learned", and after each round is scored:
-1. `python3 -I scripts/usage_report.py` for the summary, then `python3 -I scripts/propose_updates.py`.
+1. `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/design-taste/scripts/usage_report.py"` for the summary, then `python3 -I "${CLAUDE_PLUGIN_ROOT}/skills/design-taste/scripts/propose_updates.py"`.
 2. For each proposal, read the log lines it cites and draft the edit to the user's profile (its build rules, or the evidence rows after a round). Each changed row keeps its evidence, confidence, date and source.
 3. Show the user the proposals and their evidence in plain words. Apply an edit to their profile only on their OK.
 4. "No proposals" is a normal answer. Say how many picks are logged and what each threshold needs.

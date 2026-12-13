@@ -13,6 +13,17 @@ The location comes from $CG_KNOWLEDGE_DIR, else the first line of
 ~/.config/cg-knowledge/dir, else the cards bundled with this plugin at
 ${CLAUDE_PLUGIN_ROOT}/knowledge/. The path is never kept in this skill.
 Exit 3 means the knowledge base is not reachable on this machine.
+
+Overlays: each further line of ~/.config/cg-knowledge/dir names an extra card
+folder (one that holds its own cards/<topic>/*.md), searched on top of the base.
+$CG_KNOWLEDGE_OVERLAYS (folders separated by ':') replaces those lines. When
+$CG_KNOWLEDGE_DIR is set the dir file is not read at all. On a clash of card ids
+the base wins, then the earlier overlay; a repeated id inside one folder keeps
+both cards, as the base does. Overlay paths must be absolute (or start with ~/);
+a relative, missing or repeated folder is skipped with a warning on stderr. Two
+overlays with the same folder name are told apart as parent/name. An overlay card
+that can't be read as UTF-8 is skipped with a warning. With no overlays, every
+command runs as before.
 """
 import datetime
 import os
@@ -34,11 +45,18 @@ def bundled():
     return base / "knowledge"
 
 
+def config_lines():
+    """The dir file's lines, or [] when $CG_KNOWLEDGE_DIR is set or the file is absent."""
+    if os.environ.get("CG_KNOWLEDGE_DIR", "").strip() or not CONFIG.is_file():
+        return []
+    return CONFIG.read_text(encoding="utf-8").splitlines()
+
+
 def locate():
     raw = os.environ.get("CG_KNOWLEDGE_DIR", "").strip()
     source = "$CG_KNOWLEDGE_DIR"
     if not raw and CONFIG.is_file():
-        lines = CONFIG.read_text(encoding="utf-8").splitlines()
+        lines = config_lines()
         raw, source = (lines[0].strip() if lines else ""), str(CONFIG)
     if not raw:
         root = bundled()
@@ -49,6 +67,104 @@ def locate():
     if not (root / "scripts" / "kb.py").is_file() or not (root / "cards").is_dir():
         return None, f"{source} points at {root}, which has no scripts/kb.py and cards/"
     return root, source
+
+
+def overlay_list(root):
+    """Overlay folders as (name, path), in order. Relative, missing or duplicate folders
+    warn on stderr and are left out. Names are unique: a folder name already in use
+    becomes parent/name, then parent/name-N."""
+    env = os.environ.get("CG_KNOWLEDGE_OVERLAYS", "").strip()
+    raw = env.split(":") if env else config_lines()[1:]
+    seen = {root.resolve()}
+    names = set()
+    out = []
+    for line in raw:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        path = pathlib.Path(line).expanduser()
+        if not path.is_absolute():
+            print(f"cgk: overlay folder {line} is not an absolute path (use /... or ~/...); skipped", file=sys.stderr)
+            continue
+        if not (path / "cards").is_dir():
+            print(f"cgk: overlay folder {path} has no cards/ folder; skipped, the base is still searched", file=sys.stderr)
+            continue
+        if path.resolve() in seen:
+            print(f"cgk: overlay folder {path} is listed twice or is the base; skipped", file=sys.stderr)
+            continue
+        seen.add(path.resolve())
+        name = path.name
+        if name in names:
+            name = f"{path.parent.name}/{path.name}"
+            n = 2
+            while name in names:
+                name, n = f"{path.parent.name}/{path.name}-{n}", n + 1
+        names.add(name)
+        out.append((name, path))
+    return out
+
+
+_warned = set()
+
+
+def read_card(p):
+    """parse(p), or None after one stderr warning when the file can't be read as UTF-8 text."""
+    try:
+        return parse(p)
+    except (UnicodeDecodeError, OSError) as e:
+        if p not in _warned:
+            _warned.add(p)
+            print(f"cgk: skipped unreadable card {p} ({type(e).__name__})", file=sys.stderr)
+        return None
+
+
+def all_cards(root, overlays):
+    """Every card as (folder name or None for the base, folder root, path), base first.
+    A card whose id belongs to an earlier folder is left out and reported as a clash;
+    a repeated id inside one folder keeps both cards. Unreadable cards are skipped
+    with a warning. Returns (cards, clashes)."""
+    rows, clashes, owner = [], [], {}
+    for name, base in [(None, root)] + overlays:
+        for p in sorted((base / "cards").rglob("*.md")):
+            card = read_card(p)
+            if card is None:
+                continue
+            cid = card[0].get("id") or p.stem
+            if cid in owner and owner[cid] != name:
+                clashes.append((cid, name, owner[cid]))
+                continue
+            owner.setdefault(cid, name)
+            rows.append((name, base, p))
+    return rows, clashes
+
+
+def tag(name):
+    return f" [{name}]" if name else ""
+
+
+def find_merged(root, overlays, words, show_all):
+    """kb.py's ranking run over the base and every overlay; overlay hits carry their folder name."""
+    words = [w.lower() for arg in words for w in arg.split()]
+    scored = []
+    for name, base, p in all_cards(root, overlays)[0]:
+        meta, body = parse(p)
+        head = (meta.get("title", "") + " " + meta.get("tags", "") + " " + meta.get("id", "")).lower()
+        rest = body.lower()
+        hits = sum(3 * head.count(w) + rest.count(w) for w in words)
+        matched = sum(1 for w in words if w in head or w in rest)
+        if matched:
+            scored.append((matched, hits, name, base, p, meta, body))
+    scored.sort(key=lambda s: (-s[0], -s[1]))
+    if not scored:
+        print("Nothing in the knowledge base for: " + " ".join(words))
+        return 1
+    for matched, hits, name, base, p, meta, body in scored[: None if show_all else 8]:
+        print(f"{meta.get('id', p.stem)} · {meta.get('status', '?')} · {meta.get('confidence', '?')} · recheck {meta.get('recheck_by', '?')}{tag(name)}")
+        print(f"  {meta.get('title', '')}")
+        first = next((l for l in body.splitlines() if l.strip()), "")
+        print(f"  {first[:160]}")
+        print(f"  {p.relative_to(base)}  ({matched}/{len(words)} words)")
+    return 0
 
 
 def parse(path):
@@ -64,12 +180,16 @@ def parse(path):
     return meta, m.group(2)
 
 
-def card_path(root, cid):
+def card_path(root, cid, overlays=()):
+    """(path, folder name or None, folder root), base first, then overlays in order; (None, None, None) if absent."""
     # ids are lowercase words and hyphens; anything else (a pasted list, a glob) is not a card
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", cid):
-        return None
-    hits = sorted((root / "cards").glob(f"*/{cid}.md"))
-    return hits[0] if hits else None
+        return None, None, None
+    for name, base in [(None, root)] + list(overlays):
+        hits = sorted((base / "cards").glob(f"*/{cid}.md"))
+        if hits:
+            return hits[0], name, base
+    return None, None, None
 
 
 def grade(meta, today):
@@ -108,30 +228,49 @@ def main(argv):
         print("Carry on without it, and say so once. Don't search the disk for it.")
         return NOT_REACHABLE
     cmd, rest = argv[0], argv[1:]
+    overlays = overlay_list(root)
 
     if cmd == "where":
-        counts = {}
-        for p in (root / "cards").rglob("*.md"):
-            st = parse(p)[0].get("status", "?")
-            counts[st] = counts.get(st, 0) + 1
-        total = sum(counts.values())
+        def count(base):
+            counts = {}
+            for p in (base / "cards").rglob("*.md"):
+                card = read_card(p)
+                if card is None:
+                    continue
+                st = card[0].get("status", "?")
+                counts[st] = counts.get(st, 0) + 1
+            return f"{sum(counts.values())} cards: " + ", ".join(f"{counts[k]} {k}" for k in sorted(counts))
         print(f"{root}  (from {source})")
-        print(f"{total} cards: " + ", ".join(f"{counts[k]} {k}" for k in sorted(counts)))
+        print(count(root))
+        for name, base in overlays:
+            print(f"overlay [{name}] {base}")
+            print("  " + count(base))
+        for cid, name, owner in all_cards(root, overlays)[1] if overlays else []:
+            print(f"id clash: {cid} is in [{name}] and in {'the base' if owner is None else '[' + owner + ']'}; "
+                  f"{'the base' if owner is None else '[' + owner + ']'} wins")
         return 0
 
     if cmd == "find" and rest:
+        if overlays:
+            return find_merged(root, overlays, [w for w in rest if w != "--all"], "--all" in rest)
         return subprocess.call([sys.executable, "-I", str(root / "scripts" / "kb.py"), "find", *rest])
 
     if cmd == "show" and rest:
         missing = 0
         for cid in rest:
-            p = card_path(root, cid)
+            p, name, base = card_path(root, cid, overlays)
             if p is None:
                 print(f"{cid}: no such card")
                 missing += 1
                 continue
-            print(f"=== {p.relative_to(root)}")
-            print(p.read_text(encoding="utf-8").rstrip())
+            try:
+                text = p.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError) as e:
+                print(f"{cid}: unreadable card {p} ({type(e).__name__})")
+                missing += 1
+                continue
+            print(f"==={tag(name)} {p.relative_to(base)}")
+            print(text.rstrip())
             print()
         return 1 if missing else 0
 
@@ -144,22 +283,27 @@ def main(argv):
         today = datetime.date.today().isoformat()
         all_ok = True
         for cid in ids:
-            p = card_path(root, cid)
+            p, name, _ = card_path(root, cid, overlays)
             if p is None:
                 print(f"MISSING    {cid}")
                 all_ok = False
                 continue
-            meta = parse(p)[0]
+            card = read_card(p)
+            if card is None:
+                print(f"MISSING    {cid}  (unreadable card)")
+                all_ok = False
+                continue
+            meta = card[0]
             verdict, why = grade(meta, today)
             all_ok = all_ok and verdict == "EVIDENCE"
-            tag = f"{meta.get('status', '?')}·{meta.get('confidence', '?')}"
-            print(f"{verdict:<10} {cid}  [{tag}]" + (f"  {why}" if why else ""))
+            mark = f"{meta.get('status', '?')}·{meta.get('confidence', '?')}"
+            print(f"{verdict:<10} {cid}{tag(name)}  [{mark}]" + (f"  {why}" if why else ""))
         return 1 if (strict and not all_ok) else 0
 
     if cmd == "feeds":
         show_all = "--all" in rest
         names = [w for w in rest if w != "--all"]
-        cards = [(p, parse(p)[0]) for p in sorted((root / "cards").rglob("*.md"))]
+        cards = [(p, parse(p)[0]) for _, _, p in all_cards(root, overlays)[0]]
         if not names:
             counts = {}
             for _, meta in cards:

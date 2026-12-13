@@ -165,7 +165,7 @@ def detect_tilt(img):
     if lines is None:
         return None
     angs, wts = [], []
-    for x1, y1, x2, y2 in lines[:, 0]:
+    for x1, y1, x2, y2 in lines.reshape(-1, 4):  # OpenCV 4 gives (N, 1, 4), OpenCV 5 gives (N, 4)
         a = math.degrees(math.atan2(y2 - y1, x2 - x1))
         if a > 90:
             a -= 180

@@ -11,10 +11,11 @@ context_tokens() {
     jq -r 'try (.message.usage | (.input_tokens // 0) + (.cache_read_input_tokens // 0) + (.cache_creation_input_tokens // 0)) catch empty' 2>/dev/null
 }
 
-# The auto-compaction threshold: env var first, then ~/.claude/settings.json. Prints nothing when unset.
+# The auto-compaction threshold: env var first, then settings.json in the config folder
+# ($CLAUDE_CONFIG_DIR when set, else ~/.claude). Prints nothing when unset.
 compact_window() {
   if [ -n "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}" ]; then echo "$CLAUDE_CODE_AUTO_COMPACT_WINDOW"; return; fi
-  jq -r '.autoCompactWindow // empty' "$HOME/.claude/settings.json" 2>/dev/null
+  jq -r '.autoCompactWindow // empty' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" 2>/dev/null
 }
 
 # File age in seconds (macOS stat, then GNU stat).

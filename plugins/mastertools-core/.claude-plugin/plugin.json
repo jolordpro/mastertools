@@ -1,13 +1,13 @@
 {
   "name": "mastertools-core",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Working rules for creative work, loaded at every session start from a short profile: model routing with helper agents, a build method for work that spans sessions, a check before saying Claude can't do something, and hooks that guard against lost context.",
   "license": "MIT",
   "userConfig": {
     "profile": {
       "type": "file",
       "title": "Profile",
-      "description": "Your profile file: name, pronouns, tech level, banned words, house rules. Start from profiles/EXAMPLE.md in Master Tools. Leave unset to use profile.md in your Claude config folder (~/.claude/profile.md by default); with no file the rules speak of \"the user\".",
+      "description": "Your profile file: name, pronouns, tech level, banned words, house rules. /mastertools-core:setup writes it, or start from profiles/EXAMPLE.md in Master Tools. Leave unset to use profile.md in your Claude config folder (~/.claude/profile.md by default); with no file the rules speak of \"the user\".",
       "required": false
     }
   },

@@ -11,7 +11,7 @@ Read `references/caching-facts.md` before quoting any price, time limit or minim
 
 ## How caching works, in one paragraph
 
-A request is rendered in the order `tools`, then `system`, then `messages`. A `cache_control` marker saves everything from the start up to that point. A later request that begins with exactly the same bytes, on the same model, within the time limit, pays about a tenth of the normal input price for that part. Saving it costs more than normal (1.25x for the 5-minute limit, 2x for the 1-hour limit). So caching pays only when the same opening text really is sent again in time. Everything below follows from that.
+A request is rendered in the order `tools`, then `system`, then `messages`. A `cache_control` marker saves everything from the start up to that point. A later request that begins with exactly the same bytes, on the same model, within the time limit, pays a tenth of the normal input price for that part or less (0.1x on most models, lower on the newest; exact rates in `references/caching-facts.md`). Saving it costs more than normal (1.25x for the 5-minute limit, 2x for the 1-hour limit). So caching pays only when the same opening text is sent again in time. Everything below follows from that.
 
 ## Step 1: List every place the code calls Claude
 

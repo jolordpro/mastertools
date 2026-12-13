@@ -7,6 +7,8 @@ Motion critique and motion system design for Claude Code.
   - `scripts/move_speed.py` checks a straight move for judder; `scripts/bezier_settle.py` shows how long an ease looks, against how long it is.
 - **`motion-system-architect`** designs or audits a motion system: a thesis, 3 to 7 owned verbs, choreography, behavior cards, DTCG motion tokens, reduced-motion modes and governance.
 
+**Needs:** Python 3 for the scripts, and ffmpeg with ffprobe for `broadcast_check.py`. The other scripts use the standard library only. The `mastertools-core` doctor lists whatever is missing.
+
 ## Install
 
 Needs `mastertools-core`:
