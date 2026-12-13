@@ -11,6 +11,7 @@
       "required": false
     }
   },
+  "displayName": "Core",
   "author": {
     "name": "Master Tools"
   },

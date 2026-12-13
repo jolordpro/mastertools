@@ -211,7 +211,7 @@ optional pure-math self-test · **bundled-module drift-guard.** Plus by hand: th
 
 ## §11 — CONTEXTUAL AWARENESS: other apps (shallow, clearly bounded)
 
-CEP/ExtendScript is After Effects' home for the foreseeable future. For neighbours:
+CEP/ExtendScript remains After Effects' production home for now; Adobe has dated CEP's end in AE (below). For neighbours:
 - **Illustrator** shares the **same CEP/ES3 model** — a CEP panel for AI is built the same way (different DOM:
   `app.activeDocument`, `pathItems`/`textFrames`, etc.). This is why an AE↔AI bridge fits one extension.
 - **Photoshop / Premiere** are **UXP**, not CEP — a UXP port is a **rewrite, not a port** (new manifest, UXP

@@ -1386,27 +1386,31 @@ Two ways this bites:
 
 ```javascript
 // Is this layer used as a track matte by ANY layer in its comp?
-// Errs toward "yes": a false "yes" only skips a delete; a false "no" destroys a live matte.
+// Errs toward "yes" (keep the layer): a false "yes" only skips a delete; a false "no"
+// destroys a live matte. Every uncertain path answers true: a read that throws, or a
+// layer that has a matte but won't say which layer it is.
 // AE 23.0+: a matte can sit anywhere in the stack and serve several layers.
 // Before 23.0: the matte is always the layer directly ABOVE the layer it mattes,
 // so the layer to check is the one directly BELOW the candidate (index + 1).
 function isTrackMatte(lay) {
-    var comp = lay.containingComp, i, other;
+    var comp = lay.containingComp, i, other, has, mat, unsure = false;
     try { if (lay.isTrackMatte === true) { return true; } } catch (e0) {}
     if (parseFloat(app.version) >= 23) {
         for (i = 1; i <= comp.numLayers; i++) {
             other = comp.layer(i);
             if (other.index === lay.index) { continue; }
-            try {   // cameras, lights and other non-AV layers have no matte properties
-                if (other.hasTrackMatte === true && other.trackMatteLayer !== null &&
-                    other.trackMatteLayer.index === lay.index) { return true; }
-            } catch (e1) {}
+            try { has = (other.hasTrackMatte === true); }
+            catch (e1) { has = false; }   // cameras, lights and other non-AV layers have no matte properties
+            if (!has) { continue; }
+            try { mat = other.trackMatteLayer; } catch (e2) { mat = null; }
+            if (mat === null || mat === undefined) { unsure = true; continue; }   // has a matte, can't tell which
+            try { if (mat.index === lay.index) { return true; } } catch (e3) { unsure = true; }
         }
-        return false;
+        return unsure;
     }
     if (lay.index >= comp.numLayers) { return false; }
     other = comp.layer(lay.index + 1);
-    try { return other.trackMatteType !== TrackMatteType.NO_TRACK_MATTE; } catch (e2) { return false; }
+    try { return other.trackMatteType !== TrackMatteType.NO_TRACK_MATTE; } catch (e4) { return true; }
 }
 ```
 

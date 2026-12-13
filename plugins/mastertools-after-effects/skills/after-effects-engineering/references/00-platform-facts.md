@@ -156,7 +156,7 @@ choice). Deeper ES3 discipline + the matchName/undo/perf rigor live in `04-exten
 Anything **not** listed here for the user's version → treat as possibly-nonexistent; verify against the
 changelog, do not invent.
 
-- **27.1 (Beta):** parametric-mesh material-assignment calls (Beta only, subject to change — guard hard).
+- **27.1 (Beta):** parametric-mesh material-assignment calls (Beta only, subject to change — guard hard) (https://ae-scripting.docsforadobe.dev/introduction/changelog/, accessed 2026-12-09).
 - **26.5 (Sept 2026):** GuideOptions API — `GuideOptions` object, `GuideOrientationType` / `GuidePositionType` enums, `Item.getGuideAsObject()` / `Layer.getGuideAsObject()`, GuideOptions overloads of `addGuide()` / `setGuide()` on Item and Layer. **Breaking:** the integer values behind `orientationType` / `positionType` differ between AE versions, so compare against the enum constants, never raw integers (https://ae-scripting.docsforadobe.dev/introduction/changelog/, accessed 2026-12-09).
 - **26.3 (June 2026):** `LayerCollection.addParametricMesh()` and `ParametricMeshLayer` (release, not beta; https://ae-scripting.docsforadobe.dev/layer/parametricmeshlayer/, accessed 2026-12-09).
 - **26.x:** `Property.valueText` (read a property's *displayed* text — great for readouts), `Property.propertyParameters`, `PropertyGroup.addVariableFontAxis()`.

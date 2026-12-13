@@ -30,7 +30,7 @@ You already know modern JS and the shape of a UXP plugin. What follows is only t
 | Photoshop | `PS` | ✅ | Plugins ▸ *Plugin* ▸ *Panel* |
 | InDesign | `ID` | ✅ | Plug-Ins ▸ *Plugin* ▸ *Panel* |
 | Premiere Pro | `premierepro` | ✅ | Window ▸ UXP Plugins ▸ *Plugin* |
-| After Effects | `aftereffects` | ❌ release builds (UPIA `status = -411`, measured on AE 26.5.0); ✅ AE (Beta) 27.1+ public beta | — (release: CEP / ScriptUI) |
+| After Effects | `aftereffects` | ❌ release builds (UPIA status -411, measured on AE 26.5.0); AE (Beta) 27.1+: public beta per Adobe docs, not measured here | — (release: CEP / ScriptUI) |
 | Illustrator | `AI` | ❌ UPIA `status = -411` | — (use CEP / ScriptUI) |
 
 Illustrator ships a UXP runtime but refuses outside plugins. After Effects accepts UXP plugins only in AE (Beta)

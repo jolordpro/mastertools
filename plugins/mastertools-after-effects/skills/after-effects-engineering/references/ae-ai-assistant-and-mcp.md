@@ -8,9 +8,9 @@
 ## Status
 | Thing | State on 2026-12-08 (source: app files, AE 27.0.0.78 / AE (Beta) 27.1.0.63) |
 |---|---|
-| AI Assistant (beta) panel | Ships in AE Beta. Runs in Adobe's cloud, uses Firefly credits, asks before acting, can't run scripts yet, no model choice. |
-| Assistant skills | Work in AE Beta. AE 2027 needs Adobe's beta flag `AE.AIAssistant.SkillsWindow`. |
-| Built-in MCP server | Present in both apps, off. A debug flag did not start it: likely switched on by Adobe. Adobe has posted that a private beta is planned for early 2027 (public Adobe post; URL not recorded, recheck). |
+| AI Assistant (beta) panel | Ships in AE 2027 (27.0) and AE Beta. Runs in Adobe's cloud and uses Firefly credits (Adobe posts; URL not recorded, recheck). Asks before acting, can't run scripts yet, no model choice. |
+| Assistant skills | Work in AE Beta. In AE 2027 they sit behind an internal Adobe beta setting. |
+| Built-in MCP server | Present in both apps, off. A debug flag did not start it: likely switched on by Adobe. |
 
 ## Skills shared with Claude
 - Same format as Claude skills: one folder per skill with a `SKILL.md` and a `---` header. Supporting files are read.
@@ -24,15 +24,7 @@
 - Write the rules and values once. Where a step needs a tool, give one short line per app.
 
 ## The MCP server (when Adobe turns it on)
-Source for this section: app files, AE 27.0.0.78 and AE (Beta) 27.1.0.63, read 2026-12-08. The server could not be
-started, so none of this is tested.
-- Endpoint `http://localhost:3100/aftereffects/mcp`, bound to 127.0.0.1. Auth mode NONE or TOKEN (bearer). Turn the token on.
-  The token sits in AE's prefs as plain text: keep it in Claude's user config, never in a project folder or repo.
-- Switch: Beta Features > MCP Server (Adobe's text: lets "AI coding assistants like Cursor and Claude" control After Effects).
-- Tools: inspect, create, edit (effects, values, keys, expressions), layer, shape, text, rig (expression rigs), render, manage,
-  pipeline, Run UXP Script (JS with an `ae` object; sync calls are one undo step). A native tool renders a comp frame and
-  returns a PNG. Errors come back typed (invalid_arg, not_found, ae_rejected, render_failed...).
-- The Assistant's own server (port 4111, path `aftereffects/assistant/mcp`, new token every launch) is for Adobe's panel. Don't use it.
+After Effects Beta includes a built-in MCP server in pre-release; connection details are not documented by Adobe yet, so check Adobe's docs before relying on it.
 
 ## What this changes for AE tooling
 - Until the MCP server ships, the route stays: write a guarded .jsx, run it, read its log.

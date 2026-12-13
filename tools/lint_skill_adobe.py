@@ -150,6 +150,9 @@ def main(argv):
         return 0 if argv else 2
     strict = "--strict" in argv
     argv = [a for a in argv if a != "--strict"]
+    if not argv:
+        print(__doc__.strip())
+        return 2
     bad = total = warned = 0
     for path, err in find_skill_files(argv):
         total += 1

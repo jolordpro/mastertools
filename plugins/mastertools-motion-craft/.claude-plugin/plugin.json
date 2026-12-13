@@ -6,6 +6,7 @@
   "dependencies": [
     "mastertools-core"
   ],
+  "displayName": "Motion Craft",
   "author": {
     "name": "Master Tools"
   },

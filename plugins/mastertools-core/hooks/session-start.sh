@@ -37,8 +37,9 @@ MODEL=$(printf '%s' "$INPUT" | jq -r '.model // empty' 2>/dev/null)
 # The profile is found the same way hooks.json finds it for the rules commands.
 PROFILE="${CLAUDE_PLUGIN_OPTION_PROFILE:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/profile.md}"
 if [ -n "$MODEL" ] && [ -f "$PROFILE" ]; then
-  # Fields sit above the first "## " heading, one "name: value" per line (as render_rules.py reads them).
-  WANT=$(awk '/^## /{exit} tolower($0) ~ /^main_model:/{sub(/^[^:]*:[ \t]*/, ""); print; exit}' "$PROFILE" 2>/dev/null)
+  # Fields sit above the first "## " heading, one "name: value" per line; the last main_model line wins
+  # (as render_rules.py reads them).
+  WANT=$(awk '/^## /{exit} tolower($0) ~ /^main_model:/{v=$0; sub(/^[^:]*:[ \t]*/, "", v); sub(/[ \t]+$/, "", v); w=v} END{print w}' "$PROFILE" 2>/dev/null)
   # Model families the setting names: a claude-<family> id, or a known family word.
   WL=$(printf '%s\n' "$WANT" | tr 'A-Z' 'a-z')
   FAMILIES=$( { printf '%s\n' "$WL" | grep -oE 'claude-[a-z]+' | sed 's/^claude-//'
