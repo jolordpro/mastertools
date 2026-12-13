@@ -212,7 +212,8 @@ def probe(path):
                         "stream=width,height,r_frame_rate,field_order,pix_fmt", "-of", "json", path],
                        capture_output=True, text=True)
     if p.returncode:
-        raise SystemExit(f"bad input: ffprobe can't read {path}")
+        why = (p.stderr or "").strip().splitlines()[-1:] or ["no message"]
+        raise SystemExit(f"bad input: ffprobe can't read {path} ({why[0][:200]})")
     st = json.loads(p.stdout)["streams"][0]
     num, den = (st.get("r_frame_rate") or "0/1").split("/")
     fps = float(num) / float(den) if float(den) else 0.0
