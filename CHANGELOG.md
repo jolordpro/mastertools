@@ -2,6 +2,13 @@
 
 Every Master Tools release, newest first. The same log as data: `releases.json`.
 
+## 2026-12-15 · What turns motion blur on, and an optional card check
+
+- Redshift: the ledger now says what turns motion blur on in Cinema 4D 2027. The camera's own Motion Blur mode beats the render-settings switch, so an Override camera still blurs with render-settings blur off; to render a frame with no blur, set the camera to Off.
+- Knowledge: `kb.py check` can also check each card's `feeds:` line against a list of allowed names. It is off unless a base has a `feeds_allowed.txt`, so the bundled cards behave as before.
+
+Versions: c4d-redshift 0.1.11 → 0.1.12
+
 ## 2026-12-13 · Broadcast check reads EXR on newer ffmpeg
 
 - Motion critique: on ffmpeg builds whose EXR decoder no longer has apply_trc, the broadcast check now encodes linear EXR frames with the sRGB curve through a lookup table, instead of stopping, and says so in its report. On ffmpeg 8.1.2 a test ramp gave identical 8-bit values either way.

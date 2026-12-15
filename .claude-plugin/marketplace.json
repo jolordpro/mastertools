@@ -57,7 +57,7 @@
       "name": "mastertools-c4d-redshift",
       "source": "./plugins/mastertools-c4d-redshift",
       "description": "Cinema 4D and Redshift: render settings and noise triage, a polish pass for near-finished shots, teardowns that measure how a finished scene was built, plate measurement for compositing, and a sourced knowledge base of dated cards.",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "displayName": "Cinema 4D and Redshift",
       "category": "design",
       "tags": [

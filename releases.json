@@ -2,6 +2,20 @@
   "name": "Master Tools",
   "releases": [
     {
+      "date": "2026-12-15",
+      "title": "What turns motion blur on, and an optional card check",
+      "highlights": [
+        "Redshift: the ledger now says what turns motion blur on in Cinema 4D 2027. The camera's own Motion Blur mode beats the render-settings switch, so an Override camera still blurs with render-settings blur off; to render a frame with no blur, set the camera to Off.",
+        "Knowledge: `kb.py check` can also check each card's `feeds:` line against a list of allowed names. It is off unless a base has a `feeds_allowed.txt`, so the bundled cards behave as before."
+      ],
+      "plugins": {
+        "mastertools-c4d-redshift": [
+          "0.1.11",
+          "0.1.12"
+        ]
+      }
+    },
+    {
       "date": "2026-12-13",
       "title": "Broadcast check reads EXR on newer ffmpeg",
       "highlights": [
