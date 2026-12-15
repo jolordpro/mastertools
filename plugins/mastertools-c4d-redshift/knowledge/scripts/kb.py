@@ -3,7 +3,8 @@
 
   python3 -I kb.py find <words...> [--all]   cards ranked by word hits (title and tags count triple)
   python3 -I kb.py index                     rebuild INDEX.md from card front matter
-  python3 -I kb.py check                     list cards missing required fields; exit 1 if any
+  python3 -I kb.py check                     list cards missing required fields; exit 1 if any.
+                                             Opt-in: with a feeds_allowed.txt next to cards/, also checks feeds:
   python3 -I kb.py stale [--today YYYY-MM-DD] cards past recheck_by
 """
 import datetime
@@ -71,8 +72,42 @@ def cmd_index():
     return 0
 
 
+def feeds_rules():
+    """Optional feeds_allowed.txt: '#' comments, one 'folders: a, b' line (card folders to check), then one allowed
+    feeds value per line. No file = feeds is not checked."""
+    path = ROOT / "feeds_allowed.txt"
+    if not path.exists():
+        return None, None
+    folders, allowed = set(), set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line.lower().startswith("folders:"):
+            folders |= {v.strip() for v in line.split(":", 1)[1].split(",") if v.strip()}
+        elif line:
+            allowed.add(line)
+    return folders, allowed
+
+
+def feeds_problems(value, allowed):
+    m = re.fullmatch(r"\[(.*)\]", value or "")
+    if not m:
+        return ["feeds must be a list: [name, name]"]
+    vals = [v.strip() for v in m.group(1).split(",") if v.strip()]
+    if not vals:
+        return ["feeds is empty"]
+    return [f"feeds value '{v}' is not in feeds_allowed.txt" for v in vals if v not in allowed]
+
+
 def cmd_check():
     bad = 0
+    folders, allowed = feeds_rules()
+    if folders is not None and not (folders and allowed):
+        print("feeds_allowed.txt needs a 'folders:' line and at least one allowed value")
+        bad += 1
+    for f in sorted(folders or ()):
+        if not (CARDS / f).is_dir():
+            print(f"feeds_allowed.txt: no card folder named {f}")
+            bad += 1
     ids = {}
     for p, meta, _ in cards():
         missing = [k for k in REQUIRED if not meta.get(k)]
@@ -87,6 +122,10 @@ def cmd_check():
         if meta.get("status") not in ("V", "V2", "U"):
             print(f"{p.relative_to(ROOT)}: status must be V, V2 or U")
             bad += 1
+        if folders and p.relative_to(CARDS).parts[0] in folders:
+            for msg in feeds_problems(meta.get("feeds"), allowed):
+                print(f"{p.relative_to(ROOT)}: {msg}")
+                bad += 1
     print(f"{len(ids)} cards checked, {bad} problems")
     return 1 if bad else 0
 
